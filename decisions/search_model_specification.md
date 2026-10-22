@@ -189,59 +189,98 @@ $w_0,w_m,w_1$ 分别对应前段、中间段和后段。实例化时采用固定
 
 ## 5. 整体搜索伪算法
 
-以下伪算法描述两个主要阶段的关系，不展开具体 LP 约束或程序实现。
+### 5.1 算法框架
 
-``` text
-算法：Splight 飞去来器区分器自动搜索
+以下为作者确认的整体算法。截断与具体实例化均使用 MILP，差分路径真实性使用 SAT 验证；两者通过内外层循环与候选排除约束衔接。
 
-输入：
-    密钥环境（单密钥环境或相关密钥环境）
-    轮数配置 (r0, rm, r1)
-    固定目标权重 (w0, wm, w1) = (6, 3, 6)
+**算法：Splight 飞去来器路径搜索**
 
-输出：
-    候选截断差分路径
-    对应的上、下差分路径
-    上、下路径权重 Wu、Wl
-    当前候选各适用验证范围的状态
+**输入：** $\mathrm{mode}\in\{0,1\}$、轮数划分 $\boldsymbol r$、权重 $\boldsymbol w$、固定条件 $\mathcal C$。
 
-阶段一：截断差分搜索
-    建立截断活动传播模型
-    若为相关密钥环境，加入相应的密钥编排差分传播与互斥约束
-    按加权活跃 S 盒数量优化目标函数
+**输出：** 飞去来器路径结果集合 $\mathcal P$。
 
-    当仍存在待处理的截断候选时：
-        搜索并取得一个截断活动模式
+$$
+\begin{aligned}
+&\mathcal P\gets\varnothing;\\
+&\mathcal M_T\gets
+ \operatorname{MILP}_{\mathrm{trunc}}
+ (\mathrm{mode},\boldsymbol r,\boldsymbol w,\mathcal C);\\[3pt]
+&\mathbf{while}\ \mathcal F(\mathcal M_T)\neq\varnothing\
+ \mathbf{do}\\
+&\quad\tau\gets\operatorname{SolveMILP}(\mathcal M_T);\\
+&\quad\mathcal M_C\gets
+ \operatorname{MILP}_{\mathrm{diff}}(\mathrm{mode},\tau,\mathcal C);\\[3pt]
+&\quad\mathbf{while}\ \mathcal F(\mathcal M_C)\neq\varnothing\
+ \mathbf{do}\\
+&\qquad c\gets\operatorname{SolveMILP}(\mathcal M_C);\\
+&\qquad\mathbf{if}\ \exists s\in\mathcal V_c:
+ \operatorname{SolveSAT}(\mathcal S_s(c;\mathrm{mode}))
+ =\mathrm{UNSAT}\ \mathbf{then}\\
+&\qquad\quad\mathcal M_C\gets
+ \mathcal M_C\cup\{\operatorname{Cut}(c)\};\\
+&\qquad\quad\mathbf{continue};\\
+&\qquad\mathbf{else\ if}\ \forall s\in\mathcal V_c:
+ \operatorname{SolveSAT}(\mathcal S_s(c;\mathrm{mode}))
+ =\mathrm{SAT}\ \mathbf{then}\\
+&\qquad\quad\mathcal P\gets\mathcal P\cup\{\operatorname{Path}(c)\};\\
+&\qquad\mathbf{end\ if}\\
+&\qquad\mathcal M_C\gets
+ \mathcal M_C\cup\{\operatorname{Cut}(c)\};\\
+&\quad\mathbf{end\ while}\\
+&\quad\mathcal M_T\gets
+ \mathcal M_T\cup\{\operatorname{Cut}(\tau)\};\\
+&\mathbf{end\ while}\\
+&\mathbf{return}\;\mathcal P.
+\end{aligned}
+$$
 
-        阶段二：具体差分路径实例化与验证
-            固定该候选对应的截断活动模式
-            分别建立上、下差分路径实例化模型
-            使用 DDT 约束描述具体差分转移
-            分别优化上、下路径的 DDT 权重，得到 Wu、Wl
+### 5.2 变量与运算含义
 
-            对当前模式下的具体实例化候选逐一处理：
-                按当前候选要求确定适用范围：upper、lower、full
-                对每个适用验证范围执行验证
+| 记号 | 含义 |
+|---|---|
+| $\mathrm{mode}$ | 环境选择参数：$0$ 为单密钥，$1$ 为相关密钥；MILP 与 SAT 均采用对应的密钥约束。 |
+| $\boldsymbol r=(r_0,r_m,r_1)$ | 前段、中间段、后段的轮数。 |
+| $\boldsymbol w=(w_0,w_m,w_1)$ | 第 3.3 节截断目标函数的权重。算法保留符号参数，论文第 3.2 节说明实验采用 $6:3:6$。 |
+| $\mathcal C$ | 作者确定的固定差分条件及其他搜索约束，不由算法自行更换。 |
+| $\mathcal M_T$ | 截断差分 MILP，包含对应环境的活动传播约束与第 3.3 节目标函数。 |
+| $\mathcal M_C$ | 固定截断模式后的具体差分 MILP 及候选枚举的统称；上下路径仍分别优化 DDT 权重，不额外引入联合目标。 |
+| $\mathcal F(\mathcal M)$ | 模型的可行解集合，非空表示存在满足约束的赋值，无需显式列出整个集合。 |
+| $\tau$ | 当前截断活动模式，包括相应状态侧及适用的密钥侧活动信息。 |
+| $c$ | 当前具体差分候选，包括上下路径及验证所需的具体差分信息。 |
+| $\mathcal V_c$ | 当前候选要求执行的验证范围集合，是 $\{\mathrm{upper},\mathrm{lower},\mathrm{full}\}$ 的子集。 |
+| $s$ | 验证范围索引，不是活动变量 $s_{i,j}$，也不是求解器状态。 |
+| $\mathcal S_s(c;\mathrm{mode})$ | 对候选、范围及指定密钥环境建立的真实性验证 SAT 模型；依据真实轮函数、适用密钥编排及固定差分条件检查见证是否存在。 |
+| $\operatorname{SolveMILP}$ | 按模型既定目标求解尚未排除的候选；具体模型沿用上下路径分别优化的方式。可行解与已证明最优解的状态分别记录。 |
+| $\operatorname{SolveSAT}$ | 求解 SAT 模型；SAT 表示该范围存在见证，UNSAT 表示不可满足，未决状态不归入上述两者。 |
+| $\operatorname{Path}(c)$ | 提取上下差分路径、端点 $\alpha,\delta$、路径权重及适用的密钥差分信息；随结果保留实际验证范围。 |
+| $\mathcal P$ | 保留的飞去来器路径结果集合，不表示已完成 Rectangle 密钥恢复攻击。 |
+| $\operatorname{Cut}(c)$、$\operatorname{Cut}(\tau)$ | 分别排除当前完整具体候选、当前截断模式的约束；模型与约束的并集表示追加约束。 |
+| $\gets$、$\cup$、$\varnothing$ | 分别表示赋值或更新、集合并、空集；continue 表示进入内层循环的下一次求解。 |
 
-                若任一适用范围为 UNSAT：
-                    淘汰当前具体实例化候选
-                    继续尝试其他具体差分路径
+### 5.3 排除约束
 
-                若任一适用范围为 UNKNOWN 或 TIMEOUT：
-                    暂时保留该候选并标记为未决
-                    不记录为验证成功
+设完整标识当前候选的二进制变量为 $\boldsymbol z=(z_1,\ldots,z_n)$，当前赋值为 $\boldsymbol z^*=(z_1^*,\ldots,z_n^*)$。排除约束为：
 
-                若所有适用范围均得到所要求的确定成功状态：
-                    记录当前候选、Wu、Wl 和各范围验证状态
+$$
+\operatorname{Cut}(\boldsymbol z^*):
+\qquad
+\sum_{i:z_i^*=0}z_i+
+\sum_{i:z_i^*=1}(1-z_i)\geq1.
+$$
 
-        当前截断模式下的具体候选处理完毕后：
-            排除已处理或已穷尽的候选模式
-            返回阶段一继续搜索
+其中 $n$ 是用于标识候选的二进制变量数，$i$ 为索引，$z_i^*$ 是当前解的取值。左侧计算新赋值与当前赋值的不同位数，要求至少一位不同。具体候选应按完整赋值排除，不因部分路径信息而扩大排除范围；截断模式按能够标识该模式的活动变量排除。
 
-    输出候选及其对应状态
-```
+### 5.4 流程解释与状态边界
 
-伪算法中的 `upper`、`lower` 和 `full` 都是第二阶段内的验证范围。只有实际执行且得到所要求确定成功状态的范围才能记为通过；`UNKNOWN` 或 `TIMEOUT` 保持未决。`upper`、`lower` 各自通过不推出 `full` 通过，`full` 通过也不证明完整攻击成功概率或攻击复杂度。
+外层循环求解截断 MILP，取得活动模式 $\tau$；内层固定该模式，用具体差分 MILP 产生候选 $c$，再通过 SAT 检查适用范围内的真实性。相关密钥环境下，MILP 与 SAT 均保留各自所需的密钥编排约束。
+
+任一适用范围返回 UNSAT，即淘汰当前具体候选，将 $\operatorname{Cut}(c)$ 加入具体 MILP，并继续当前模式下的搜索，不因此否定整个截断模式。全部适用范围返回 SAT 时，按其实际范围保留路径；若要求具体执行回放，则还须通过回放后才能加入 $\mathcal P$。同一候选、同一范围的 SAT 模型只求解一次，两个条件分支复用结果。
+
+已接受候选保存后也加入排除约束，以继续搜索其他候选。无 UNSAT 但存在 UNKNOWN/TIMEOUT 等状态时，另行记录候选、范围与状态，不加入 $\mathcal P$；将其移出本次待处理集合仅用于避免重复，不构成不可行判断。回放未通过或未完成时也不得记为成功，应保留其实际状态。
+
+只有内层可行集经确定求解为空、具体候选已穷尽后，才向截断 MILP 加入 $\operatorname{Cut}(\tau)$，继续外层搜索。若任一 MILP 因超时、资源限制或未知状态不能继续，应记录未完成位置并中止本次搜索，不将其视为空集，也不执行“模式已穷尽”的排除操作。
+
+upper、lower 各自 SAT 不推出 full 为 SAT；full 通过也不证明完整攻击成功概率或攻击复杂度。算法输出符合实际接受条件的路径结果集合，不附加唯一最优区分器的排序规则。
 
 ## 6. 论文正文的表达边界
 
