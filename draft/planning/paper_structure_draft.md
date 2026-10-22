@@ -108,8 +108,6 @@
 
 > **状态声明。** 本章的表格安排、代表案例和图位只是结构规划。任何实验结论、概率解释、验证范围争议或结果意义均标记为“待作者确认”，并链接到原始记录与审计材料。
 
-当前仓库可直接打开的历史证据入口：[phase1_source_inventory.md](../../audit/phase1_source_inventory.md)。外部源仓库的结果映射入口为 `[SRC] draft/results_data/result_source_map.md`、`probability_tables.md` 与 `quartet_verification_table.md`；迁入当前仓库后方可改为仓库内链接。
-
 | 小节 | 目的与需要回答的问题 | 拟定内容概要 | 材料、图表、公式与证据 | 衔接与去重 | 待作者确认 |
 |---|---|---|---|---|---|
 | 4.1 结果报告口径与证据等级 | 读者如何比较 SK/RK 结果而不混淆数值 | 统一说明筛选口径、$W_u/W_l$、共同活跃计数、E2–E5、模型指数不是概率界；说明未决案例不参与成功排序 | V2 第 4 章 §4.1、第 5 章 §5.1；`[CUR] audit/phase1_source_inventory.md`；`[SRC] draft/results_data/probability_tables.md`；`[SRC] draft/results_data/quartet_verification_table.md` | 作为全章共同导引；不在 SK/RK 各自小节重复定义 E 等级 | 是否保留 E0–E5 编号；模型指数是否只在附录说明 |
