@@ -45,7 +45,8 @@
 
 论文的章节数量、标题和具体内容由独立框架文件管理，不在本规范中固定为某一组章号：
 
-- [论文结构框架](../draft/planning/paper_structure_draft.md)：当前章节结构的唯一决策入口，记录已确认的五章框架及待讨论细节。
+- [论文结构框架](../draft/planning/paper_structure.md)：当前章节结构的唯一决策入口，记录作者修订的五章框架及待讨论细节。旧 `paper_structure_draft.md` 仅保留作历史参考。
+- [用户写作要求](../docs/user_requirements.md)：记录已确认的写作安排；其中 3.1 保留参数化目标函数，3.2 说明实验采用 $6:3:6$。
 - [材料迁移索引](../draft/planning/paper_structure_migration_index.md)：保留来源与历史映射；顶部当前去向表优先于旧小节编号，不独立决定章节结构。
 
 结构管理规则如下：

@@ -1,7 +1,7 @@
 # Splight 旧稿内容迁移与来源索引
 
 - 状态：**历史来源索引，当前章节去向见下方更新表**；只用于定位材料，不审批实验结论。
-- 更新日期：2026-10-22。作者已确认新的五章框架，唯一结构入口为 [论文结构框架](paper_structure_draft.md)。
+- 更新日期：2026-10-22。作者已确认新的五章框架，唯一结构入口为 [论文结构框架](paper_structure.md)。3.1 保留符号权重，3.2 说明实验采用 $6:3:6$；详见 [用户写作要求](../../docs/user_requirements.md)。
 - 阅读规则：下文第 2–8 节保留先前方案的来源记录；其中“新第 4 章为搜索结果”、细分节号、迁移建议及停止点均已被新框架取代，不再作为当前执行指令。旧文件身份与证据状态仍需按原始记录核对。
 
 ## 当前章节去向（优先于下方历史映射）
@@ -22,7 +22,7 @@
 以下为原迁移索引快照，涉及的目标章号属于已取代方案。
 
 - 建立日期：2026-10-22（Asia/Shanghai）。
-- 目标框架：`draft/planning/paper_structure_draft.md`。
+- 历史目标框架：`draft/planning/paper_structure_draft.md`；当前目标为 `draft/planning/paper_structure.md`。
 - 适用范围：旧七章、V2 章节与附录、公式/图表、结果索引、审计记录和待决事项。
 - 当前目标仓库：`E:\Codex_project\Splight_研究辅助\Splight_paper_write`，仅含 `audit/`、`decisions/` 和本轮新建的规划文件；**尚无 `draft/manuscript_v2/` 目录**。
 - 外部源仓库：`E:\Codex_project\Feistel-Boomerang自动化搜索\Test\paper_write`，分支 `main`，HEAD `76aa2443e205df6317246a9c74a608b34b989f8d`。本条为本次只读检查时的状态；源仓库另有未跟踪文件 `draft/latex_preview_v2/README_编译与运行.md` 与 `draft/planning/spm/spm05b_p5_pending_registry.md`，本任务未修改它们。
