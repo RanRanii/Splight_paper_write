@@ -1,0 +1,200 @@
+"""Read-only deterministic local checks; stdout JSON, no full attack claim."""
+import hashlib
+import itertools
+import json
+import random
+import runpy
+from pathlib import Path
+
+SOURCE = Path('E:/Codex_project/Splight_研究辅助/Splight算法绘图/Splight_implement_py/enc.py')
+SEED = 20261023
+rng = random.Random(SEED)
+mod = runpy.run_path(str(SOURCE))
+par = mod['SplightParams'](rounds=14)
+S = par.sbox
+SI = [S.index(i) for i in range(16)]
+mix = lambda v: mod['linear_layer_fast'](v, par)
+xor = lambda a, b: [u ^ v for u, v in zip(a, b)]
+rol = lambda v: v[2:] + v[:2]
+ror = lambda v: v[-2:] + v[:-2]
+hx = lambda v: ''.join(format(x, 'X') for x in v)
+vec = lambda: [rng.randrange(16) for _ in range(8)]
+alpha = [int(x, 16) for x in '2000000022020200']
+delta = [int(x, 16) for x in '0020020000002000']
+
+
+def forward(x, k):
+    return rol(xor(mod['round_function'](x[:8], k, par), x[8:])) + x[:8]
+
+
+def backward(x, k):
+    return x[8:] + xor(mod['round_function'](x[8:], k, par), ror(x[:8]))
+
+
+def mask_ok(d, mask):
+    return all(c == '*' or int(c, 16) == x for x, c in zip(d, mask))
+
+
+def keymask(a, ap, b):
+    return sum(1 << k for k in range(16) if S[a ^ k] ^ S[ap ^ k] == b)
+
+
+def pair_masks(x, y, side):
+    if side == 'front':
+        ax, ay = mix([S[v] for v in x[:8]]), mix([S[v] for v in y[:8]])
+        target = xor(ror(alpha[8:]), xor(x[8:], y[8:]))
+    else:
+        ax, ay = mix([S[v] for v in x[8:]]), mix([S[v] for v in y[8:]])
+        target = xor(delta[:8], ror(xor(x[:8], y[:8])))
+    return [keymask(a, b, c) for a, b, c in zip(ax, ay, target)]
+
+
+def synthetic_pair(side):
+    mask = '****00*0*****2**' if side == 'front' else '**********20*0*0'
+    x = vec() + vec()
+    d = [rng.randrange(16) if c == '*' else int(c, 16) for c in mask]
+    return x, xor(x, d)
+
+
+def exhaustive_local():
+    ddt = [[sum(S[x] ^ S[x ^ a] == b for x in range(16)) for b in range(16)] for a in range(16)]
+    tests = 0
+    for a, ap, b in itertools.product(range(16), repeat=3):
+        assert keymask(a, ap, b).bit_count() == ddt[a ^ ap][b]
+        tests += 1
+    return {'equations_checked': tests, 'nonzero_input_ddt_values': sorted({v for row in ddt[1:] for v in row}),
+            'lookup_entries': 16 ** 3, 'lookup_bytes_uint16': 2 * 16 ** 3}
+
+
+def projected_check(x, y, k_outer, k_inner, side):
+    if side == 'front':
+        u, v = forward(x, k_outer), forward(y, k_outer)
+        if xor(u[:8], v[:8]) != alpha[8:]:
+            return False
+        ax, ay = mix([S[t] for t in u[:8]]), mix([S[t] for t in v[:8]])
+        target = xor(ror(alpha[:8]), xor(u[8:], v[8:]))
+        active = {0, 1, 2, 3, 6}
+    else:
+        u, v = backward(x, k_outer), backward(y, k_outer)
+        if xor(u[8:], v[8:]) != delta[:8]:
+            return False
+        ax, ay = mix([S[t] for t in u[8:]]), mix([S[t] for t in v[8:]])
+        target = xor(delta[8:], ror(xor(u[:8], v[:8])))
+        active = {0, 2, 3, 6}
+    for j in range(8):
+        if j in active:
+            if S[ax[j] ^ k_inner[j]] ^ S[ay[j] ^ k_inner[j]] != target[j]:
+                return False
+        elif ax[j] != ay[j] or target[j] != 0:
+            return False
+    return True
+
+
+def positive_checks(n):
+    witness = None
+    altered_failures = 0
+    for _ in range(n):
+        master = hx(vec() + vec() + vec() + vec())
+        keys = mod['key_schedule'](master, par)
+        constant = lambda r: mod['round_constant_nibbles'](r, par)
+        core = lambda q: mod['key_core'](q, par)
+        u0 = xor(xor(keys[3], core(keys[2])), constant(3))
+        v0 = xor(xor(keys[0], core(u0)), constant(0))
+        w0 = xor(xor(keys[1], core(keys[0])), constant(1))
+        t0 = xor(xor(keys[2], core(keys[1])), constant(2))
+        assert hx(u0 + v0 + w0 + t0) == master
+        assert keys[13][7] == keys[12][0] ^ SI[keys[13][3] ^ keys[0][4] ^ keys[1][3]] ^ 13
+        # Independently constructed positive pairs on each side, NOT a rectangle.
+        z = vec() + vec()
+        zp = xor(z, alpha)
+        p = backward(backward(z, keys[1]), keys[0])
+        pp = backward(backward(zp, keys[1]), keys[0])
+        assert mask_ok(xor(p, pp), '****00*0*****2**')
+        assert all(m & (1 << k) for m, k in zip(pair_masks(p, pp, 'front'), keys[0]))
+        assert forward(forward(p, keys[0]), keys[1]) == z
+        assert projected_check(p, pp, keys[0], keys[1], 'front')
+        altered = keys[0].copy()
+        altered[5] ^= 1
+        da = xor(forward(forward(p, altered), keys[1]), forward(forward(pp, altered), keys[1]))
+        assert projected_check(p, pp, altered, keys[1], 'front') == (da == alpha)
+        if da != alpha:
+            altered_failures += 1
+            if witness is None:
+                witness = {'master_key': master, 'P': hx(p), 'P_prime': hx(pp),
+                           'K0': hx(keys[0]), 'K0_altered': hx(altered), 'K1': hx(keys[1]),
+                           'original_delta_X2': hx(alpha), 'altered_delta_X2': hx(da),
+                           'scope': 'free round-key dependency witness, not two master-key collision'}
+        w = vec() + vec()
+        wp = xor(w, delta)
+        c = forward(forward(w, keys[12]), keys[13])
+        cp = forward(forward(wp, keys[12]), keys[13])
+        assert mask_ok(xor(c, cp), '**********20*0*0')
+        assert all(m & (1 << k) for m, k in zip(pair_masks(c, cp, 'back'), keys[13]))
+        assert backward(backward(c, keys[13]), keys[12]) == w
+        assert projected_check(c, cp, keys[13], keys[12], 'back')
+        changed = keys[13].copy()
+        changed[rng.randrange(8)] ^= rng.randrange(1, 16)
+        actual = xor(backward(backward(c, changed), keys[12]), backward(backward(cp, changed), keys[12]))
+        assert projected_check(c, cp, changed, keys[12], 'back') == (actual == delta)
+        assert keys[0][4] ^ keys[1][3] == keys[13][3] ^ S[keys[13][7] ^ keys[12][0] ^ 13]
+    return {'trials_each_side': n, 'true_local_key_retained': True, 'bridge_passes': n,
+            'projected_vs_full_comparisons': 4 * n, 'bridge_tag_passes': n,
+            'master_reconstruction_passes': n,
+            'K0_5_alteration_changes_endpoint': altered_failures, 'dependency_witness': witness}
+
+
+def synthetic_checks(n, side):
+    # Two independent mask-conditioned pairs, not linked through encryption.
+    feasible = [0] * 8
+    joint_nonempty = [0] * 8
+    pair_sizes = [0] * 8
+    joint_sizes = [0] * 8
+    product_sums = [0] * 256
+    for _ in range(n):
+        p, pp = synthetic_pair(side)
+        q, qp = synthetic_pair(side)
+        first, second = pair_masks(p, pp, side), pair_masks(q, qp, side)
+        sizes = [(a & b).bit_count() for a, b in zip(first, second)]
+        for j in range(8):
+            feasible[j] += first[j] != 0
+            joint_nonempty[j] += sizes[j] != 0
+            pair_sizes[j] += first[j].bit_count()
+            joint_sizes[j] += sizes[j]
+        products = [1] * 256
+        for subset in range(1, 256):
+            bit = subset & -subset
+            products[subset] = products[subset ^ bit] * sizes[bit.bit_length() - 1]
+        for subset, count in enumerate(products):
+            product_sums[subset] += count
+    # Exact DP optimum for THIS finite sample and unit-cost enumeration model.
+    # Not a global optimum, and no precomputation/key-schedule/recovery cost.
+    costs, orders = [0] + [float('inf')] * 255, [[] for _ in range(256)]
+    for subset in range(1, 256):
+        for j in range(8):
+            if subset & (1 << j):
+                prev = subset ^ (1 << j)
+                cost = costs[prev] + product_sums[subset]
+                if cost < costs[subset]:
+                    costs[subset], orders[subset] = cost, orders[prev] + [j]
+    return {'model': 'independent synthetic masked pairs; NOT cipher quartet distribution',
+            'trials': n, 'side': side,
+            'per_position': [{'j': j, 'pair_feasible_count': feasible[j],
+                              'mean_pair_key_count': pair_sizes[j] / n,
+                              'joint_nonempty_count': joint_nonempty[j],
+                              'mean_shared_key_count': joint_sizes[j] / n} for j in range(8)],
+            'sample_unit_enumeration_optimal_order': orders[255],
+            'sample_mean_enumerated_prefixes': costs[255] / n,
+            'mean_complete_local_key_assignments': product_sums[255] / n,
+            'warning': 'zero observations are not impossibility proofs; no attack exponent inferred'}
+
+
+def run():
+    result = {'seed': SEED, 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
+              'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'local_exhaustive': exhaustive_local(), 'positive': positive_checks(10000),
+              'synthetic': [synthetic_checks(20000, side) for side in ('front', 'back')]}
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    run()
