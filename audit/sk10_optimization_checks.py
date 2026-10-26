@@ -174,8 +174,10 @@ def projected_check(x, y, k_outer, k_inner, side):
 
 def positive_checks(n):
     witness = None
-    altered_endpoint_changes = 0
-    altered_same_endpoint_mask_rejections = 0
+    front_altered_endpoint_changes = 0
+    back_altered_endpoint_changes = 0
+    front_same_endpoint_mask_rejections = 0
+    back_same_endpoint_mask_rejections = 0
     front_fixed_pass = front_full_pass = front_projected_pass = 0
     back_fixed_pass = back_full_pass = back_projected_pass = 0
     front_key_retained = back_key_retained = 0
@@ -227,7 +229,7 @@ def positive_checks(n):
                  forward(forward(pp, altered), keys[1]))
         altered_projected = projected_check(p, pp, altered, keys[1], 'front')
         if da != alpha:
-            altered_endpoint_changes += 1
+            front_altered_endpoint_changes += 1
             assert not altered_projected
             if witness is None:
                 witness = {'master_key': master, 'P': hx(p), 'P_prime': hx(pp),
@@ -235,7 +237,7 @@ def positive_checks(n):
                            'original_delta_X2': hx(alpha), 'altered_delta_X2': hx(da),
                            'scope': 'free round-key dependency witness, not two master-key collision'}
         elif not altered_projected:
-            altered_same_endpoint_mask_rejections += 1
+            front_same_endpoint_mask_rejections += 1
         if altered_projected:
             assert da == alpha
 
@@ -271,15 +273,17 @@ def positive_checks(n):
         altered_delta = xor(altered_w, altered_wp)
         altered_back_projected = projected_check(c, cp, changed, keys[12], 'back')
         if altered_delta != delta:
+            back_altered_endpoint_changes += 1
             assert not altered_back_projected
         elif not altered_back_projected:
-            altered_same_endpoint_mask_rejections += 1
+            back_same_endpoint_mask_rejections += 1
         if altered_back_projected:
             assert altered_delta == delta
 
     return {
         'boundary_samples_each_side': n,
-        'fixed_symbols_passed_each_side': n,
+        'fixed_symbols_passed_front': front_fixed_pass,
+        'fixed_symbols_passed_back': back_fixed_pass,
         'front_full_activity_mask_passes': front_full_pass,
         'front_full_activity_mask_rejected': n - front_full_pass,
         'back_full_activity_mask_passes': back_full_pass,
@@ -289,8 +293,11 @@ def positive_checks(n):
         'true_local_key_retained_front': front_key_retained,
         'true_local_key_retained_back': back_key_retained,
         'boundary_formula_checks': formula_checks,
-        'altered_key_endpoint_changes': altered_endpoint_changes,
-        'altered_same_endpoint_but_activity_rejections': altered_same_endpoint_mask_rejections,
+        'front_K0_5_altered_endpoint_changes': front_altered_endpoint_changes,
+        'back_outer_key_altered_endpoint_changes': back_altered_endpoint_changes,
+        'altered_key_endpoint_changes_combined': front_altered_endpoint_changes + back_altered_endpoint_changes,
+        'front_same_endpoint_but_activity_rejections': front_same_endpoint_mask_rejections,
+        'back_same_endpoint_but_activity_rejections': back_same_endpoint_mask_rejections,
         'dependency_witness': witness,
         'warning': 'boundary samples are conditioned on the central difference, not a full Rectangle quartet or attack-probability sample'
     }
@@ -337,7 +344,20 @@ def synthetic_checks(n, side):
             'sample_unit_enumeration_optimal_order': orders[255],
             'sample_mean_enumerated_prefixes': costs[255] / n,
             'mean_complete_local_key_assignments': product_sums[255] / n,
-            'warning': 'zero observations are not impossibility proofs; no attack exponent inferred'}
+            'warning': 'input stars are sampled nonzero, but these synthetic pairs are not filtered by all internal path masks or DDT support; zero observations are not impossibility proofs and no attack exponent is inferred'}
+
+
+def activity_semantics_checks():
+    """Regression checks: active '*' positions must be nonzero before DDT use."""
+    ddt00 = sum((S[x] ^ S[x]) == 0 for x in range(16))
+    assert ddt00 == 16
+    assert not mask_ok([0] * 8, '********')
+    assert not mask_ok([1, 2, 0, 4, 0, 0, 5, 0], '****00*0')
+    assert mask_ok([1, 2, 3, 4, 0, 0, 5, 0], '****00*0')
+    return {'DDT_0_0': ddt00,
+            'active_a0_b0_rejected_before_DDT': True,
+            'fixed_zero_positions_accept_zero_difference': True,
+            'result': 'PASS'}
 
 
 def direct_formula_checks(n=5000):
@@ -361,6 +381,7 @@ def run():
     result = {'seed': SEED, 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
               'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'local_exhaustive': exhaustive_local(),
+              'activity_semantics': activity_semantics_checks(),
               'direct_formula_replay': direct_formula_checks(5000),
               'boundary_replay': positive_checks(10000),
               'synthetic': [synthetic_checks(20000, side) for side in ('front', 'back')]}
