@@ -2,6 +2,8 @@
 
 日期：2026-10-23。对应 [理论补充稿](Splight_SK10_Complexity_Optimization_Candidates.md) §7–9。
 
+2026-10-26 符号同步说明：正文采用 $RK_i$、$Xl_i,Xr_i$，测试记录中的 $Q_i=RK_i$；输入端差分为 $\Delta$，输出端差分为 $\nabla$。密钥状态仍为 $U_i,V_i,W_i,T_i$。测试次数、种子、原始十六进制数值和脚本散列均保留，代码内部标识不作机械改名。基线已按作者确认补入 $RK_0[5]$ 的直接状态依赖，这不是新增预猜测技术。
+
 ## 1. 复现与测试范围
 
 脚本：[sk10_optimization_checks.py](../audit/sk10_optimization_checks.py)。在项目根目录运行：
