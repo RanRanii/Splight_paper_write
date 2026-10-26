@@ -31,8 +31,85 @@ def backward(x, k):
     return x[8:] + xor(mod['round_function'](x[8:], k, par), ror(x[:8]))
 
 
-def mask_ok(d, mask):
+def fixed_mask_ok(d, mask):
+    """Check only fixed symbols; '*' is deliberately ignored."""
     return all(c == '*' or int(c, 16) == x for x, c in zip(d, mask))
+
+
+def mask_ok(d, mask):
+    """Check the full truncated-difference mask: '*' means NONZERO."""
+    return all((x != 0) if c == '*' else (int(c, 16) == x)
+               for x, c in zip(d, mask))
+
+
+def trace_rounds(x, round_keys):
+    """Trace states and intermediate Y/L/A/Z values using the current enc.py."""
+    states = [x[:]]
+    parts = []
+    for rk in round_keys:
+        state = states[-1]
+        left, right = state[:8], state[8:]
+        y = [S[v] for v in left]
+        l = mix(y)
+        a = xor(l, rk)
+        z = [S[v] for v in a]
+        next_state = forward(state, rk)
+        assert next_state == rol(xor(z, right)) + left
+        parts.append({'Xl': left, 'Xr': right, 'Y': y, 'L': l, 'A': a, 'Z': z})
+        states.append(next_state)
+    return states, parts
+
+
+def formula_check(states_a, parts_a, states_b, parts_b, r):
+    """Compare actual ΔZ_r against SHI^{-2}(ΔXl_{r+1}) XOR ΔXr_r."""
+    actual = xor(parts_a[r]['Z'], parts_b[r]['Z'])
+    target = xor(ror(xor(states_a[r + 1][:8], states_b[r + 1][:8])),
+                 xor(states_a[r][8:], states_b[r][8:]))
+    assert actual == target, {'round': r, 'actual': hx(actual), 'target': hx(target)}
+
+
+def front_mask_status(states_a, parts_a, states_b, parts_b):
+    items = [
+        ('Xl0', xor(states_a[0][:8], states_b[0][:8]), '****00*0'),
+        ('Xr0', xor(states_a[0][8:], states_b[0][8:]), '*****2**'),
+        ('Y0', xor(parts_a[0]['Y'], parts_b[0]['Y']), '****00*0'),
+        ('L0', xor(parts_a[0]['L'], parts_b[0]['L']), '*****0**'),
+        ('A0', xor(parts_a[0]['A'], parts_b[0]['A']), '*****0**'),
+        ('Z0', xor(parts_a[0]['Z'], parts_b[0]['Z']), '*****0**'),
+        ('Xl1', xor(states_a[1][:8], states_b[1][:8]), '22020200'),
+        ('Xr1', xor(states_a[1][8:], states_b[1][8:]), '****00*0'),
+        ('Y1', xor(parts_a[1]['Y'], parts_b[1]['Y']), '**0*0*00'),
+        ('L1', xor(parts_a[1]['L'], parts_b[1]['L']), '****00*0'),
+        ('A1', xor(parts_a[1]['A'], parts_b[1]['A']), '****00*0'),
+        ('Z1', xor(parts_a[1]['Z'], parts_b[1]['Z']), '****00*0'),
+        ('Xl2', xor(states_a[2][:8], states_b[2][:8]), '20000000'),
+        ('Xr2', xor(states_a[2][8:], states_b[2][8:]), '22020200'),
+    ]
+    return {name: {'diff': hx(d), 'fixed_ok': fixed_mask_ok(d, m),
+                   'full_ok': mask_ok(d, m), 'mask': m}
+            for name, d, m in items}
+
+
+def back_mask_status(states_a, parts_a, states_b, parts_b):
+    items = [
+        ('Xl12', xor(states_a[0][:8], states_b[0][:8]), '00200200'),
+        ('Xr12', xor(states_a[0][8:], states_b[0][8:]), '00002000'),
+        ('Y12', xor(parts_a[0]['Y'], parts_b[0]['Y']), '00*00*00'),
+        ('L12', xor(parts_a[0]['L'], parts_b[0]['L']), '*0**00*0'),
+        ('A12', xor(parts_a[0]['A'], parts_b[0]['A']), '*0**00*0'),
+        ('Z12', xor(parts_a[0]['Z'], parts_b[0]['Z']), '*0**00*0'),
+        ('Xl13', xor(states_a[1][:8], states_b[1][:8]), '**20*0*0'),
+        ('Xr13', xor(states_a[1][8:], states_b[1][8:]), '00200200'),
+        ('Y13', xor(parts_a[1]['Y'], parts_b[1]['Y']), '***0*0*0'),
+        ('L13', xor(parts_a[1]['L'], parts_b[1]['L']), '********'),
+        ('A13', xor(parts_a[1]['A'], parts_b[1]['A']), '********'),
+        ('Z13', xor(parts_a[1]['Z'], parts_b[1]['Z']), '********'),
+        ('Xl14', xor(states_a[2][:8], states_b[2][:8]), '********'),
+        ('Xr14', xor(states_a[2][8:], states_b[2][8:]), '**20*0*0'),
+    ]
+    return {name: {'diff': hx(d), 'fixed_ok': fixed_mask_ok(d, m),
+                   'full_ok': mask_ok(d, m), 'mask': m}
+            for name, d, m in items}
 
 
 def keymask(a, ap, b):
@@ -52,7 +129,8 @@ def pair_masks(x, y, side):
 def synthetic_pair(side):
     mask = '****00*0*****2**' if side == 'front' else '**********20*0*0'
     x = vec() + vec()
-    d = [rng.randrange(16) if c == '*' else int(c, 16) for c in mask]
+    # In these truncated-difference masks, '*' means a NONZERO nibble difference.
+    d = [rng.randrange(1, 16) if c == '*' else int(c, 16) for c in mask]
     return x, xor(x, d)
 
 
@@ -67,6 +145,7 @@ def exhaustive_local():
 
 
 def projected_check(x, y, k_outer, k_inner, side):
+    """Exact local check including '*' => nonzero activity requirements."""
     if side == 'front':
         u, v = forward(x, k_outer), forward(y, k_outer)
         if xor(u[:8], v[:8]) != alpha[8:]:
@@ -82,17 +161,26 @@ def projected_check(x, y, k_outer, k_inner, side):
         target = xor(delta[8:], ror(xor(u[:8], v[:8])))
         active = {0, 2, 3, 6}
     for j in range(8):
+        a = ax[j] ^ ay[j]
+        b = target[j]
         if j in active:
-            if S[ax[j] ^ k_inner[j]] ^ S[ay[j] ^ k_inner[j]] != target[j]:
+            if a == 0 or b == 0:
                 return False
-        elif ax[j] != ay[j] or target[j] != 0:
+            if S[ax[j] ^ k_inner[j]] ^ S[ay[j] ^ k_inner[j]] != b:
+                return False
+        elif a != 0 or b != 0:
             return False
     return True
 
-
 def positive_checks(n):
     witness = None
-    altered_failures = 0
+    altered_endpoint_changes = 0
+    altered_same_endpoint_mask_rejections = 0
+    front_fixed_pass = front_full_pass = front_projected_pass = 0
+    back_fixed_pass = back_full_pass = back_projected_pass = 0
+    front_key_retained = back_key_retained = 0
+    formula_checks = 0
+
     for _ in range(n):
         master = hx(vec() + vec() + vec() + vec())
         keys = mod['key_schedule'](master, par)
@@ -104,44 +192,108 @@ def positive_checks(n):
         t0 = xor(xor(keys[2], core(keys[1])), constant(2))
         assert hx(u0 + v0 + w0 + t0) == master
         assert keys[13][7] == keys[12][0] ^ SI[keys[13][3] ^ keys[0][4] ^ keys[1][3]] ^ 13
-        # Independently constructed positive pairs on each side, NOT a rectangle.
+
+        # Front: sample X2 with exact ΔX2=alpha, then invert rounds 1 and 0.
         z = vec() + vec()
         zp = xor(z, alpha)
         p = backward(backward(z, keys[1]), keys[0])
         pp = backward(backward(zp, keys[1]), keys[0])
-        assert mask_ok(xor(p, pp), '****00*0*****2**')
+        states, parts = trace_rounds(p, keys[:2])
+        states_p, parts_p = trace_rounds(pp, keys[:2])
+        assert states[2] == z and states_p[2] == zp
+        assert xor(states[2], states_p[2]) == alpha
+        front_status = front_mask_status(states, parts, states_p, parts_p)
+        assert all(v['fixed_ok'] for v in front_status.values())
+        front_fixed_pass += 1
+        front_full_ok = all(v['full_ok'] for v in front_status.values())
+        front_full_pass += int(front_full_ok)
+        formula_check(states, parts, states_p, parts_p, 0)
+        formula_check(states, parts, states_p, parts_p, 1)
+        formula_checks += 2
+
+        # The true round key satisfies the exact local equations even if the
+        # pair fails the separate truncated-path activity mask.
         assert all(m & (1 << k) for m, k in zip(pair_masks(p, pp, 'front'), keys[0]))
+        front_key_retained += 1
+        inner1_mask_ok = all(front_status[name]['full_ok'] for name in ('Y1', 'L1', 'A1', 'Z1'))
+        front_projected = projected_check(p, pp, keys[0], keys[1], 'front')
+        assert front_projected == inner1_mask_ok
+        front_projected_pass += int(front_projected)
         assert forward(forward(p, keys[0]), keys[1]) == z
-        assert projected_check(p, pp, keys[0], keys[1], 'front')
+
         altered = keys[0].copy()
         altered[5] ^= 1
-        da = xor(forward(forward(p, altered), keys[1]), forward(forward(pp, altered), keys[1]))
-        assert projected_check(p, pp, altered, keys[1], 'front') == (da == alpha)
+        da = xor(forward(forward(p, altered), keys[1]),
+                 forward(forward(pp, altered), keys[1]))
+        altered_projected = projected_check(p, pp, altered, keys[1], 'front')
         if da != alpha:
-            altered_failures += 1
+            altered_endpoint_changes += 1
+            assert not altered_projected
             if witness is None:
                 witness = {'master_key': master, 'P': hx(p), 'P_prime': hx(pp),
                            'K0': hx(keys[0]), 'K0_altered': hx(altered), 'K1': hx(keys[1]),
                            'original_delta_X2': hx(alpha), 'altered_delta_X2': hx(da),
                            'scope': 'free round-key dependency witness, not two master-key collision'}
+        elif not altered_projected:
+            altered_same_endpoint_mask_rejections += 1
+        if altered_projected:
+            assert da == alpha
+
+        # Back: sample X12 with exact ΔX12=delta, then encrypt rounds 12 and 13.
         w = vec() + vec()
         wp = xor(w, delta)
-        c = forward(forward(w, keys[12]), keys[13])
-        cp = forward(forward(wp, keys[12]), keys[13])
-        assert mask_ok(xor(c, cp), '**********20*0*0')
+        states_b, parts_b = trace_rounds(w, keys[12:14])
+        states_bp, parts_bp = trace_rounds(wp, keys[12:14])
+        assert states_b[0] == w and states_bp[0] == wp
+        assert xor(states_b[0], states_bp[0]) == delta
+        c, cp = states_b[2], states_bp[2]
+        back_status = back_mask_status(states_b, parts_b, states_bp, parts_bp)
+        assert all(v['fixed_ok'] for v in back_status.values())
+        back_fixed_pass += 1
+        back_full_ok = all(v['full_ok'] for v in back_status.values())
+        back_full_pass += int(back_full_ok)
+        formula_check(states_b, parts_b, states_bp, parts_bp, 0)
+        formula_check(states_b, parts_b, states_bp, parts_bp, 1)
+        formula_checks += 2
+
         assert all(m & (1 << k) for m, k in zip(pair_masks(c, cp, 'back'), keys[13]))
+        back_key_retained += 1
+        inner12_mask_ok = all(back_status[name]['full_ok'] for name in ('Y12', 'L12', 'A12', 'Z12'))
+        back_projected = projected_check(c, cp, keys[13], keys[12], 'back')
+        assert back_projected == inner12_mask_ok
+        back_projected_pass += int(back_projected)
         assert backward(backward(c, keys[13]), keys[12]) == w
-        assert projected_check(c, cp, keys[13], keys[12], 'back')
+
         changed = keys[13].copy()
         changed[rng.randrange(8)] ^= rng.randrange(1, 16)
-        actual = xor(backward(backward(c, changed), keys[12]), backward(backward(cp, changed), keys[12]))
-        assert projected_check(c, cp, changed, keys[12], 'back') == (actual == delta)
-        assert keys[0][4] ^ keys[1][3] == keys[13][3] ^ S[keys[13][7] ^ keys[12][0] ^ 13]
-    return {'trials_each_side': n, 'true_local_key_retained': True, 'bridge_passes': n,
-            'projected_vs_full_comparisons': 4 * n, 'bridge_tag_passes': n,
-            'master_reconstruction_passes': n,
-            'K0_5_alteration_changes_endpoint': altered_failures, 'dependency_witness': witness}
+        altered_w = backward(backward(c, changed), keys[12])
+        altered_wp = backward(backward(cp, changed), keys[12])
+        altered_delta = xor(altered_w, altered_wp)
+        altered_back_projected = projected_check(c, cp, changed, keys[12], 'back')
+        if altered_delta != delta:
+            assert not altered_back_projected
+        elif not altered_back_projected:
+            altered_same_endpoint_mask_rejections += 1
+        if altered_back_projected:
+            assert altered_delta == delta
 
+    return {
+        'boundary_samples_each_side': n,
+        'fixed_symbols_passed_each_side': n,
+        'front_full_activity_mask_passes': front_full_pass,
+        'front_full_activity_mask_rejected': n - front_full_pass,
+        'back_full_activity_mask_passes': back_full_pass,
+        'back_full_activity_mask_rejected': n - back_full_pass,
+        'front_round1_projected_check_passes': front_projected_pass,
+        'back_round12_projected_check_passes': back_projected_pass,
+        'true_local_key_retained_front': front_key_retained,
+        'true_local_key_retained_back': back_key_retained,
+        'boundary_formula_checks': formula_checks,
+        'altered_key_endpoint_changes': altered_endpoint_changes,
+        'altered_same_endpoint_but_activity_rejections': altered_same_endpoint_mask_rejections,
+        'dependency_witness': witness,
+        'warning': 'boundary samples are conditioned on the central difference, not a full Rectangle quartet or attack-probability sample'
+    }
 
 def synthetic_checks(n, side):
     # Two independent mask-conditioned pairs, not linked through encryption.
@@ -188,10 +340,29 @@ def synthetic_checks(n, side):
             'warning': 'zero observations are not impossibility proofs; no attack exponent inferred'}
 
 
+def direct_formula_checks(n=5000):
+    local_rng = random.Random(SEED + 1)
+    checks = 0
+    for _ in range(n):
+        master = [local_rng.randrange(16) for _ in range(32)]
+        keys = mod['key_schedule'](hx(master), par)
+        p = [local_rng.randrange(16) for _ in range(16)]
+        pp = [local_rng.randrange(16) for _ in range(16)]
+        states, parts = trace_rounds(p, keys)
+        states_p, parts_p = trace_rounds(pp, keys)
+        for r in (0, 1, 12, 13):
+            formula_check(states, parts, states_p, parts_p, r)
+            checks += 1
+    return {'random_state_pairs': n, 'rounds_checked': [0, 1, 12, 13],
+            'formula_checks': checks, 'result': 'PASS'}
+
+
 def run():
     result = {'seed': SEED, 'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
               'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              'local_exhaustive': exhaustive_local(), 'positive': positive_checks(10000),
+              'local_exhaustive': exhaustive_local(),
+              'direct_formula_replay': direct_formula_checks(5000),
+              'boundary_replay': positive_checks(10000),
               'synthetic': [synthetic_checks(20000, side) for side in ('front', 'back')]}
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
