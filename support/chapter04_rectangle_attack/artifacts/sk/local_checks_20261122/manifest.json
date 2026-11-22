@@ -1,0 +1,38 @@
+{
+  "study_date": "2026-11-22",
+  "recorded_at_utc": "2026-11-22T14:39:23.579330+00:00",
+  "command": [
+    "C:\\Users\\27243\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\audit\\sk10_execution_checks.py"
+  ],
+  "cwd": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write",
+  "exit_code": 0,
+  "wall_seconds": 0.8353866999968886,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "",
+  "processor": "",
+  "seed": 20261027,
+  "inputs": [
+    {
+      "path": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\audit\\sk10_execution_checks.py",
+      "sha256": "18b81b8b208636eacb341fbbf206b5b36007e15844d376dc2b50300990538d65"
+    },
+    {
+      "path": "E:\\Codex_project\\Splight_研究辅助\\Splight算法绘图\\Splight_implement_py\\enc.py",
+      "sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867"
+    },
+    {
+      "path": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\run_local_checks.py",
+      "sha256": "2212d7d72655e3051751ded181897e0e7969fa97ad37dea38ee055b7919b5bf3"
+    },
+    {
+      "path": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\audit\\sk10_optimization_checks.py",
+      "sha256": "b429fbfe84bccf9ea7cd694646106fcd3fab73bd9333cbf85c5564d5bd0da044"
+    }
+  ],
+  "notes": [
+    "Local equation/structure checks only; no core-probability or attack validation."
+  ]
+}

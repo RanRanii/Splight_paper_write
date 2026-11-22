@@ -1,0 +1,39 @@
+{
+  "study_date": "2026-11-22",
+  "result": "PASS",
+  "inputs_enumerated": 32,
+  "eta2_hex": [
+    "8",
+    "9",
+    "A",
+    "B",
+    "D",
+    "F"
+  ],
+  "eta6_hex": [
+    "2",
+    "4",
+    "8",
+    "C"
+  ],
+  "ddt_rows": {
+    "2": {
+      "6": 4,
+      "2": 4,
+      "8": 4,
+      "E": 4
+    },
+    "8": {
+      "D": 2,
+      "F": 2,
+      "9": 2,
+      "B": 2,
+      "A": 4,
+      "8": 4
+    }
+  },
+  "implementation_sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+  "script_sha256": "a78ec6163dad1f9680b89ca3914238fe7cd8e071a076345cb2fcfb70f171a9a2",
+  "scope": "local D_S(8) and D_S(2) XOR A supports only",
+  "not_proved": "all 24 pairs jointly realizable by four master keys"
+}

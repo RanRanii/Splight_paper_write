@@ -1,0 +1,37 @@
+{
+  "seed": 20261027,
+  "result": "PASS",
+  "source_sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+  "script_sha256": "18b81b8b208636eacb341fbbf206b5b36007e15844d376dc2b50300990538d65",
+  "endpoint": {
+    "endpoint_comparisons": 8000,
+    "master_and_bridge_checks": 2000,
+    "valid_front_pairs_rejected_by_nonzero_star_mask": 990
+  },
+  "counting": {
+    "toy_edges": 32,
+    "oriented_disjoint_quartets": 800,
+    "permutation_output_tuples": 1680,
+    "exact_mask_probability": "2/21",
+    "hash_join_equals_brute_force": true
+  },
+  "dependencies": {
+    "linear_columns": 8,
+    "dependency_rows": 16
+  },
+  "lookup": {
+    "equations_checked": 4096,
+    "nonzero_input_ddt_values": [
+      0,
+      2,
+      4
+    ],
+    "lookup_entries": 4096,
+    "lookup_bytes_uint16": 8192
+  },
+  "optimization": {
+    "shared_key_intersections": 1000,
+    "tag_joins_with_multiplicity": 1000
+  },
+  "scope": "local endpoint, recovery and counting checks; not a full attack experiment"
+}

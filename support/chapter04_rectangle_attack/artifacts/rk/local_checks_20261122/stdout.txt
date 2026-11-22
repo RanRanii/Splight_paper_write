@@ -1,0 +1,4 @@
+PASS: {'front_positive': 1000, 'front_random': 1000, 'suffix_positive': 1000, 'suffix_random': 1000, 'suffix_perturbations': 16000, 'signature_inversions': 2000}
+Default ranking model P_S = 0.7583312480585223
+Scope: local pairwise equations and partial signatures only.
+Not tested: joint master-key feasibility, core probability, candidate counts.

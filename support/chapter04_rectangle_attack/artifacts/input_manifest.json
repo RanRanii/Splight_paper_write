@@ -1,0 +1,51 @@
+{
+    "study_date":  "2026-11-22",
+    "repository_head":  "7b2adae211380a2d8a707c1cfce75a87ef0cf952",
+    "note":  "Working-tree hashes, including any uncommitted inputs; not a clean-commit claim.",
+    "inputs":  [
+                   {
+                       "path":  "draft/chapters/03_boomerang_search.md",
+                       "sha256":  "160155CE42BD0724075D8AE164061CABAA56A353965C69C59CED527306B4D1FF"
+                   },
+                   {
+                       "path":  "draft/chapters/04_rectangle_attack.md",
+                       "sha256":  "0244A34B410F4B2C8171B1D34E50450F7A02B831CE754B91754261952B0DF93C"
+                   },
+                   {
+                       "path":  "decisions/terminology_and_scope.md",
+                       "sha256":  "10B2EDFFDFF8838A1D1EEABA6EB0495B4779FC41E8541944C5ED8C3F99001684"
+                   },
+                   {
+                       "path":  "decisions/boomerang_probability_support.md",
+                       "sha256":  "7176F713C53B0AA8A63F7B50F958D7B484F4AEE070B6D727BD2D4F3FE3916781"
+                   },
+                   {
+                       "path":  "other_docs/Splight_SK10_Basic_Rectangle_Key_Recovery.md",
+                       "sha256":  "C868A15510FCF18E9CD75C0C95C719CF780970489CB5D18F30FC2C19E606B7A1"
+                   },
+                   {
+                       "path":  "other_docs/Splight_SK10_Key_Bridging_Derivation.md",
+                       "sha256":  "57752E4FE64D8CA5E9A11BF7EFCF0AEA2B5F8AE34D9CEAB673E15E2753635A8E"
+                   },
+                   {
+                       "path":  "other_docs/Splight_SK10_Complexity_Optimization_Candidates.md",
+                       "sha256":  "70155C5E3BB4B5A88D1AA03843385A120EEC53DA3099A62C5DF691AAC7EF8429"
+                   },
+                   {
+                       "path":  "other_docs/Splight_RK18_Basic_Rectangle_Key_Recovery.md",
+                       "sha256":  "C8597E63B05A598811296688DCC64814E556C709B11F89018237D11D84645024"
+                   },
+                   {
+                       "path":  "other_docs/Splight_RK18_Rectangle_Optimization.md",
+                       "sha256":  "1E08D233307714778FAA9CB4FAA7E8F51C773B3DC82C248F334FE6A0FACCA1D1"
+                   },
+                   {
+                       "path":  "draft/figures/ch04_sk_14r_2_10_2.pdf",
+                       "sha256":  "2FA64DDB310FE02A5DF68A80CB4A10A2E5A71781F9420741E41128E8AEA0CCFF"
+                   },
+                   {
+                       "path":  "draft/figures/ch04_rk_22r_2_18_2.pdf",
+                       "sha256":  "ACC67D87E4B8259B82C4277C561791A160E98BBE8371963E51146159D192373D"
+                   }
+               ]
+}

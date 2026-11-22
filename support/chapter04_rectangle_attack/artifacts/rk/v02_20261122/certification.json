@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-11-22T15:20:32.160779+00:00",
+  "script_sha256": "9d3d1700dd23467d9ac5c89b16a6a4503c650bec74af548f897be1e32116c11f",
+  "profiles": [
+    {
+      "profile": "baseline",
+      "source_result_sha256": "0342db827963910292b96a90c42e04f8ec9f23e91b09a4e6749010f6f14e7eea",
+      "checks": {
+        "exported_constraints_with_fixed_four_keys_sat": true,
+        "delta_key_matches_both_edges": true,
+        "nabla_key_matches_both_edges": true,
+        "smt2_hash_matches": true,
+        "implementation_hash_matches": true,
+        "source_script_hash_matches": true,
+        "fresh_replay_pass": true
+      },
+      "result": "PASS"
+    },
+    {
+      "profile": "with_middle",
+      "source_result_sha256": "0b19022261ef8ed025dc3f4e6f645d34bece611d1baf5a1fcc429494d838ff46",
+      "checks": {
+        "exported_constraints_with_fixed_four_keys_sat": true,
+        "delta_key_matches_both_edges": true,
+        "nabla_key_matches_both_edges": true,
+        "smt2_hash_matches": true,
+        "implementation_hash_matches": true,
+        "source_script_hash_matches": true,
+        "fresh_replay_pass": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

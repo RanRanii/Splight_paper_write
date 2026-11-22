@@ -1,0 +1,283 @@
+{
+  "study_date": "2026-11-22",
+  "generated_at_utc": "2026-11-22T14:38:37.191242+00:00",
+  "python": "3.12.10",
+  "script_sha256": "8e7e6f903c4d9410193d940379779101459849bfb1df462cefa02494e0ab19bf",
+  "scope": "conditional formula recomputation, not measured attack costs",
+  "cluster_path_sum": {
+    "exact": "5/8192",
+    "log2": -10.678071905112638,
+    "display_power_of_two": "2^(-10.68)"
+  },
+  "sk_full_codebook_mu": {
+    "exact": "262396028129895283816261365625/618970019642690137449562112",
+    "log2": 8.727660633882067,
+    "display_power_of_two": "2^(8.73)"
+  },
+  "rows": [
+    {
+      "mode": "SK",
+      "scenario": "fixed_original_D",
+      "structures_y": 8192,
+      "D": {
+        "exact": "4611686018427387904",
+        "log2": 62.0,
+        "display_power_of_two": "2^(62.00)"
+      },
+      "total_queries": {
+        "exact": "4611686018427387904",
+        "log2": 62.0,
+        "display_power_of_two": "2^(62.00)"
+      },
+      "PB": {
+        "exact": "28449034375/309485009821345068724781056",
+        "log2": -53.27233936611793,
+        "display_power_of_two": "2^(-53.27)"
+      },
+      "PR": {
+        "exact": "28449034375/5708990770823839524233143877797980545530986496",
+        "log2": -117.27233936611793,
+        "display_power_of_two": "2^(-117.27)"
+      },
+      "mu": {
+        "exact": "65599007032473820932728565625/2475880078570760549798248448",
+        "log2": 4.727660633882067,
+        "display_power_of_two": "2^(4.73)"
+      },
+      "candidate_pairs": {
+        "exact": "649037107316853453566312041152512",
+        "log2": 109.0,
+        "display_power_of_two": "2^(109.00)"
+      },
+      "oriented_pre_candidates": {
+        "exact": "421249166674228746426296701401956648761766490276579256415301926912",
+        "log2": 218.0,
+        "display_power_of_two": "2^(218.00)"
+      },
+      "reference_mask_probability": {
+        "exact": "104392974095064494134769441618516159445122154496/448364409670477197271006801548716831108930141763159307995",
+        "log2": -32.0,
+        "display_power_of_two": "2^(-32.00)"
+      },
+      "reference_quartets": {
+        "exact": "43975453344190266930311718059961482198765180162728177841976076062614612434010247183988946395389794457409764196352/448364409670477197271006801548716831108930141763159307995",
+        "log2": 186.00000000000003,
+        "display_power_of_two": "2^(186.00)"
+      },
+      "pair_payload_bytes": {
+        "exact": "12980742146337069071326240823050240",
+        "log2": 113.32192809488737,
+        "display_power_of_two": "2^(113.32)"
+      },
+      "ranking_success": null
+    },
+    {
+      "mode": "SK",
+      "scenario": "minimum_integer_structures_mu_ge_1",
+      "structures_y": 1592,
+      "D": {
+        "exact": "896216325846728704",
+        "log2": 59.63662462054365,
+        "display_power_of_two": "2^(59.64)"
+      },
+      "total_queries": {
+        "exact": "896216325846728704",
+        "log2": 59.63662462054365,
+        "display_power_of_two": "2^(59.64)"
+      },
+      "PB": {
+        "exact": "28449034375/309485009821345068724781056",
+        "log2": -53.27233936611793,
+        "display_power_of_two": "2^(-53.27)"
+      },
+      "PR": {
+        "exact": "28449034375/5708990770823839524233143877797980545530986496",
+        "log2": -117.27233936611793,
+        "display_power_of_two": "2^(-117.27)"
+      },
+      "mu": {
+        "exact": "2536900661614253689537464559375/2535301200456458802993406410752",
+        "log2": 0.0009098749693663422,
+        "display_power_of_two": "2^(0.00)"
+      },
+      "candidate_pairs": {
+        "exact": "126131234722708825448921968934912",
+        "log2": 106.63662462054364,
+        "display_power_of_two": "2^(106.64)"
+      },
+      "oriented_pre_candidates": {
+        "exact": "15909088372675068404428737492579217104205435917911160654619738112",
+        "log2": 213.27324924108729,
+        "display_power_of_two": "2^(213.27)"
+      },
+      "reference_mask_probability": {
+        "exact": "104392974095064494134769441618516159445122154496/448364409670477197271006801548716831108930141763159307995",
+        "log2": -32.0,
+        "display_power_of_two": "2^(-32.00)"
+      },
+      "reference_quartets": {
+        "exact": "1660797050364760164685448438843099576932199824657154029717481740329491163357999670223440641128475372020723351552/448364409670477197271006801548716831108930141763159307995",
+        "log2": 181.2732492410873,
+        "display_power_of_two": "2^(181.27)"
+      },
+      "pair_payload_bytes": {
+        "exact": "2522624694454176508978439378698240",
+        "log2": 110.95855271543101,
+        "display_power_of_two": "2^(110.96)"
+      },
+      "ranking_success": null
+    },
+    {
+      "mode": "RK",
+      "scenario": "fixed_original_D",
+      "structures_y": 268435456,
+      "D": {
+        "exact": "1152921504606846976",
+        "log2": 60.0,
+        "display_power_of_two": "2^(60.00)"
+      },
+      "total_queries": {
+        "exact": "4611686018427387904",
+        "log2": 62.0,
+        "display_power_of_two": "2^(62.00)"
+      },
+      "PB": {
+        "exact": "1145/73786976294838206464",
+        "log2": -55.83886811701569,
+        "display_power_of_two": "2^(-55.84)"
+      },
+      "PR": {
+        "exact": "1145/1361129467683753853853498429727072845824",
+        "log2": -119.83886811701569,
+        "display_power_of_two": "2^(-119.84)"
+      },
+      "mu": {
+        "exact": "1145/1024",
+        "log2": 0.16113188298430714,
+        "display_power_of_two": "2^(0.16)"
+      },
+      "pairs_per_group": {
+        "exact": "4951760157141521099596496896",
+        "log2": 92.0,
+        "display_power_of_two": "2^(92.00)"
+      },
+      "pairs_both_groups": {
+        "exact": "9903520314283042199192993792",
+        "log2": 93.0,
+        "display_power_of_two": "2^(93.00)"
+      },
+      "reference_quartets": {
+        "exact": "22300745198530623141535718272648361505980416",
+        "log2": 144.0,
+        "display_power_of_two": "2^(144.00)"
+      },
+      "reference_quartets_per_suffix": {
+        "exact": "72057594037927936",
+        "log2": 56.0,
+        "display_power_of_two": "2^(56.00)"
+      },
+      "pair_payload_optimized_bytes": {
+        "exact": "316912650057057350374175801344",
+        "log2": 98.0,
+        "display_power_of_two": "2^(98.00)"
+      },
+      "signature_evaluations_per_suffix": {
+        "exact": "4611686018427387904",
+        "log2": 62.0,
+        "display_power_of_two": "2^(62.00)"
+      },
+      "raw_records_bytes": {
+        "exact": "73786976294838206464",
+        "log2": 66.0,
+        "display_power_of_two": "2^(66.00)"
+      },
+      "SNR": {
+        "exact": "1145/4",
+        "log2": 8.161131882984307,
+        "display_power_of_two": "2^(8.16)"
+      },
+      "normal_rank_approx": 0.7807006998003907,
+      "rho_assumed": 9.5367431640625e-07
+    },
+    {
+      "mode": "RK",
+      "scenario": "minimum_integer_structures_mu_ge_1",
+      "structures_y": 253855814,
+      "D": {
+        "exact": "1090302419029458944",
+        "log2": 59.91943406125001,
+        "display_power_of_two": "2^(59.92)"
+      },
+      "total_queries": {
+        "exact": "4361209676117835776",
+        "log2": 61.91943406125001,
+        "display_power_of_two": "2^(61.92)"
+      },
+      "PB": {
+        "exact": "1145/73786976294838206464",
+        "log2": -55.83886811701569,
+        "display_power_of_two": "2^(-55.84)"
+      },
+      "PR": {
+        "exact": "1145/1361129467683753853853498429727072845824",
+        "log2": -119.83886811701569,
+        "display_power_of_two": "2^(-119.84)"
+      },
+      "mu": {
+        "exact": "18446744143833743105/18446744073709551616",
+        "log2": 5.484324105964333e-09,
+        "display_power_of_two": "2^(0.00)"
+      },
+      "pairs_per_group": {
+        "exact": "4682813232481214225054695424",
+        "log2": 91.91943406125,
+        "display_power_of_two": "2^(91.92)"
+      },
+      "pairs_both_groups": {
+        "exact": "9365626464962428450109390848",
+        "log2": 92.91943406125,
+        "display_power_of_two": "2^(92.92)"
+      },
+      "reference_quartets": {
+        "exact": "19944072637646203025048702730481720021221376",
+        "log2": 143.8388681225,
+        "display_power_of_two": "2^(143.84)"
+      },
+      "reference_quartets_per_suffix": {
+        "exact": "64442774301602596",
+        "log2": 55.83886812250001,
+        "display_power_of_two": "2^(55.84)"
+      },
+      "pair_payload_optimized_bytes": {
+        "exact": "299700046878797710403500507136",
+        "log2": 97.91943406125,
+        "display_power_of_two": "2^(97.92)"
+      },
+      "signature_evaluations_per_suffix": {
+        "exact": "4361209676117835776",
+        "log2": 61.91943406125001,
+        "display_power_of_two": "2^(61.92)"
+      },
+      "raw_records_bytes": {
+        "exact": "69779354817885372416",
+        "log2": 65.91943406125,
+        "display_power_of_two": "2^(65.92)"
+      },
+      "SNR": {
+        "exact": "1145/4",
+        "log2": 8.161131882984307,
+        "display_power_of_two": "2^(8.16)"
+      },
+      "normal_rank_approx": 0.7633836426542646,
+      "rho_assumed": 9.5367431640625e-07
+    }
+  ],
+  "limitations": [
+    "PB values inherit the declared clustering/Markov/key-average assumptions.",
+    "SK collision counts use the random-permutation reference model.",
+    "RK join counts use joint-uniform collision assumptions.",
+    "Normal ranking uses rho=2^-20; discrete low-count error is unvalidated.",
+    "Total time/storage and NG, NGamma, preimage costs remain unresolved.",
+    "Full-codebook ceiling ignores held-out verification reservations."
+  ]
+}

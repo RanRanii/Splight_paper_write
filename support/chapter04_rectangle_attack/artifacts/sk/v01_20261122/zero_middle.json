@@ -1,0 +1,72 @@
+{
+  "study_date": "2026-11-22",
+  "result": "PASS",
+  "master_key": "0A000AB4AAA0A13CAA00A044AA00A744",
+  "KS5": [
+    "00A000A8",
+    "0AA00A75",
+    "00A000A6",
+    "00A000A7"
+  ],
+  "backward_states": {
+    "5": [
+      "00A000A8",
+      "0AA00A75",
+      "00A000A6",
+      "00A000A7"
+    ],
+    "4": [
+      "00A000A7",
+      "0A000AAC",
+      "0AA00A75",
+      "00A000A6"
+    ],
+    "3": [
+      "00A000A6",
+      "0A000AB4",
+      "0A000AAC",
+      "0AA00A75"
+    ],
+    "2": [
+      "0AA00A75",
+      "AA00A744",
+      "0A000AB4",
+      "0A000AAC"
+    ],
+    "1": [
+      "0A000AAC",
+      "AA00A044",
+      "AA00A744",
+      "0A000AB4"
+    ],
+    "0": [
+      "0A000AB4",
+      "AAA0A13C",
+      "AA00A044",
+      "AA00A744"
+    ]
+  },
+  "roundkeys": [
+    "0A000AAC",
+    "0AA00A75",
+    "00A000A6",
+    "00A000A7",
+    "00A000A8",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00A000A9",
+    "0AA00A2A",
+    "AAA0A25B",
+    "AAAA2546",
+    "AAF254BE"
+  ],
+  "checks": {
+    "RK5_to_RK8_zero": true,
+    "forward_reaches_KS5": true
+  },
+  "script_sha256": "69f4f4686dc9e6abf557d439f629d26b96aff6510c343b0b4b38f15ae833924a",
+  "implementation_sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+  "scope": "unique key for four consecutive zero roundkeys; no cluster compatibility or probability proof"
+}

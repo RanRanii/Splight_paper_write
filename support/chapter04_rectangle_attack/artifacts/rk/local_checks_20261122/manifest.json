@@ -1,0 +1,41 @@
+{
+  "study_date": "2026-11-22",
+  "recorded_at_utc": "2026-11-22T14:39:24.432851+00:00",
+  "command": [
+    "C:\\Users\\27243\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\audit\\rk18_extension_checks.py",
+    "--implementation",
+    "E:\\Codex_project\\Splight_研究辅助\\Splight算法绘图\\Splight_implement_py\\enc.py",
+    "--trials",
+    "1000"
+  ],
+  "cwd": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write",
+  "exit_code": 0,
+  "wall_seconds": 0.8071655000094324,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "",
+  "processor": "",
+  "seed": 20261023,
+  "inputs": [
+    {
+      "path": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\audit\\rk18_extension_checks.py",
+      "sha256": "4f099273a2946e98494da36971dfb6419e38133713078ee8b054ecaab63598c0"
+    },
+    {
+      "path": "E:\\Codex_project\\Splight_研究辅助\\Splight算法绘图\\Splight_implement_py\\enc.py",
+      "sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867"
+    },
+    {
+      "path": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\run_local_checks.py",
+      "sha256": "2212d7d72655e3051751ded181897e0e7969fa97ad37dea38ee055b7919b5bf3"
+    }
+  ],
+  "notes": [
+    "Local equation/structure checks only; no core-probability or attack validation.",
+    "The audit prints an OLD PB=2^-56 ranking value; do not use it for new parameters.",
+    "The audit samples eta6 from D_S(2), not D_S(2) XOR A as in the manuscript.",
+    "It checks local support/equations, not final eta sets or joint master-key feasibility."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "retrieved_on": "2026-11-22",
+  "source_url": "https://github.com/RanRanii/Extension_for_Splight/blob/main/Theoretical_Boomerang_Connectivity_Probability/Case_Studies/SK/3-4-3_636/SK343_Fixed_Endpoint_Trail_Clustering_Results.md",
+  "git_blob_sha": "c2590d2ddf105d53c9644b2609d3c2dd3b0d1915",
+  "source_type": "remote summary read via GitHub connector; original SAT enumeration not rerun",
+  "case": "SK 3-4-3_636",
+  "endpoints": {
+    "alpha": "2000000022020200",
+    "middle_upper_exit": "0200000000000000",
+    "middle_lower_entry": "0000000000000002",
+    "delta": "0020020000002000"
+  },
+  "upper_and_lower_counts_by_weight": {
+    "12": 1,
+    "13": 2,
+    "14": 0,
+    "15": 2,
+    "16": 4,
+    "17": 0
+  },
+  "path_sum_each": "5/8192",
+  "reported_completeness": "weights 0..11 UNSAT; weights >=17 UNSAT; >=16 SAT; nine paths each in this fixed-endpoint DDT model",
+  "limitations": [
+    "DDT path sum, not measured quartet probability",
+    "middle probability not recomputed by clustering",
+    "model product requires declared joint/independence assumptions"
+  ]
+}
