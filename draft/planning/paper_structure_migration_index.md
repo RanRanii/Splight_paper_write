@@ -6,7 +6,7 @@
 
 ## 当前章节去向（优先于下方历史映射）
 
-- 新增待补充材料：[区分器理论概率推导](../theory/boomerang_probability_derivation.md)，用于第 3.2 节；目前仅为用户补充入口，无理论结论。
+- 2026-11-22 入口同步：第 3.2 节已有[SK/RK 中间连接概率支撑](../../decisions/boomerang_probability_support.md)及正文中的精简推导；[旧理论入口](../theory/boomerang_probability_derivation.md)保留为导航与补充入口。本说明不改写下方历史来源状态；当前项目进度见[项目总览](../../README.md)。
 - 用户说明已有缩减化实验概率测试，具体来源待定位；不直接用历史概率索引替代该材料。
 
 | 来源材料 | 当前去向 |
