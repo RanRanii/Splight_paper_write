@@ -276,53 +276,43 @@ def self_test(epsilon, delta, outdir):
         ]
         all_solver.add(z3.Or(*block))
 
-    def approx(raw_projection):
-        c = pyapproxmc.Counter(seed=20261123, epsilon=epsilon, delta=delta)
-        try:
-            for clause in cnf.clauses:
-                c.add_clause(clause)
-            raw = c.count(cnf.projection) if raw_projection else c.count()
-        finally:
-            if hasattr(c, "delete"):
-                c.delete()
-        return raw, parse_count(raw)
-
-    raw_projected, estimate_projected = approx(True)
-    raw_all, estimate_all = approx(False)
+    c = pyapproxmc.Counter(seed=20261123, epsilon=epsilon, delta=delta)
+    try:
+        for clause in cnf.clauses:
+            c.add_clause(clause)
+        # The production path always passes the explicit 128-bit projection.
+        raw_projected = c.count(cnf.projection)
+    finally:
+        if hasattr(c, "delete"):
+            c.delete()
+    estimate_projected = parse_count(raw_projected)
     factor = Fraction(1) + Fraction(str(epsilon))
     projected_ok = (
         Fraction(exact_projected, 1) / factor
         <= estimate_projected
         <= Fraction(exact_projected, 1) * factor
     )
-    all_ok = (
-        Fraction(exact_all, 1) / factor
-        <= estimate_all
-        <= Fraction(exact_all, 1) * factor
-    )
     projection_semantics_ok = exact_all > exact_projected
     debug = {
         "exact_projected_count_by_z3": exact_projected,
         "exact_all_cnf_models_by_z3": exact_all,
-        "approxmc_projected_raw": list(raw_projected) if isinstance(raw_projected, (tuple, list)) else raw_projected,
-        "approxmc_projected_estimate": fstr(estimate_projected),
-        "approxmc_all_variables_raw": list(raw_all) if isinstance(raw_all, (tuple, list)) else raw_all,
-        "approxmc_all_variables_estimate": fstr(estimate_all),
+        "approxmc_explicit_projection_raw": list(raw_projected) if isinstance(raw_projected, (tuple, list)) else raw_projected,
+        "approxmc_explicit_projection_estimate": fstr(estimate_projected),
         "projection_ids": cnf.projection,
         "cnf_variables": cnf.nvars,
         "cnf_clauses": len(cnf.clauses),
         "projection_size": len(cnf.projection),
         "projected_interval_check": projected_ok,
-        "all_variables_interval_check": all_ok,
         "projection_discards_free_auxiliary_multiplicity": projection_semantics_ok,
+        "note": "Only the explicit projection API is used and validated here; production counting also always supplies the explicit 128-bit master-key projection.",
     }
     atomic_json(outdir / "self_test_debug.json", debug)
     if exact_projected != 256:
         raise AssertionError(f"Expected exactly 256 projected assignments, got {exact_projected}")
     if not projection_semantics_ok:
         raise AssertionError(f"Self-test did not create non-projected auxiliary multiplicity: {debug}")
-    if not projected_ok or not all_ok:
-        raise AssertionError(f"ApproxMC projected-count self-test failed: {debug}")
+    if not projected_ok:
+        raise AssertionError(f"ApproxMC explicit-projection self-test failed: {debug}")
     return {"status":"PASS", **debug}
 
 def source_equivalence_audit():
