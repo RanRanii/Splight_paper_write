@@ -50,4 +50,12 @@ V-03-A/B 已在独立分支完成一次完整 Projected ApproxMC 运行。结果
 
 ## 7. 当前状态
 
-本文件是执行协议。实际结果以运行生成的 result.json 和 report.md 为准；未生成这些文件前，不登记任何域规模或权重数值。
+**V-03-A 与 V-03-B 已完成一次完整运行**（2026-11-23，GitHub Actions Run 45212734165）。结果与验证摘要已归档：
+
+- `artifacts/rk/v03_ab_approx_20261123/run-45212734165/result.json`
+- `artifacts/rk/v03_ab_approx_20261123/run-45212734165/report.md`
+- `artifacts/rk/v03_ab_approx_20261123/run-45212734165/validation_summary.md`
+
+当前估计为 (N_0\approx2^{115.0056})、(N_m\approx2^{114})、(N_m/N_0\approx0.498054)，加权局部概率为 (\bar r_m\approx0.07122803)。十次 PAC 计数的整体覆盖概率下界为 95%。
+
+上述结果是条件性密钥域计数和局部概率权重，不构成完整四路径联合概率证明。V-03-C 仍需单独处理外部事件条件化后的中间数据分布及四路径联合事件。
