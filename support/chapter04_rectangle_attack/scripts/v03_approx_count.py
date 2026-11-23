@@ -6,11 +6,12 @@ from fractions import Fraction
 from pathlib import Path
 import pyapproxmc
 import z3
-from v03_enumerate import build_constraints
-from v03_model import DELTA_K, NABLA_K, IMPL
+from v03_enumerate import build_constraints, project_joint, project_f
+from v03_model import DELTA_K, NABLA_K, IMPL, check, hx, _module, _params
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_ENC_SHA256 = "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867"
+EXPECTED_ENC_SHA256 = "5308c1fecff2646e096f7a273af11324513f065d9c48d5d74d14b4e6d9f79fa0"
+REFERENCE_V03_ENC_SHA256 = "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867"
 THETA_SUPPORT = (0, 1, 2, 3, 8, 9, 10, 11)
 R_NUM = {0:337, 8:337, 1:290, 9:290, 2:279, 10:279, 3:261, 11:261}
 R_DEN = 4096
@@ -208,6 +209,93 @@ def theta_units(theta_vars, theta):
 def public_record(r):
     return {k:v for k,v in r.items() if not k.startswith("_")}
 
+
+def source_equivalence_audit():
+    """Replay every archived corrected-V03 witness with the vendored source.
+
+    The historical enc.py bytes are not in the repository, so this is an
+    explicit behavioral regression, not a claim of byte-for-byte identity.
+    """
+    archive = ROOT / "artifacts" / "rk" / "v03_corrected_20261123"
+    cases = [
+        ("baseline", archive / "count_baseline" / "witnesses.jsonl", False),
+        ("with_middle", archive / "count_with_middle" / "witnesses.jsonl", True),
+    ]
+    records_seen = 0
+    unique_base_keys = set()
+    sbox_inputs = {3: set(), 7: set()}
+    per_case = {}
+
+    for name, path, middle_required in cases:
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing archived V-03 witness file: {path}")
+        case_count = 0
+        with path.open("r", encoding="utf-8") as stream:
+            for line_number, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                master = record["base_key"]
+                checks, trajectories, masters = check(master)
+                if masters != record["masters_abcd"]:
+                    raise AssertionError(f"{name}:{line_number}: derived four master keys differ")
+                base_ok = all(v for k, v in checks.items() if not k.startswith("middle_"))
+                middle_ok = all(v for k, v in checks.items() if k.startswith("middle_"))
+                if checks != record["checks"]:
+                    raise AssertionError(f"{name}:{line_number}: predicate results differ")
+                if record["in_base"] != base_ok or record["in_middle"] != middle_ok:
+                    raise AssertionError(f"{name}:{line_number}: domain flags differ")
+                if not base_ok or (middle_required and not middle_ok):
+                    raise AssertionError(f"{name}:{line_number}: archived witness fails its domain")
+
+                model_round_keys = [t[1] for t in trajectories]
+                external_round_keys = [_module["key_schedule"](k, _params) for k in masters]
+                if model_round_keys != external_round_keys:
+                    raise AssertionError(f"{name}:{line_number}: current external key_schedule mismatch")
+                serialized = [[hx(row) for row in track] for track in model_round_keys]
+                if serialized != record["round_keys_abcd"]:
+                    raise AssertionError(f"{name}:{line_number}: archived round-key trace mismatch")
+                if record.get("external_replay") != "PASS":
+                    raise AssertionError(f"{name}:{line_number}: archived external replay flag missing")
+                if record["joint_projection"] != project_joint(model_round_keys):
+                    raise AssertionError(f"{name}:{line_number}: joint projection mismatch")
+                if record["ciphertext_projection"] != project_f(model_round_keys):
+                    raise AssertionError(f"{name}:{line_number}: ciphertext projection mismatch")
+                if record["theta"] != f"{model_round_keys[0][10][1]:X}":
+                    raise AssertionError(f"{name}:{line_number}: theta mismatch")
+
+                for states, _ in trajectories:
+                    for round_index in range(22):
+                        first_branch = states[round_index][0]
+                        sbox_inputs[3].add(first_branch[3])
+                        sbox_inputs[7].add(first_branch[7])
+
+                unique_base_keys.add(master)
+                records_seen += 1
+                case_count += 1
+        per_case[name] = {"records_replayed": case_count, "status": "PASS"}
+
+    if records_seen != 2048:
+        raise AssertionError(f"Expected 2048 archived witnesses, found {records_seen}")
+    coverage = {str(pos): sorted(values) for pos, values in sbox_inputs.items()}
+    if any(values != set(range(16)) for values in sbox_inputs.values()):
+        raise AssertionError(f"Archived witnesses did not cover all S-box inputs: {coverage}")
+
+    return {
+        "status": "PASS_WITNESS_BEHAVIORAL_REPLAY",
+        "historical_source_hash": REFERENCE_V03_ENC_SHA256,
+        "current_source_hash": sha(IMPL),
+        "byte_for_byte_source_identity": sha(IMPL) == REFERENCE_V03_ENC_SHA256,
+        "historical_source_bytes_available": False,
+        "records_replayed": records_seen,
+        "unique_base_keys": len(unique_base_keys),
+        "derived_key_schedule_traces_replayed": 4 * records_seen,
+        "all_22_rounds_checked_per_track": True,
+        "sbox_input_coverage": coverage,
+        "coverage_interpretation": "Both key-schedule S-box input positions cover all 16 nibble values across archived witnesses. This is behavioral regression evidence, not recovery of the historical source file.",
+        "cases": per_case,
+    }
+
 def derive(records, epsilon, delta):
     b, m = records["baseline_total"], records["middle_total"]
     if m["_lo"] > b["_hi"]:
@@ -278,6 +366,8 @@ def main(argv=None):
     enc_hash=sha(IMPL)
     if enc_hash != EXPECTED_ENC_SHA256:
         raise RuntimeError(f"Vendored enc.py SHA-256 mismatch: expected {EXPECTED_ENC_SHA256}, got {enc_hash}")
+    source_audit=source_equivalence_audit()
+    atomic_json(a.outdir/"source_equivalence_audit.json",source_audit)
     test=self_test(a.epsilon,a.delta)
     atomic_json(a.outdir/"self_test.json",test)
     manifest={
@@ -285,6 +375,9 @@ def main(argv=None):
         "python":sys.version,"z3":z3.get_version_string(),
         "pyapproxmc":getattr(pyapproxmc,"__version__","unknown"),
         "implementation_sha256":enc_hash,"implementation_path":str(IMPL),
+        "historical_v03_implementation_sha256":REFERENCE_V03_ENC_SHA256,
+        "historical_source_hash_match":enc_hash == REFERENCE_V03_ENC_SHA256,
+        "source_equivalence_audit":source_audit,
         "source_repo":"RanRanii/Splight_figure_generate",
         "source_commit":"96bb1dc35b2399042cf381b810700cd6e49aa94c",
         "source_path":"Splight_implement_py/enc.py",
@@ -349,6 +442,7 @@ def main(argv=None):
                "## Interpretation limits","",
                "- These are PAC approximate projected counts, not exact #SAT counts.",
                "- The theta weights assume uniform sampling over the strengthened key domain.",
+               "- The historical enc.py bytes were not recovered. The vendored source has a different file hash but passed behavioral replay against all 2,048 archived corrected-V03 witnesses, including all 16 S-box inputs at both key-schedule S-box positions; this is not byte-for-byte source identity.",
                "- The local two-round probability table is reused; external-event-conditioned data uniformity and the complete four-path probability combination remain unproved.",
                "- No paper chapter is modified by this run.",""]
     (a.outdir/"report.md").write_text("\n".join(report),encoding="utf-8")
