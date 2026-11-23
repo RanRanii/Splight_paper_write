@@ -1,0 +1,16 @@
+{
+  "study_date": "2026-11-23",
+  "profile": "with_middle",
+  "recorded_at_utc": "2026-11-23T07:31:48.774208+00:00",
+  "result": "sat",
+  "base_key_count": 3000,
+  "elapsed_seconds": 50.15628590004053,
+  "max_solutions_limit": 3000,
+  "theta_distribution": {
+    "8": 2999,
+    "11": 1
+  },
+  "joint_projection_count": 2842,
+  "ciphertext_projection_count": 2646,
+  "replay_checked": 3000
+}

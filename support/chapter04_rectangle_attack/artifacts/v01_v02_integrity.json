@@ -1,8 +1,8 @@
 {
   "study_date": "2026-11-22",
   "result": "PASS",
-  "local_links_checked": 89,
-  "json_files_parsed": 11,
+  "local_links_checked": 106,
+  "json_files_parsed": 18,
   "scientific_inputs": [
     {
       "path": "draft/chapters/03_boomerang_search.md",

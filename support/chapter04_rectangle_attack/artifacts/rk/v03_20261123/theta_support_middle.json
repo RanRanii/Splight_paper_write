@@ -1,0 +1,23 @@
+{
+  "study_date": "2026-11-23",
+  "profile": "with_middle",
+  "support": {
+    "0": "sat",
+    "1": "sat",
+    "2": "sat",
+    "3": "sat",
+    "4": "unsat",
+    "5": "unsat",
+    "6": "unsat",
+    "7": "unsat",
+    "8": "sat",
+    "9": "sat",
+    "A": "sat",
+    "B": "sat",
+    "C": "unsat",
+    "D": "unsat",
+    "E": "unsat",
+    "F": "unsat"
+  },
+  "scope": "existential support per theta value; not a distribution or count"
+}

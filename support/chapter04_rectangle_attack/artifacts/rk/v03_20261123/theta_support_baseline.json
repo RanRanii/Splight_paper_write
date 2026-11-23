@@ -1,0 +1,23 @@
+{
+  "study_date": "2026-11-23",
+  "profile": "baseline",
+  "support": {
+    "0": "sat",
+    "1": "sat",
+    "2": "sat",
+    "3": "sat",
+    "4": "sat",
+    "5": "sat",
+    "6": "sat",
+    "7": "sat",
+    "8": "sat",
+    "9": "sat",
+    "A": "sat",
+    "B": "sat",
+    "C": "sat",
+    "D": "sat",
+    "E": "sat",
+    "F": "sat"
+  },
+  "scope": "existential support per theta value; not a distribution or count"
+}

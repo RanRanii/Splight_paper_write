@@ -1,0 +1,15 @@
+{
+  "study_date": "2026-11-23",
+  "profile": "with_middle",
+  "recorded_at_utc": "2026-11-23T07:54:02.378993+00:00",
+  "status": "capped",
+  "base_key_count": 12000,
+  "elapsed_seconds": 525.3828955000499,
+  "theta_distribution": {
+    "8": 11999,
+    "B": 1
+  },
+  "joint_projection_count": 11710,
+  "ciphertext_projection_count": 11275,
+  "timeout_ms": 12000
+}
