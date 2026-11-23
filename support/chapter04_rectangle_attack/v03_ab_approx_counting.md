@@ -44,6 +44,10 @@ pi_m(t)=N_K,t^(m)/N_K^(m)，rbar_m=sum_t pi_m(t) r_RK(t)。
 - .github/workflows/v03-ab-counting.yml：在独立研究分支运行，结果提交回该分支，不触碰 main。
 - artifacts/rk/v03_ab_approx_20261123/：运行结果归档。
 
-## 6. 当前状态
+## 6. 已完成批次
+
+V-03-A/B 已在独立分支完成一次完整 Projected ApproxMC 运行。结果见 [结果归档 README](artifacts/rk/v03_ab_approx_20261123/README.md)、[运行报告](artifacts/rk/v03_ab_approx_20261123/run-45212734165/report.md) 和 [验证摘要](artifacts/rk/v03_ab_approx_20261123/run-45212734165/validation_summary.md)。该批次完成 10 次投影计数，整体 PAC 覆盖概率下界为 95%。数值仅作为条件性密钥域计数与局部概率权重输入，不等同于完整四路径概率证明。
+
+## 7. 当前状态
 
 本文件是执行协议。实际结果以运行生成的 result.json 和 report.md 为准；未生成这些文件前，不登记任何域规模或权重数值。
