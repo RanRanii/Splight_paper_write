@@ -1,0 +1,46 @@
+# V-03-A / V-03-B：全域计数与条件权重执行方案
+
+更新日期：2026-11-23。此分支只推进 V-03-A 和 V-03-B，不修改第三、四章正文。
+
+## 1. 研究对象
+
+沿用 V-03 修正版冻结差分。计数对象始终是四条固定标签轨迹下的基准主密钥 K，不除以 4。基础域为 Omega_K^(0)，加强域为 Omega_K^(m)，后者在相同基础约束上增加 KS_10 条件。
+
+## 2. 计数方法
+
+使用 Z3 对 QF_BV 模型执行 bit-blasting 与 Tseitin CNF 转换，再使用 ApproxMC 对 CNF 做 projected model counting：
+
+- projection set：基准主密钥的 128 个布尔位别名；
+- 不投影：轮密钥状态变量、S-box 中间变量及 Tseitin 辅助变量；
+- 每个被计数模型对应一个不同的基准主密钥，而不是一个 SMT 辅助变量赋值；
+- V-03-A 分别计数基础域与加强域；
+- V-03-B 在加强域内对 theta=RK_10^(a)[1] 的 8 个可达值分别计数。
+
+参数设为 epsilon=0.2, delta=0.005。共 10 次计数，按 union bound，所有 PAC 计数区间同时成立的概率下界为 95%。这是概率性近似计数，不是精确 #SAT；报告保存随机种子、CNF、变量映射、SMT-LIB、运行时间和原始返回值。
+
+## 3. 验收条件
+
+1. 通过一个已知投影计数为 2 的 CNF 自检。
+2. 每次计数都投影到同一组 128 个基准主密钥位。
+3. 加强域计数区间不得与 Omega_K^(m) subset Omega_K^(0) 冲突。
+4. 加强域总计数区间必须与 8 个 theta 子域计数区间之和相交。
+5. 加强域计数 PAC 下界不得超过已知边缘支持上界 9*2^121。
+6. 通过一致性检查后，才计算 pi_m(theta) 和加权局部概率。
+
+## 4. 概率解释边界
+
+pi_m(t)=N_K,t^(m)/N_K^(m)，rbar_m=sum_t pi_m(t) r_RK(t)。
+
+该权重对应“在加强密钥域中均匀抽取基准主密钥”的条件分布。若实际密钥生成机制不是该分布，应另行计算其诱导权重。此处复用的 r_RK(t) 仍是局部两轮模型概率；外部事件条件化后的中间数据分布、完整四路径联合事件及概率乘积假设不由 V-03-A/B 自动证明。
+
+## 5. 代码和归档
+
+- scripts/v03_approx_count.py：CNF 转换、projected ApproxMC 计数及权重计算。
+- scripts/v03_model.py：优先使用本目录 vendor/enc.py；模型逻辑不变。
+- vendor/enc.py：来自 RanRanii/Splight_figure_generate 的固定源码快照，执行前校验 SHA-256。
+- .github/workflows/v03-ab-counting.yml：在独立研究分支运行，结果提交回该分支，不触碰 main。
+- artifacts/rk/v03_ab_approx_20261123/：运行结果归档。
+
+## 6. 当前状态
+
+本文件是执行协议。实际结果以运行生成的 result.json 和 report.md 为准；未生成这些文件前，不登记任何域规模或权重数值。

@@ -1,8 +1,10 @@
 """Fixed-difference base-key predicate for V-03 counting (ground truth)."""
+import os
 import runpy
 from pathlib import Path
 
-IMPL = Path('E:/Codex_project/Splight_研究辅助/Splight算法绘图/Splight_implement_py/enc.py')
+DEFAULT_IMPL = Path(__file__).resolve().parents[1] / 'vendor' / 'enc.py'
+IMPL = Path(os.environ.get('SPLIGHT_ENC_PATH', str(DEFAULT_IMPL))).resolve()
 _module = runpy.run_path(str(IMPL))
 _params = _module['SplightParams'](rounds=22)
 
