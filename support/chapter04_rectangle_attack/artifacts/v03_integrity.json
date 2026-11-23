@@ -1,0 +1,56 @@
+{
+  "study_date": "2026-11-23",
+  "result": "PASS",
+  "script_sha256": "4512bdf41dcc4ee205b4f648def634358fb75ea40da319a1d8326fa85d02abc0",
+  "local_links_checked": 117,
+  "json_files_parsed": 37,
+  "python_files_parsed": 21,
+  "scientific_inputs": [
+    {
+      "path": "draft/chapters/03_boomerang_search.md",
+      "unchanged": true
+    },
+    {
+      "path": "draft/chapters/04_rectangle_attack.md",
+      "unchanged": true
+    },
+    {
+      "path": "decisions/terminology_and_scope.md",
+      "unchanged": true
+    },
+    {
+      "path": "decisions/boomerang_probability_support.md",
+      "unchanged": true
+    },
+    {
+      "path": "other_docs/Splight_SK10_Basic_Rectangle_Key_Recovery.md",
+      "unchanged": true
+    },
+    {
+      "path": "other_docs/Splight_SK10_Key_Bridging_Derivation.md",
+      "unchanged": true
+    },
+    {
+      "path": "other_docs/Splight_SK10_Complexity_Optimization_Candidates.md",
+      "unchanged": true
+    },
+    {
+      "path": "other_docs/Splight_RK18_Basic_Rectangle_Key_Recovery.md",
+      "unchanged": true
+    },
+    {
+      "path": "other_docs/Splight_RK18_Rectangle_Optimization.md",
+      "unchanged": true
+    },
+    {
+      "path": "draft/figures/ch04_sk_14r_2_10_2.pdf",
+      "unchanged": true
+    },
+    {
+      "path": "draft/figures/ch04_rk_22r_2_18_2.pdf",
+      "unchanged": true
+    }
+  ],
+  "errors": [],
+  "scope": "file integrity only; mathematical evidence has separate certification"
+}

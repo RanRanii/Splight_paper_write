@@ -1,28 +1,8 @@
 """Enumerate distinct base master keys K in fixed-difference domains by SAT blocking."""
-import argparse
-import hashlib
-import json
-import time
-from datetime import datetime, timezone
-from pathlib import Path
-
 import z3
-import runpy
-
-ROOT = Path(__file__).resolve().parents[1]
-IMPL = Path('E:/Codex_project/Splight_研究辅助/Splight算法绘图/Splight_implement_py/enc.py')
-_module = runpy.run_path(str(IMPL))
-_params = _module['SplightParams'](rounds=22)
+from v03_model import (DELTA_K, NABLA_K, CORE_D, CORE_N, MIDDLE_D,
+                       MIDDLE_N, ETA2, ETA6, _params)
 _sbox = _params.sbox
-
-DELTA_K = '20000000000000000020008002000000'
-NABLA_K = '200000000002000000C0002000000800'
-CORE_D = '00200000020000002000000000000002'
-CORE_N = '002000A0000008002000000000020002'
-MIDDLE_D = '00200000020000000000000000000000'
-MIDDLE_N = '00000000000000000000200000020002'
-ETA2 = [8, 9, 10, 11, 13, 15]
-ETA6 = [2, 4, 8, 12]
 
 
 def vec(h):
@@ -136,62 +116,10 @@ def project_f(keys):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--middle', action='store_true')
-    parser.add_argument('--max-solutions', type=int, default=0)
-    parser.add_argument('--timeout-ms', type=int, default=20000)
-    args = parser.parse_args()
-    solver, base, masters, keys = build_constraints(args.middle)
-    found = []
-    start = time.perf_counter()
-    while True:
-        solver.set(timeout=args.timeout_ms)
-        res = solver.check()
-        if res == z3.unsat:
-            break
-        if res == z3.unknown:
-            print(json.dumps({'status': 'unknown', 'count': len(found)}), flush=True)
-            break
-        model = solver.model()
-        k = ''.join(f'{model.eval(v, model_completion=True).as_long():X}' for v in base)
-        found.append(k)
-        print(f'[{len(found)}] {k}', flush=True)
-        solver.add(z3.Or(*[base[j] != (int(k[j], 16)) for j in range(32)]))
-        if args.max_solutions and len(found) >= args.max_solutions:
-            break
-    elapsed = time.perf_counter() - start
-    report = {
-        'study_date': '2026-11-23', 'profile': 'with_middle' if args.middle else 'baseline',
-        'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
-        'result': 'sat' if found else ('unsat' if not found else 'unknown'),
-        'base_key_count': len(found), 'elapsed_seconds': elapsed,
-        'max_solutions_limit': args.max_solutions,
-        'theta_distribution': {},
-        'joint_projection_count': None,
-        'ciphertext_projection_count': None,
-    }
-    theta_count = {}
-    joint_set = set()
-    f_set = set()
-    for k in found:
-        ck = concrete_keys(k)
-        # verify full 22-round keys match enc.py
-        enc = _module['key_schedule'](k, _params)
-        if ck[0] != enc:
-            report.setdefault('replay_mismatch', []).append(k)
-        theta = ck[0][10][1]
-        theta_count[theta] = theta_count.get(theta, 0) + 1
-        joint_set.add(tuple(project_joint(ck)))
-        f_set.add(tuple(project_f(ck)))
-    report['theta_distribution'] = {str(t): c for t, c in sorted(theta_count.items())}
-    report['joint_projection_count'] = len(joint_set)
-    report['ciphertext_projection_count'] = len(f_set)
-    report['replay_checked'] = len(found)
-    outdir = ROOT/'artifacts'/'rk'/'v03_20261123'
-    outdir.mkdir(parents=True, exist_ok=True)
-    name = ('with_middle' if args.middle else 'baseline') + '.json'
-    (outdir/name).write_text(json.dumps(report, indent=2), encoding='utf-8')
-    print(json.dumps(report, indent=2), flush=True)
+    import sys
+    from v03_count import main as count_main
+    argv = ['--cap' if a == '--max-solutions' else a for a in sys.argv[1:]]
+    count_main(argv)
 
 
 if __name__ == '__main__':

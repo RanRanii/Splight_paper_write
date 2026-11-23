@@ -1,87 +1,129 @@
-# V-03：RK 固定差分密钥域的计数与投影
+# V-03：RK 固定差分密钥域的计数与投影（修正版）
 
-日期：2026-11-23。对象：冻结差分
+更新日期：2026-11-23。**本轮完成模型与证据修正；V-03 的全域计数、条件权重及候选生成成本仍未完成。** 本文替代旧版结论口径，不修改第三、四章正文。
+
+## 1. 冻结对象与边界
+
+沿用作者确认的同一组差分：
 $$
 \Delta K^*=\mathtt{20000000000000000020008002000000},\qquad
-\nabla K^*=\mathtt{200000000002000000C0002000000800}
+\nabla K^*=\mathtt{200000000002000000C0002000000800}.
 $$
-下的基础域 $\Omega_K^{(0)}$ 与加强域 $\Omega_K^{(m)}$。基础域满足核心入口与两端扩展；加强域在基础域上再加 $KS_{10}$ 中间入口差分。二者均不含完整核心数据路径、DDT 权重或四元组返回事件。
+基准主密钥为 $K=K^{(a)}$，其余三条轨迹分别由异或 $\Delta K^*$、$\nabla K^*$ 和二者之和得到。上边为 $(a,b),(c,d)$，下边为 $(a,c),(b,d)$；半字节从左至右零编号，轮密钥遵循现有索引。
 
-## 1. 建模方法与回归
+$\Omega_K^{(0)}$ 同时满足 $KS_2$ 核心入口及第 $0,1,20,21$ 轮扩展条件；$\Omega_K^{(m)}$ 在其上增加
+$$
+\Delta KS_{10}=(\mathtt{00200000},\mathtt{02000000},0,0),\qquad
+\nabla KS_{10}=(0,0,\mathtt{00002000},\mathtt{00020002}).
+$$
+每种差分在相应两条平行边均施加。两域都没有加入完整中间数据路径、DDT 权重及四元组返回事件；计数对象是带固定轨迹标签的基准主密钥，不除以 4。V-02 的旧 `baseline` 使用另一组差分，不能与本次加强域作嵌套计数比较。
 
-本次与 V-02 的关键区别：**只把基准主密钥 $K$ 的 128 比特作为自由输入**，其余三密钥由 $K^{(b)}=K\oplus\Delta K^*$、$K^{(c)}=K\oplus\nabla K^*$、$K^{(d)}=K\oplus\Delta K^*\oplus\nabla K^*$ 派生；不再允许求解器自由选择差分。上边为 $(a,b),(c,d)$，下边为 $(a,c),(b,d)$；半字节从左至右以零编号。
+## 2. 旧版结论的纠正
 
-纯 Python 判定器 [v03_model.py](scripts/v03_model.py) 以 V-02 加强见证 `A043F9645102B05409859E33DA128E71` 回归，16 项检查全部 PASS，证明冻结差分与核心/扩展/中间条件一致。Z3 模型 [v03_z3_model.py](scripts/v03_z3_model.py) 采用 16 项精确 S 盒查表编码，回放与 `enc.py` 轮密钥一致。
-
-## 2. 已精确证明的结论
-
-### 2.1 域严格包含：$\Omega_K^{(m)}\subsetneq\Omega_K^{(0)}$
-
-在基础约束上加“中间入口差分至少有一处不满足”得到 SAT，见证
-`087E7A543AB0863C40104C15C414ABE3` 属于基础域但不属于加强域。因此加强域是基础域的**真子集**，二者不能混用。[域关系检查](scripts/v03_domain_relation.py)
-
-### 2.2 有效半字节 $\theta$ 的支持集：加强域与基础域不同
-
-定义 $\theta=RK_{10}^{(a)}[1]$。逐值可满足性（每个 $t$ 单独固定 $\theta=t$ 求 SAT）给出
-
-| 域 | $\theta$ 支持集 | 说明 |
-|---|---|---|
-| $\Omega_K^{(0)}$ | 全部 16 个值 | 无 bit2 限制 |
-| $\Omega_K^{(m)}$ | $\{0,1,2,3,8,9,A,B\}$ | bit2 恒为 0 |
-
-加强域中 $\theta$ 的 bit2（值位 4）恒为 0：加入 $(\theta\wedge4)=4$ 直接 UNSAT。[支持枚举](artifacts/rk/v03_20261123/theta_support_middle.json)、[基础域支持](artifacts/rk/v03_20261123/theta_support_baseline.json)
-
-这说明中间入口条件**结构性约束**了有效半字节：$\theta$ 不能取 16 个值。因此理论中 $\bar r_{\mathrm{RK}}=\frac1{16}\sum_\theta r_{\mathrm{RK}}(\theta)$ 的均匀平均前提在加强域上不成立，应改为对 8 个可达值的加权平均，权重须由计数决定。
-
-### 2.3 加强域 $\theta$ 分布高度非均匀
-
-逐解 SAT 枚举（阻断已出现的完整 128 比特主密钥）到 12,000 个不同密钥时仍未穷尽，观察到的分布为 $\theta=8$ 占 11,999、$\theta=B$ 占 1。这不是均匀分布，也与“16 值均匀”相距甚远；但注意 SAT 求解器存在路径偏置，此比例只能作为“非均匀”的证据，不能作为精确权重。
-
-## 3. 已得到的下界与规模量级
-
-| 对象 | 加强域 $\Omega_K^{(m)}$ | 基础域 $\Omega_K^{(0)}$ |
-|---|---|---|
-| 已枚举的不同基准主密钥数 | 12,000（未穷尽） | 4,000（未穷尽） |
-| $\theta$ 观测值数 | 2 | 3 |
-| 联合投影去重数 | 11,710 | 3,956 |
-| 密文侧投影去重数 | 11,275 | 3,886 |
-
-主密钥半字节支持分析显示：几乎所有半字节仍能取满 16 个值，只有少数位置受限（nibble 0/15/29 为 8 值，nibble 4/11 为 12 值）。这说明约束由多个 S 盒方程强耦合，**不能**按“几个半字节独立变化”直接写出 $2^b$ 的精确规模，也不能用单半字节支持集的乘积当域大小。[半字节支持](artifacts/rk/v03_20261123/nibble_support_m.json)
-
-因此当前只能给出严格下界 $N_K^{(m)}\ge12\,000$、$N_K^{(0)}\ge4\,000$；精确规模与 $\theta$ 权重仍未知。
-
-## 4. 代码验证层级
-
-| 检查 | 结果 | 说明 |
-|---|---|---|
-| 冻结差分写入约束 | PASS | 差分硬编码，求解器不再自由选差分 |
-| V-02 见证回归 | PASS | 纯 Python 判定器 16 项全通过 |
-| 枚举阻断对象 | 完整主密钥 | 阻断 128 比特 $K$，非辅助变量 |
-| 具体实现对照 | PASS | 每条轨迹轮密钥与 `enc.py` 一致 |
-| 投影去重 | 独立集合 | 联合投影与密文侧投影分别去重 |
-
-每个枚举解都经纯 Python 具体调度回放校验轮密钥一致，并同时登记联合投影、密文侧投影与 $\theta$。
-
-## 5. 未完成项与下一步
-
-1. **精确计数不可行的原因。** 逐解 SAT 阻断的每解成本随已阻断解数增长，且域规模远超 12,000。要在合理时间得到精确 $N_K^{(m)},N_K^{(0)}$，需改用结构性计数：推导 $\theta$ bit2 恒为 0 的代数依据，并消去冗余变量；或用专用模型计数器（如 BDD/approxmc）对导出 SMT 计数。
-2. **$\theta$ 精确权重。** 需分别精确计数 8 个支持值的子域，得到 $\pi_m(t)=N_{K,t}^{(m)}/N_K^{(m)}$，再代入 $\bar r_m=\sum_t\pi_m(t)r_{\mathrm{RK}}(t)$。当前只有“非均匀、bit2=0”的精确结论。
-3. **投影数量。** 联合投影与密文侧投影的下界已给，但完整计数与跨分区去重仍需结构化计数。
-4. **对概率的影响。** 理论 $P_{B,\mathrm{RK}}=1145/2^{66}$ 依赖 $\theta$ 均匀。V-03 已证明加强域上均匀前提不成立，需重新评估概率输入。
-
-## 6. 产物与复现
-
-| 产物 | 内容 |
+| 旧问题 | 修正口径 |
 |---|---|
-| [v03_model.py](scripts/v03_model.py) | 纯 Python 固定差分判定器与差分轨迹打印 |
-| [v03_z3_model.py](scripts/v03_z3_model.py) | 固定差分 Z3 模型 |
-| [v03_enumerate.py](scripts/v03_enumerate.py) | SAT 阻断枚举、投影与 $\theta$ 登记 |
-| [v03_count.py](scripts/v03_count.py) | 节流增量枚举计数 |
-| [v03_theta_branch.py](scripts/v03_theta_branch.py) | 固定 $\theta$ 子域计数 |
-| [v03_theta_support.py](scripts/v03_theta_support.py) | $\theta$ 支持集逐值 SAT |
-| [v03_theta_structure.py](scripts/v03_theta_structure.py) | $\theta$ bit2 结构约束检查 |
-| [v03_nibble_support.py](scripts/v03_nibble_support.py) | 半字节可达值集合 |
-| [v03_domain_relation.py](scripts/v03_domain_relation.py) | 域严格包含检查 |
-| [artifacts/rk/v03_20261123/](artifacts/rk/v03_20261123/) | 计数、支持集、半字节支持等 JSON |
+| 用截断枚举中 11,999/12,000 的频数判断密钥域高度非均匀 | SAT 枚举不是均匀取样；该频数不能证明域内分布非均匀，也不能估计权重 |
+| 声称旧计数的每条轨迹均通过原实现回放 | 旧 `v03_count.py` 未执行该检查，也未保存完整见证；撤回这一声明 |
+| 用 $x=x+1\pmod {16}$ 判断半字节固定 | 该约束恒不成立，不能判断自由度；已删除检验 |
+| 半字节查询丢弃 `UNKNOWN`，并以 $2^{\sum_j|S_j|}$ 计算规模 | 保留三种求解状态；边缘支持只能给笛卡尔积上界，不能证明独立性 |
+| 断言域远大于 12,000、精确计数不可行 | 达到枚举上限只给下界，不能证明规模量级或其他计数方法不可行 |
 
-所有结果都记录精确整数；展示指数时保留两位小数。计数对象是带固定轨迹标签的基准主密钥 $K$，不除以轨迹交换对称因子。
+[旧输出目录](artifacts/rk/v03_20261123/)保留作历史记录：12,000/4,000 及对应投影数未由本轮逐见证复核，不列为当前已认证下界。新的有限运行旨在补齐证据链，规模较小不表示实际密钥域缩小。
+
+## 3. 本轮重新验证的结构结论
+
+### 3.1 两域严格包含
+
+统一固定差分模型通过构造保证 $\Omega_K^{(m)}\subseteq\Omega_K^{(0)}$。基础模型加中间条件的否定为 SAT；保存的反例经具体判定确实属于基础域而不属于加强域。另保存加强域非空见证。因此
+$$
+\varnothing\ne\Omega_K^{(m)}\subsetneq\Omega_K^{(0)}.
+$$
+见[域关系结果](artifacts/rk/v03_corrected_20261123/relation/result.json)与[完整查询及四密钥见证](artifacts/rk/v03_corrected_20261123/relation/queries.json)。
+
+### 3.2 有效半字节支持集
+
+定义 $\theta=RK_{10}^{(a)}[1]$，对应第三章核心局部索引的 $RK_8^{(a)}[1]$。逐值可满足性检查结果为：
+
+| 域 | 可达 $\theta$（十六进制） | 额外检查 |
+|---|---|---|
+| $\Omega_K^{(0)}$ | 全部 16 值 | bit2 非零可实现 |
+| $\Omega_K^{(m)}$ | $T=\{0,1,2,3,8,9,A,B\}$ | bit2 非零约束为 UNSAT |
+
+两域各 16 个逐值查询及 1 个 bit2 查询均得到确定结果，没有 `UNKNOWN`；每个 SAT 查询保存并回放四条 22 轮轨迹。见[基础域](artifacts/rk/v03_corrected_20261123/theta_baseline/result.json)、[加强域](artifacts/rk/v03_corrected_20261123/theta_with_middle/result.json)。UNSAT 是归档约束上的 Z3 求解结果，可重新装载复查；本轮没有提供独立形式化证明证书。
+
+这排除了加强域上的“16 值均匀”，**没有判定 8 个可达值是否等概率**。基础域的 16 值均可达也不证明其等概率。
+
+### 3.3 主密钥边缘支持与上界
+
+加强域的 512 个逐值查询中，位置 $0,15,29$ 各有 8 个可达值，位置 $4,11$ 各有 12 个，其余 27 个位置各有 16 个。由集合包含可得
+$$
+N_K^{(m)}=|\Omega_K^{(m)}|\le\prod_{j=0}^{31}|S_j|
+=8^3\cdot12^2\cdot16^{27}=9\cdot2^{121}\approx2^{124.17}.
+$$
+这是边缘支持乘积给出的上界，不是精确计数或独立性结论。对应均匀 128 比特主密钥空间的覆盖率上界为 $9/128$；它不是攻击成功率。若查询出现 `UNKNOWN`，上界必须把未决值计入可能支持，本次全部查询已决。见[半字节支持结果](artifacts/rk/v03_corrected_20261123/nibbles_with_middle/result.json)。
+
+## 4. 可回放的枚举下界与局部回归
+
+| 对象 | 基础域 $\Omega_K^{(0)}$ | 加强域 $\Omega_K^{(m)}$ |
+|---|---|---|
+| 已保存且逐解回放的不同基准主密钥 | 1,024 | 1,024 |
+| 联合投影去重数 | 1,021 | 930 |
+| 密文侧投影去重数 | 976 | 779 |
+| 停止原因 | 达到预设上限 `capped` | 达到预设上限 `capped` |
+
+数据分别见[基础域结果](artifacts/rk/v03_corrected_20261123/count_baseline/result.json)、[加强域结果](artifacts/rk/v03_corrected_20261123/count_with_middle/result.json)。同目录 `witnesses.jsonl` 保存所有基准密钥、四主密钥、具体条件检查、四条完整轮密钥轨迹、$\theta$ 及两类投影。每个新解在计入前均比较 SMT、独立具体调度与原 `enc.py`，遇到不一致立即失败。
+
+联合投影仍按 $I_0=\{0,2,3,4,6,7\}$、$I_1=\{2,6\}$、$I_{20}=\{0,2,3,7\}$、$I_{21}=\{0,1,2,3,4,6,7\}$ 提取四条轨迹；密文侧使用后两轮。原始投影长度分别为 304、176 比特，并非独立密钥熵。上述去重数仅给 $N_G,N_\gamma$ 的下界；始终有 $N_\gamma\le N_G\le N_K$。各域截断枚举顺序不同，不能比较样本频数推断域大小之比。
+
+额外固定两个已知见证的其余 120 比特，对位置 $0,15$ 的全部 256 种组合分别检查两域。四个切片的具体判定与 SMT 穷尽密钥集合、两类投影集合完全一致，接受数依次为 $1,1,1,0$；全部 1,024 个具体试验（含不满足条件者）均核对四条外部轮密钥轨迹。见[回归结果](artifacts/rk/v03_corrected_20261123/regression/result.json)。该检查验证有限切片上的实现一致性，不外推全域计数。
+
+## 5. 对理论概率的准确影响
+
+若明确在加强域内均匀抽取主密钥，所需权重是
+$$
+\pi_m(t)=\frac{|\{K\in\Omega_K^{(m)}:\theta(K)=t\}|}{|\Omega_K^{(m)}|},\qquad
+\bar r_m=\sum_{t\in T}\pi_m(t)r_{\mathrm{RK}}(t).
+$$
+其他主密钥抽样规则需使用其实际诱导权重。当前没有得到 $\pi_m$，也不能用截断 SAT 频数代替。对上式使用[概率支撑文件第 5 节](../../decisions/boomerang_probability_support.md)的局部表，还必须满足相应轮密钥关系及均匀中间数据输入条件；密钥域约束本身不证明外部事件条件化后数据仍均匀。
+
+在这些局部模型条件成立时，由 $T$ 上的最小、最大表值可写
+$$
+\frac{261}{4096}\le\bar r_m\le\frac{337}{4096}.
+$$
+**若再采用外部因子 $2^{-52}$ 及所需概率组合假设**，则条件性组合值满足
+$$
+\frac{261}{2^{64}}\le 2^{-52}\bar r_m\le\frac{337}{2^{64}},
+\qquad 2^{-55.97}\lesssim 2^{-52}\bar r_m\lesssim2^{-55.60}.
+$$
+这不是已验证的全局攻击概率区间。旧值 $1145/2^{66}\approx2^{-55.84}$ 位于其中；其“16 值均匀”推导不能直接用于加强域，但本次没有证明该数值必错，也没有证明 RK 攻击失效。原正文输入继续保留条件性身份，待补齐权重及数据分布后再提交作者确认。
+
+## 6. 证据复核与复现
+
+统一模型位于 [v03_enumerate.py](scripts/v03_enumerate.py)，具体判定为 [v03_model.py](scripts/v03_model.py)，回放与归档为 [v03_evidence.py](scripts/v03_evidence.py)。[v03_audit.py](scripts/v03_audit.py)负责域关系、支持和有限穷举；[v03_count.py](scripts/v03_count.py)负责带见证的有界枚举。原辅助脚本均改为兼容入口，不再维护第二份模型。
+
+新证据在 [v03_corrected_20261123](artifacts/rk/v03_corrected_20261123/) 单独归档，记录版本、命令、固定差分、求解器种子、超时／上限及哈希。初始源文件保存在 `source_initial/`：半字节检查因 Windows 文件写入冲突中断后改用持续追加日志，从完整检查点继续，最终查询集合保存为 `queries_final.json`；已完成的其他任务保留原记录和对应源版本。续跑结果的源哈希对应最终恢复程序，查询一致性由归档约束的重载复核保证。恢复时核对约束 AST 及已有查询，不将未运行部分计为完成。
+
+独立重载复核见 [certification.json](artifacts/rk/v03_corrected_20261123/certification.json)，脚本为 [certify_v03_artifacts.py](scripts/certify_v03_artifacts.py)。它重新核对见证、投影、查询与输入哈希，不将历史旧批次升级为新证据。
+
+本包链接、JSON、Python 语法与 11 份冻结输入另由 [check_v03_package_integrity.py](scripts/check_v03_package_integrity.py)检查，输出 [v03_integrity.json](artifacts/v03_integrity.json)，不覆盖 V-01/V-02 的历史完整性报告。
+
+从仓库根目录运行；请为新实验选择空的输出目录：
+
+```powershell
+$v03Output = 'support/chapter04_rectangle_attack/artifacts/rk/v03_reproduction'
+python -B support/chapter04_rectangle_attack/scripts/v03_audit.py --mode all --outdir $v03Output
+python -B support/chapter04_rectangle_attack/scripts/v03_count.py --cap 1024 --max-seconds 180 --outdir $v03Output
+python -B support/chapter04_rectangle_attack/scripts/v03_count.py --middle --cap 1024 --max-seconds 180 --outdir $v03Output
+python -B support/chapter04_rectangle_attack/scripts/certify_v03_artifacts.py --outdir $v03Output
+python -B support/chapter04_rectangle_attack/scripts/check_v03_package_integrity.py
+```
+
+依赖 `z3-solver` 与清单中的外部 `enc.py`。精确结构结论应复现；截断枚举的具体见证与去重数可能随求解器版本变化。`capped`、`wall_limit_partial`、`unknown_partial` 均仅给下界；只有穷尽为 UNSAT 才给对应枚举域的精确计数。
+
+## 7. 接下来需要完成的工作
+
+1. 继续 V-03：推导条件方程的结构，给 $N_K^{(0)},N_K^{(m)}$ 及 $N_{K,t}^{(m)}$ 的有效界或可核验计数；如采用近似方法，必须报告误差和置信语义，不能称为精确计数。
+2. 确定加强域相对基础域及全密钥空间的覆盖，并区分域内条件成功率与全空间成功率。不能仅凭非空性声称一般密钥攻击。
+3. 对 $N_G,N_\gamma$ 做投影计数或直接给有效界；主密钥分区的投影可能重叠，不能简单相加。候选生成与全部原像恢复的成本仍需计入。
+4. 验证权重与外部事件后的中间数据分布，再评估条件概率组合。当前支持集只解决可达性。
+5. SK 的 V-04 输出前筛选／聚合可并行推进，它不替代 RK 的 V-03。是否调整攻击方案应由覆盖、概率适用性和完整成本共同决定。

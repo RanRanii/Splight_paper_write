@@ -1,0 +1,4223 @@
+{
+  "status": "PASS",
+  "recorded_at_utc": "2026-11-23T15:12:11.927013+00:00",
+  "certifier": "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\certify_v03_artifacts.py",
+  "certifier_sha256": "834ff0cfe891dae9add85ed2fd60e781629b076d18c6830cf2e9792f3281fdf6",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "z3_version": "4.16.0",
+  "timeout_ms": 15000,
+  "root": "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123",
+  "files": {
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\certify_v03_artifacts.py": {
+      "sha256": "834ff0cfe891dae9add85ed2fd60e781629b076d18c6830cf2e9792f3281fdf6",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\input_manifest.json": {
+      "sha256": "d7fdde6f11a384afc0b5c2f6483c6a589a07ac1d7578ce860e63f3ee5c2d0443",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\draft\\chapters\\03_boomerang_search.md": {
+      "sha256": "160155ce42bd0724075d8ae164061cabaa56a353965c69c59ced527306b4d1ff",
+      "status": "PASS",
+      "expected_sha256": [
+        "160155CE42BD0724075D8AE164061CABAA56A353965C69C59CED527306B4D1FF"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\draft\\chapters\\04_rectangle_attack.md": {
+      "sha256": "0244a34b410f4b2c8171b1d34e50450f7a02b831ce754b91754261952b0df93c",
+      "status": "PASS",
+      "expected_sha256": [
+        "0244A34B410F4B2C8171B1D34E50450F7A02B831CE754B91754261952B0DF93C"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\decisions\\terminology_and_scope.md": {
+      "sha256": "10b2edffdff8838a1d1eeaba6eb0495b4779fc41e8541944c5ed8c3f99001684",
+      "status": "PASS",
+      "expected_sha256": [
+        "10B2EDFFDFF8838A1D1EEABA6EB0495B4779FC41E8541944C5ED8C3F99001684"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\decisions\\boomerang_probability_support.md": {
+      "sha256": "7176f713c53b0aa8a63f7b50f958d7b484f4aee070b6d727bd2d4f3fe3916781",
+      "status": "PASS",
+      "expected_sha256": [
+        "7176F713C53B0AA8A63F7B50F958D7B484F4AEE070B6D727BD2D4F3FE3916781"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\other_docs\\Splight_SK10_Basic_Rectangle_Key_Recovery.md": {
+      "sha256": "c868a15510fcf18e9cd75c0c95c719cf780970489cb5d18f30fc2c19e606b7a1",
+      "status": "PASS",
+      "expected_sha256": [
+        "C868A15510FCF18E9CD75C0C95C719CF780970489CB5D18F30FC2C19E606B7A1"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\other_docs\\Splight_SK10_Key_Bridging_Derivation.md": {
+      "sha256": "57752e4fe64d8ca5e9a11bf7efcf0aea2b5f8ae34d9ceab673e15e2753635a8e",
+      "status": "PASS",
+      "expected_sha256": [
+        "57752E4FE64D8CA5E9A11BF7EFCF0AEA2B5F8AE34D9CEAB673E15E2753635A8E"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\other_docs\\Splight_SK10_Complexity_Optimization_Candidates.md": {
+      "sha256": "70155c5e3bb4b5a88d1aa03843385a120eec53da3099a62c5df691aac7ef8429",
+      "status": "PASS",
+      "expected_sha256": [
+        "70155C5E3BB4B5A88D1AA03843385A120EEC53DA3099A62C5DF691AAC7EF8429"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\other_docs\\Splight_RK18_Basic_Rectangle_Key_Recovery.md": {
+      "sha256": "c8597e63b05a598811296688dcc64814e556c709b11f89018237d11d84645024",
+      "status": "PASS",
+      "expected_sha256": [
+        "C8597E63B05A598811296688DCC64814E556C709B11F89018237D11D84645024"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\other_docs\\Splight_RK18_Rectangle_Optimization.md": {
+      "sha256": "1e08d233307714778faa9cb4faa7e8f51c773b3dc82c248f334fe6a0facca1d1",
+      "status": "PASS",
+      "expected_sha256": [
+        "1E08D233307714778FAA9CB4FAA7E8F51C773B3DC82C248F334FE6A0FACCA1D1"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\draft\\figures\\ch04_sk_14r_2_10_2.pdf": {
+      "sha256": "2fa64ddb310fe02a5df68a80cb4a10a2e5a71781f9420741e41128e8aea0ccff",
+      "status": "PASS",
+      "expected_sha256": [
+        "2FA64DDB310FE02A5DF68A80CB4A10A2E5A71781F9420741E41128E8AEA0CCFF"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\draft\\figures\\ch04_rk_22r_2_18_2.pdf": {
+      "sha256": "acc67d87e4b8259b82c4277c561791a160e98bbe8371963e51146159d192373d",
+      "status": "PASS",
+      "expected_sha256": [
+        "ACC67D87E4B8259B82C4277C561791A160E98BBE8371963E51146159D192373D"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_baseline\\constraints.smt2": {
+      "sha256": "f2c254560d35fc2224cc1b6b4b7b47ced35bc8d62c623f02d2078b8e6f3a1521",
+      "status": "PASS",
+      "expected_sha256": [
+        "f2c254560d35fc2224cc1b6b4b7b47ced35bc8d62c623f02d2078b8e6f3a1521"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_baseline\\manifest.json": {
+      "sha256": "2813b63904fa0e7ddfb689a71c8742fce5a04cac2a36090517d958b4bb1914ad",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_baseline\\result.json": {
+      "sha256": "e8f791572c57c075974c33ea19018b76891482622cc3cfb6460b1916d1c89138",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_baseline\\witnesses.jsonl": {
+      "sha256": "89d509f919362b6ec5931517421e7e689c1f0fc3bbe75a676f81be3f46a0d8fe",
+      "status": "PASS",
+      "expected_sha256": [
+        "89d509f919362b6ec5931517421e7e689c1f0fc3bbe75a676f81be3f46a0d8fe"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_with_middle\\constraints.smt2": {
+      "sha256": "137cbe64a904a761e3c62a123d1946a68988938b962dedd77e6feaf28537d42f",
+      "status": "PASS",
+      "expected_sha256": [
+        "137cbe64a904a761e3c62a123d1946a68988938b962dedd77e6feaf28537d42f"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_with_middle\\manifest.json": {
+      "sha256": "f5bace73875b8e5a6d3eef16a9a31870403e30f7fbe75ebea3b3d2a7b7359e1e",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_with_middle\\result.json": {
+      "sha256": "f89027d32e08e878554893081c1693a0209e0e8908985e92665c10d06e91db4a",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\count_with_middle\\witnesses.jsonl": {
+      "sha256": "f6d72042e28de371f05b560ee3082387760754baa00cff8046091f2ab8950c0f",
+      "status": "PASS",
+      "expected_sha256": [
+        "f6d72042e28de371f05b560ee3082387760754baa00cff8046091f2ab8950c0f"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\nibbles_with_middle\\constraints.smt2": {
+      "sha256": "ce933001b466cf6fa1868be244bfdf898dc5170f8789347204c637cb07de2556",
+      "status": "PASS",
+      "expected_sha256": [
+        "ce933001b466cf6fa1868be244bfdf898dc5170f8789347204c637cb07de2556"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\nibbles_with_middle\\queries.json": {
+      "sha256": "8703aabb106e9d2dacaa21295d7293c4b0fdc3d33d3329c7690733b2c34f3999",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\nibbles_with_middle\\queries.json.tmp": {
+      "sha256": "c1e13525d5b200730eff0f3997c3d2dd7ee60e414b872910811252444255b555",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\nibbles_with_middle\\queries_final.json": {
+      "sha256": "2a75eea84ff61843c50dd829369161fc4c622ad9adfa96742beabe775ca91859",
+      "status": "PASS",
+      "expected_sha256": [
+        "2a75eea84ff61843c50dd829369161fc4c622ad9adfa96742beabe775ca91859"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\nibbles_with_middle\\queries_log_0000.jsonl": {
+      "sha256": "42861fd372f457898aa4aa3fc2db3fdebe353de80a1e407ca9b3c86092e0e611",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\nibbles_with_middle\\result.json": {
+      "sha256": "15c5971f02d5e42a1bdb1231335d6a2a1325c374899f80167f7f9ac3b323404c",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor0_base.smt2": {
+      "sha256": "ce448c727ff4b06f2dce1546ff043806b58eff6e692058e16fc056c8c52d1b05",
+      "status": "PASS",
+      "expected_sha256": [
+        "ce448c727ff4b06f2dce1546ff043806b58eff6e692058e16fc056c8c52d1b05"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor0_base_witnesses.json": {
+      "sha256": "7fa24523f68d401b4ec23e36bd4902f5d84c2429dc0983cda8a475b826764aed",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor0_middle.smt2": {
+      "sha256": "4517944db103fc5532d93732dcebe97cbab2e5a803d7ee296b92f05241ded963",
+      "status": "PASS",
+      "expected_sha256": [
+        "4517944db103fc5532d93732dcebe97cbab2e5a803d7ee296b92f05241ded963"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor0_middle_witnesses.json": {
+      "sha256": "7fa24523f68d401b4ec23e36bd4902f5d84c2429dc0983cda8a475b826764aed",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor1_base.smt2": {
+      "sha256": "76e4ff03f435f54d8be89a80512977fca8c84e10f59fbd383962ae2941377e17",
+      "status": "PASS",
+      "expected_sha256": [
+        "76e4ff03f435f54d8be89a80512977fca8c84e10f59fbd383962ae2941377e17"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor1_base_witnesses.json": {
+      "sha256": "ee59e963de65ac3e7afeb33d109d07105d6772e565f41d30869caab6ac27dbe1",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor1_middle.smt2": {
+      "sha256": "0368cd0b02510338322a82f7d72eaa5495c1624d008baca5cf0dbc9424dd1cf5",
+      "status": "PASS",
+      "expected_sha256": [
+        "0368cd0b02510338322a82f7d72eaa5495c1624d008baca5cf0dbc9424dd1cf5"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\anchor1_middle_witnesses.json": {
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\regression\\result.json": {
+      "sha256": "bc74915a25469f5b14d83bf0231c4a44b3cbbf6d5f3bb7627cd652117ddd3a26",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\relation\\constraints.smt2": {
+      "sha256": "f2c254560d35fc2224cc1b6b4b7b47ced35bc8d62c623f02d2078b8e6f3a1521",
+      "status": "PASS",
+      "expected_sha256": [
+        "f2c254560d35fc2224cc1b6b4b7b47ced35bc8d62c623f02d2078b8e6f3a1521"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\relation\\queries.json": {
+      "sha256": "deb4b4bef03f42316242009b6ee65f4ea8c9d093479b241fea11e4a77268a17a",
+      "status": "PASS",
+      "expected_sha256": [
+        "deb4b4bef03f42316242009b6ee65f4ea8c9d093479b241fea11e4a77268a17a"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\relation\\result.json": {
+      "sha256": "2cd3c90aebb1358b248301a1dc2998853bdf216998238f55db5c323353cd0e9d",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_audit.py": {
+      "sha256": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_count.py": {
+      "sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_domain_relation.py": {
+      "sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_enumerate.py": {
+      "sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_evidence.py": {
+      "sha256": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_model.py": {
+      "sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_nibble_support.py": {
+      "sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_structure.py": {
+      "sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_theta_branch.py": {
+      "sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_theta_structure.py": {
+      "sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_theta_support.py": {
+      "sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\source_initial\\v03_z3_model.py": {
+      "sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\theta_baseline\\constraints.smt2": {
+      "sha256": "6cb8057f960fcd7d1f467bf12982fa4abd05f663e28e78716d7306b590d3c47a",
+      "status": "PASS",
+      "expected_sha256": [
+        "6cb8057f960fcd7d1f467bf12982fa4abd05f663e28e78716d7306b590d3c47a"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\theta_baseline\\queries.json": {
+      "sha256": "942bbb7ded8885029e08cd945e6811ed797108ff5942e66d349546e725a36a7a",
+      "status": "PASS",
+      "expected_sha256": [
+        "942bbb7ded8885029e08cd945e6811ed797108ff5942e66d349546e725a36a7a"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\theta_baseline\\result.json": {
+      "sha256": "b872fac169a3f08c3d7d8566d61903995ee1d965ae262d28be8aaf04c100e942",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\theta_with_middle\\constraints.smt2": {
+      "sha256": "5d1b1eb398834c40277ae319ca8f46ba37e6c9da5080a9136c45d17ac1391ba1",
+      "status": "PASS",
+      "expected_sha256": [
+        "5d1b1eb398834c40277ae319ca8f46ba37e6c9da5080a9136c45d17ac1391ba1"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\theta_with_middle\\queries.json": {
+      "sha256": "b37f103058760708af36ef2517ffd8350c9b700298ed340f284e05974d60b109",
+      "status": "PASS",
+      "expected_sha256": [
+        "b37f103058760708af36ef2517ffd8350c9b700298ed340f284e05974d60b109"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\artifacts\\rk\\v03_corrected_20261123\\theta_with_middle\\result.json": {
+      "sha256": "b5143e0e6311606e3407cd81a23d30c55f83a472d9e6a890326711f13230d3b9",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight\u7b97\u6cd5\u7ed8\u56fe\\Splight_implement_py\\enc.py": {
+      "sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+      "status": "PASS",
+      "expected_sha256": [
+        "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+        "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+        "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+        "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+        "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+        "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+        "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867"
+      ]
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_audit.py": {
+      "sha256": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_count.py": {
+      "sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_domain_relation.py": {
+      "sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_enumerate.py": {
+      "sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_evidence.py": {
+      "sha256": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_model.py": {
+      "sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_nibble_support.py": {
+      "sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_structure.py": {
+      "sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_theta_branch.py": {
+      "sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_theta_structure.py": {
+      "sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_theta_support.py": {
+      "sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+      "status": "PASS",
+      "expected_sha256": []
+    },
+    "E:\\Codex_project\\Splight_\u7814\u7a76\u8f85\u52a9\\Splight_paper_write\\support\\chapter04_rectangle_attack\\scripts\\v03_z3_model.py": {
+      "sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+      "status": "PASS",
+      "expected_sha256": []
+    }
+  },
+  "checks": {
+    "input_manifest": {
+      "status": "PASS",
+      "details": {
+        "verified_input_count": 11,
+        "chapter03_and_chapter04_included": true
+      }
+    },
+    "count_baseline": {
+      "status": "PASS",
+      "details": {
+        "sources": {
+          "v03_audit.py": {
+            "recorded_sha256": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+              "source_initial": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81"
+            }
+          },
+          "v03_count.py": {
+            "recorded_sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+              "source_initial": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd"
+            }
+          },
+          "v03_domain_relation.py": {
+            "recorded_sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+              "source_initial": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd"
+            }
+          },
+          "v03_enumerate.py": {
+            "recorded_sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+              "source_initial": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889"
+            }
+          },
+          "v03_evidence.py": {
+            "recorded_sha256": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+              "source_initial": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072"
+            }
+          },
+          "v03_model.py": {
+            "recorded_sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+              "source_initial": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db"
+            }
+          },
+          "v03_nibble_support.py": {
+            "recorded_sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+              "source_initial": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082"
+            }
+          },
+          "v03_structure.py": {
+            "recorded_sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+              "source_initial": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3"
+            }
+          },
+          "v03_theta_branch.py": {
+            "recorded_sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+              "source_initial": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8"
+            }
+          },
+          "v03_theta_structure.py": {
+            "recorded_sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+              "source_initial": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f"
+            }
+          },
+          "v03_theta_support.py": {
+            "recorded_sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+              "source_initial": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28"
+            }
+          },
+          "v03_z3_model.py": {
+            "recorded_sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+              "source_initial": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d"
+            }
+          }
+        },
+        "base_key_count": 1024,
+        "joint_projection_count": 1021,
+        "ciphertext_projection_count": 976,
+        "replayed_keys": 1024,
+        "replayed_tracks": 4096,
+        "enumerated_theta_counts_not_distribution": {
+          "D": 1,
+          "8": 318,
+          "A": 705
+        },
+        "producer_status": "capped",
+        "count_semantics": "lower_bounds",
+        "distribution_inferred": false
+      }
+    },
+    "count_with_middle": {
+      "status": "PASS",
+      "details": {
+        "sources": {
+          "v03_audit.py": {
+            "recorded_sha256": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+              "source_initial": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81"
+            }
+          },
+          "v03_count.py": {
+            "recorded_sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+              "source_initial": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd"
+            }
+          },
+          "v03_domain_relation.py": {
+            "recorded_sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+              "source_initial": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd"
+            }
+          },
+          "v03_enumerate.py": {
+            "recorded_sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+              "source_initial": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889"
+            }
+          },
+          "v03_evidence.py": {
+            "recorded_sha256": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+              "source_initial": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072"
+            }
+          },
+          "v03_model.py": {
+            "recorded_sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+              "source_initial": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db"
+            }
+          },
+          "v03_nibble_support.py": {
+            "recorded_sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+              "source_initial": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082"
+            }
+          },
+          "v03_structure.py": {
+            "recorded_sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+              "source_initial": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3"
+            }
+          },
+          "v03_theta_branch.py": {
+            "recorded_sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+              "source_initial": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8"
+            }
+          },
+          "v03_theta_structure.py": {
+            "recorded_sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+              "source_initial": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f"
+            }
+          },
+          "v03_theta_support.py": {
+            "recorded_sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+              "source_initial": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28"
+            }
+          },
+          "v03_z3_model.py": {
+            "recorded_sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+              "source_initial": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d"
+            }
+          }
+        },
+        "base_key_count": 1024,
+        "joint_projection_count": 930,
+        "ciphertext_projection_count": 779,
+        "replayed_keys": 1024,
+        "replayed_tracks": 4096,
+        "enumerated_theta_counts_not_distribution": {
+          "B": 1,
+          "8": 1023
+        },
+        "producer_status": "capped",
+        "count_semantics": "lower_bounds",
+        "distribution_inferred": false
+      }
+    },
+    "nibbles_with_middle": {
+      "status": "PASS",
+      "details": {
+        "sources": {
+          "v03_audit.py": {
+            "recorded_sha256": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+            "matched_sources": [
+              "current"
+            ],
+            "observed_sha256": {
+              "current": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+              "source_initial": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81"
+            }
+          },
+          "v03_count.py": {
+            "recorded_sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+              "source_initial": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd"
+            }
+          },
+          "v03_domain_relation.py": {
+            "recorded_sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+              "source_initial": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd"
+            }
+          },
+          "v03_enumerate.py": {
+            "recorded_sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+              "source_initial": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889"
+            }
+          },
+          "v03_evidence.py": {
+            "recorded_sha256": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+            "matched_sources": [
+              "current"
+            ],
+            "observed_sha256": {
+              "current": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+              "source_initial": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072"
+            }
+          },
+          "v03_model.py": {
+            "recorded_sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+              "source_initial": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db"
+            }
+          },
+          "v03_nibble_support.py": {
+            "recorded_sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+              "source_initial": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082"
+            }
+          },
+          "v03_structure.py": {
+            "recorded_sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+              "source_initial": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3"
+            }
+          },
+          "v03_theta_branch.py": {
+            "recorded_sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+              "source_initial": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8"
+            }
+          },
+          "v03_theta_structure.py": {
+            "recorded_sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+              "source_initial": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f"
+            }
+          },
+          "v03_theta_support.py": {
+            "recorded_sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+              "source_initial": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28"
+            }
+          },
+          "v03_z3_model.py": {
+            "recorded_sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+              "source_initial": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d"
+            }
+          }
+        },
+        "queries_file": "queries_final.json",
+        "resumed_query_count": 145,
+        "query_count": 512,
+        "queries": [
+          {
+            "label": "nibbles_0_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_4",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_0_5",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_0_6",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_0_7",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_0_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_0_C",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_0_D",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_0_E",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_0_F",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_1_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_1_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_2_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_3_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_4",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_4_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_6",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_4_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_C",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_4_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_4_E",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_4_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_5_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_6_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_7_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_8_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_9_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_10_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_1",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_11_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_3",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_11_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_9",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_11_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_B",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_11_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_11_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_12_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_13_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_14_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_0",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_1",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_2",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_3",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_8",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_9",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_A",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_B",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_15_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_15_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_16_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_17_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_18_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_19_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_20_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_21_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_22_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_23_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_24_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_25_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_26_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_27_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_28_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_0",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_1",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_2",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_3",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_8",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_9",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_A",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_B",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "nibbles_29_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_29_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_30_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "nibbles_31_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          }
+        ],
+        "distribution_inferred": false
+      }
+    },
+    "regression": {
+      "status": "PASS",
+      "details": {
+        "sources": {
+          "v03_audit.py": {
+            "recorded_sha256": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+              "source_initial": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81"
+            }
+          },
+          "v03_count.py": {
+            "recorded_sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+              "source_initial": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd"
+            }
+          },
+          "v03_domain_relation.py": {
+            "recorded_sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+              "source_initial": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd"
+            }
+          },
+          "v03_enumerate.py": {
+            "recorded_sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+              "source_initial": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889"
+            }
+          },
+          "v03_evidence.py": {
+            "recorded_sha256": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+              "source_initial": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072"
+            }
+          },
+          "v03_model.py": {
+            "recorded_sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+              "source_initial": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db"
+            }
+          },
+          "v03_nibble_support.py": {
+            "recorded_sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+              "source_initial": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082"
+            }
+          },
+          "v03_structure.py": {
+            "recorded_sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+              "source_initial": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3"
+            }
+          },
+          "v03_theta_branch.py": {
+            "recorded_sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+              "source_initial": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8"
+            }
+          },
+          "v03_theta_structure.py": {
+            "recorded_sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+              "source_initial": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f"
+            }
+          },
+          "v03_theta_support.py": {
+            "recorded_sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+              "source_initial": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28"
+            }
+          },
+          "v03_z3_model.py": {
+            "recorded_sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+              "source_initial": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d"
+            }
+          }
+        },
+        "cases": [
+          {
+            "case": "anchor0_base",
+            "saved_keys": 1,
+            "reloaded_keys": 1,
+            "exhausted": true,
+            "producer_terminal_result": "unsat",
+            "witness_original_digest_present": false
+          },
+          {
+            "case": "anchor0_middle",
+            "saved_keys": 1,
+            "reloaded_keys": 1,
+            "exhausted": true,
+            "producer_terminal_result": "unsat",
+            "witness_original_digest_present": false
+          },
+          {
+            "case": "anchor1_base",
+            "saved_keys": 1,
+            "reloaded_keys": 1,
+            "exhausted": true,
+            "producer_terminal_result": "unsat",
+            "witness_original_digest_present": false
+          },
+          {
+            "case": "anchor1_middle",
+            "saved_keys": 0,
+            "reloaded_keys": 0,
+            "exhausted": true,
+            "producer_terminal_result": "unsat",
+            "witness_original_digest_present": false
+          }
+        ],
+        "scope": "four restricted slices only; no full-domain extrapolation"
+      }
+    },
+    "relation": {
+      "status": "PASS",
+      "details": {
+        "sources": {
+          "v03_audit.py": {
+            "recorded_sha256": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+              "source_initial": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81"
+            }
+          },
+          "v03_count.py": {
+            "recorded_sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+              "source_initial": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd"
+            }
+          },
+          "v03_domain_relation.py": {
+            "recorded_sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+              "source_initial": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd"
+            }
+          },
+          "v03_enumerate.py": {
+            "recorded_sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+              "source_initial": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889"
+            }
+          },
+          "v03_evidence.py": {
+            "recorded_sha256": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+              "source_initial": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072"
+            }
+          },
+          "v03_model.py": {
+            "recorded_sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+              "source_initial": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db"
+            }
+          },
+          "v03_nibble_support.py": {
+            "recorded_sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+              "source_initial": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082"
+            }
+          },
+          "v03_structure.py": {
+            "recorded_sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+              "source_initial": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3"
+            }
+          },
+          "v03_theta_branch.py": {
+            "recorded_sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+              "source_initial": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8"
+            }
+          },
+          "v03_theta_structure.py": {
+            "recorded_sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+              "source_initial": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f"
+            }
+          },
+          "v03_theta_support.py": {
+            "recorded_sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+              "source_initial": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28"
+            }
+          },
+          "v03_z3_model.py": {
+            "recorded_sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+              "source_initial": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d"
+            }
+          }
+        },
+        "queries_file": "queries.json",
+        "resumed_query_count": 0,
+        "query_count": 2,
+        "queries": [
+          {
+            "label": "base_outside_middle",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "middle_nonempty",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          }
+        ],
+        "distribution_inferred": false
+      }
+    },
+    "theta_baseline": {
+      "status": "PASS",
+      "details": {
+        "sources": {
+          "v03_audit.py": {
+            "recorded_sha256": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+              "source_initial": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81"
+            }
+          },
+          "v03_count.py": {
+            "recorded_sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+              "source_initial": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd"
+            }
+          },
+          "v03_domain_relation.py": {
+            "recorded_sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+              "source_initial": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd"
+            }
+          },
+          "v03_enumerate.py": {
+            "recorded_sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+              "source_initial": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889"
+            }
+          },
+          "v03_evidence.py": {
+            "recorded_sha256": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+              "source_initial": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072"
+            }
+          },
+          "v03_model.py": {
+            "recorded_sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+              "source_initial": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db"
+            }
+          },
+          "v03_nibble_support.py": {
+            "recorded_sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+              "source_initial": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082"
+            }
+          },
+          "v03_structure.py": {
+            "recorded_sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+              "source_initial": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3"
+            }
+          },
+          "v03_theta_branch.py": {
+            "recorded_sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+              "source_initial": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8"
+            }
+          },
+          "v03_theta_structure.py": {
+            "recorded_sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+              "source_initial": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f"
+            }
+          },
+          "v03_theta_support.py": {
+            "recorded_sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+              "source_initial": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28"
+            }
+          },
+          "v03_z3_model.py": {
+            "recorded_sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+              "source_initial": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d"
+            }
+          }
+        },
+        "queries_file": "queries.json",
+        "resumed_query_count": 0,
+        "query_count": 17,
+        "queries": [
+          {
+            "label": "theta_0_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_4",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_5",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_6",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_7",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_C",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_D",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_E",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_F",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_bit2_nonzero",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          }
+        ],
+        "distribution_inferred": false
+      }
+    },
+    "theta_with_middle": {
+      "status": "PASS",
+      "details": {
+        "sources": {
+          "v03_audit.py": {
+            "recorded_sha256": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "952672c03d233464fc598cf0194fe28553e0019ee46b7d46684120c06699bef7",
+              "source_initial": "d00f56ebb3af29c0316295654fc56d553655d9fd27299ad1318c04a7da68ef81"
+            }
+          },
+          "v03_count.py": {
+            "recorded_sha256": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd",
+              "source_initial": "d3d2b6f3d23a4e7f3e7e052259cb23fa8f2861530548855b5d261d3ff5b878dd"
+            }
+          },
+          "v03_domain_relation.py": {
+            "recorded_sha256": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd",
+              "source_initial": "7cd42ecbfd8f625a44164aaf983499a40f735964a38f58935dd7ca6054c740fd"
+            }
+          },
+          "v03_enumerate.py": {
+            "recorded_sha256": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889",
+              "source_initial": "c5d186e61b028812de46dcee656d870d05cd555d8f4093fff6dbf1ea0edaf889"
+            }
+          },
+          "v03_evidence.py": {
+            "recorded_sha256": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072",
+            "matched_sources": [
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "c50f31b7962d4864a2a611738dbd9710c11d29fcef6edcbb6e03db555cdb636c",
+              "source_initial": "7fb2f242fcc57caa2f47bf828cafcecacb58240c82415639fb29a52e48255072"
+            }
+          },
+          "v03_model.py": {
+            "recorded_sha256": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db",
+              "source_initial": "91118319972c160d7965b86e5d83295aa574cd2efd409af6a1f9e1dd87c877db"
+            }
+          },
+          "v03_nibble_support.py": {
+            "recorded_sha256": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082",
+              "source_initial": "3773dc6bd5baad302db099d74d7813ece4ad064538b34ce5d57c7e0690ef8082"
+            }
+          },
+          "v03_structure.py": {
+            "recorded_sha256": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3",
+              "source_initial": "6d2623f3e609ee81e3b8f5a9ab06267042bc22eb4993b0f9c333544359263ae3"
+            }
+          },
+          "v03_theta_branch.py": {
+            "recorded_sha256": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8",
+              "source_initial": "df30224912e532334b456027dfdde88b014e3029eb5ca6151df6d3ca3eef8fe8"
+            }
+          },
+          "v03_theta_structure.py": {
+            "recorded_sha256": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f",
+              "source_initial": "31fb8eb3e2a39091891ff6a3efdb789cee17d3d9b22bace01f028ed793ab657f"
+            }
+          },
+          "v03_theta_support.py": {
+            "recorded_sha256": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28",
+              "source_initial": "b80527336b5ac95300e7f7e279a35f697dc6cdd30b779b5854acefe180ad7c28"
+            }
+          },
+          "v03_z3_model.py": {
+            "recorded_sha256": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+            "matched_sources": [
+              "current",
+              "source_initial"
+            ],
+            "observed_sha256": {
+              "current": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d",
+              "source_initial": "b440548c32efacd09b54b4944a4bec95ef3005b654334b9da48678469700b88d"
+            }
+          }
+        },
+        "queries_file": "queries.json",
+        "resumed_query_count": 0,
+        "query_count": 17,
+        "queries": [
+          {
+            "label": "theta_0_0",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_1",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_2",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_3",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_4",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_0_5",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_0_6",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_0_7",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_0_8",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_9",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_A",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_B",
+            "saved_result": "sat",
+            "recheck_result": "sat"
+          },
+          {
+            "label": "theta_0_C",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_0_D",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_0_E",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_0_F",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          },
+          {
+            "label": "theta_bit2_nonzero",
+            "saved_result": "unsat",
+            "recheck_result": "unsat"
+          }
+        ],
+        "distribution_inferred": false
+      }
+    }
+  },
+  "issues": [],
+  "scope": "saved evidence consistency and concrete/SMT replay; no distribution inference",
+  "limits": [
+    "Capped counts remain lower bounds.",
+    "Witness hashes absent from producer metadata are newly observed hashes only.",
+    "replay reuses the shared predicate and compares all tracks with external enc."
+  ]
+}
