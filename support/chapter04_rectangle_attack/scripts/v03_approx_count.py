@@ -96,8 +96,8 @@ def make_cnf(assertions, projection_aliases, theta_aliases):
         return out
 
     p, t = aliases(projection_aliases, "projection"), aliases(theta_aliases, "theta")
-    if len(p) != 128 or len(set(p)) != 128:
-        raise RuntimeError(f"Projection must contain exactly 128 distinct base-key bits; got {len(p)}")
+    if not p or len(set(p)) != len(p):
+        raise RuntimeError("Projection aliases are empty or duplicated")
     if t and (len(t) != 4 or len(set(t)) != 4):
         raise RuntimeError("Theta aliases must be four distinct Boolean variables")
     return CNF(clauses, ids, p, t, len(ids))
@@ -163,6 +163,11 @@ def build_profile(middle, outdir):
     smt = d / "constraints_with_projection_aliases.smt2"
     smt.write_text(solver.to_smt2(), encoding="utf-8")
     cnf = make_cnf(list(solver.assertions()), p_alias, t_alias)
+    if len(cnf.projection) != 128 or len(set(cnf.projection)) != 128:
+        raise RuntimeError(
+            f"{name}: projected base-key set must contain exactly 128 distinct variables; "
+            f"got {len(cnf.projection)}"
+        )
     write_dimacs(d / "formula.cnf", cnf)
     mapping = {
         "projection_semantics":"128 bits of tagged base master key K",
