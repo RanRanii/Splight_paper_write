@@ -9,6 +9,7 @@ on:
       - 'support/chapter04_rectangle_attack/scripts/v03_*.py'
       - 'support/chapter04_rectangle_attack/vendor/enc.py'
       - 'support/chapter04_rectangle_attack/requirements-v03-approx.txt'
+      - 'support/chapter04_rectangle_attack/tests/**'
   workflow_dispatch:
 
 permissions:
@@ -35,6 +36,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r support/chapter04_rectangle_attack/requirements-v03-approx.txt
+      - name: Run V-03 counting helper tests
+        run: |
+          python -B -m unittest discover -s support/chapter04_rectangle_attack/tests -p "test_v03_approx_count.py" -v
       - name: Run V-03-A and V-03-B
         env:
           PYTHONUNBUFFERED: '1'

@@ -96,8 +96,8 @@ def make_cnf(assertions, projection_aliases, theta_aliases):
         return out
 
     p, t = aliases(projection_aliases, "projection"), aliases(theta_aliases, "theta")
-    if not p or len(set(p)) != len(p):
-        raise RuntimeError("Projection aliases are empty or duplicated")
+    if len(p) != 128 or len(set(p)) != 128:
+        raise RuntimeError(f"Projection must contain exactly 128 distinct base-key bits; got {len(p)}")
     if t and (len(t) != 4 or len(set(t)) != 4):
         raise RuntimeError("Theta aliases must be four distinct Boolean variables")
     return CNF(clauses, ids, p, t, len(ids))
@@ -107,6 +107,40 @@ def write_dimacs(path, cnf):
         f.write(f"p cnf {cnf.nvars} {len(cnf.clauses)}\n")
         for c in cnf.clauses:
             f.write((" ".join(map(str, c)) + " " if c else "") + "0\n")
+
+def verify_theta_support(solver, theta_expr, profile):
+    """Re-check all 16 theta values exactly in the current profile model."""
+    support = {}
+    sat_values = set()
+    for value in range(16):
+        solver.push()
+        solver.add(theta_expr == z3.BitVecVal(value, 4))
+        status = solver.check()
+        solver.pop()
+        if status == z3.sat:
+            support[f"{value:X}"] = "sat"
+            sat_values.add(value)
+        elif status == z3.unsat:
+            support[f"{value:X}"] = "unsat"
+        else:
+            raise RuntimeError(
+                f"{profile}: theta={value:X} returned UNKNOWN; "
+                "cannot treat the support as complete"
+            )
+    expected = set(THETA_SUPPORT) if profile == "with_middle" else set(range(16))
+    if sat_values != expected:
+        raise RuntimeError(
+            f"{profile}: exact theta support changed; "
+            f"expected {sorted(expected)}, obtained {sorted(sat_values)}"
+        )
+    return {
+        "profile": profile,
+        "status": "PASS_EXACT_16_VALUE_SUPPORT",
+        "sat": [f"{x:X}" for x in sorted(sat_values)],
+        "unsat": [f"{x:X}" for x in range(16) if x not in sat_values],
+        "unknown": [],
+        "scope": "existential support only; not a distribution or count",
+    }
 
 def build_profile(middle, outdir):
     name = "with_middle" if middle else "baseline"
@@ -124,6 +158,8 @@ def build_profile(middle, outdir):
         a = z3.Bool(f"v03_proj_theta_{b}")
         solver.add(a == (z3.Extract(b, b, keys[0][10][1]) == z3.BitVecVal(1, 1)))
         t_alias.append(a)
+    theta_support = verify_theta_support(solver, keys[0][10][1], name)
+    atomic_json(d / "theta_support.json", theta_support)
     smt = d / "constraints_with_projection_aliases.smt2"
     smt.write_text(solver.to_smt2(), encoding="utf-8")
     cnf = make_cnf(list(solver.assertions()), p_alias, t_alias)
@@ -131,6 +167,7 @@ def build_profile(middle, outdir):
     mapping = {
         "projection_semantics":"128 bits of tagged base master key K",
         "theta_semantics":"theta = RK_10^(a)[1], bit aliases listed least-significant first",
+        "theta_support_exact":theta_support,
         "projection_variables":[{"nibble":j,"bit_lsb":b,"cnf_var":cnf.projection[4*j+b]} for j in range(32) for b in range(4)],
         "theta_variables":[{"bit_lsb":b,"cnf_var":cnf.theta[b]} for b in range(4)],
         "cnf_variables":cnf.nvars, "cnf_clauses":len(cnf.clauses),
@@ -141,6 +178,7 @@ def build_profile(middle, outdir):
         "profile":name, "delta_K":DELTA_K, "nabla_K":NABLA_K,
         "counted_object":"distinct tagged base master keys K",
         "projected_variables":"exactly 128 base-key bits; all schedule/Tseitin variables existentially projected away",
+        "theta_support_exact":theta_support,
         **mapping
     })
     return cnf, mapping
@@ -185,15 +223,18 @@ def count_once(cnf, label, seed, epsilon, delta, units=None):
     }
 
 def self_test(epsilon, delta, outdir):
-    """Check CNF conversion and projected ApproxMC on a known 256-model formula."""
+    """Cross-check projected and full CNF counts on a known small formula."""
     xs = [z3.Bool(f"v03_self_x_{i}") for i in range(8)]
-    aux = [z3.Bool(f"v03_self_aux_{i}") for i in range(4)]
+    parity = [z3.Bool(f"v03_self_parity_{i}") for i in range(4)]
+    free_a, free_b = z3.Bools("v03_self_free_a v03_self_free_b")
     solver = z3.Solver()
     for i in range(4):
-        solver.add(aux[i] == z3.Xor(xs[2*i], xs[2*i+1]))
+        solver.add(parity[i] == z3.Xor(xs[2*i], xs[2*i+1]))
+    # Two non-projected variables are related but remain jointly free.
+    # Thus every projected x-assignment has two CNF extensions.
+    solver.add(free_a == free_b)
     cnf = make_cnf(list(solver.assertions()), xs, [])
 
-    # Independently count the projected assignments of the generated CNF with Z3.
     cnf_vars = [z3.Bool(f"v03_self_cnf_{i}") for i in range(1, cnf.nvars + 1)]
     cnf_solver = z3.Solver()
     for clause in cnf.clauses:
@@ -202,14 +243,33 @@ def self_test(epsilon, delta, outdir):
             for lit in clause
         ]
         cnf_solver.add(z3.Or(*literals) if literals else z3.BoolVal(False))
+
     exact_projected = 0
-    for assignment in range(1 << 8):
+    for assignment in range(1 << len(cnf.projection)):
         cnf_solver.push()
         for bit, var in enumerate(cnf.projection):
             cnf_solver.add(cnf_vars[var-1] == z3.BoolVal(bool((assignment >> bit) & 1)))
         if cnf_solver.check() == z3.sat:
             exact_projected += 1
         cnf_solver.pop()
+
+    # Count every satisfying assignment of the small CNF, blocking full models.
+    all_solver = z3.Solver()
+    for clause in cnf.clauses:
+        literals = [
+            cnf_vars[abs(lit)-1] if lit > 0 else z3.Not(cnf_vars[abs(lit)-1])
+            for lit in clause
+        ]
+        all_solver.add(z3.Or(*literals) if literals else z3.BoolVal(False))
+    exact_all = 0
+    while all_solver.check() == z3.sat:
+        model = all_solver.model()
+        exact_all += 1
+        block = [
+            var != model.eval(var, model_completion=True)
+            for var in cnf_vars
+        ]
+        all_solver.add(z3.Or(*block))
 
     def approx(raw_projection):
         c = pyapproxmc.Counter(seed=20261123, epsilon=epsilon, delta=delta)
@@ -231,12 +291,14 @@ def self_test(epsilon, delta, outdir):
         <= Fraction(exact_projected, 1) * factor
     )
     all_ok = (
-        Fraction(exact_projected, 1) / factor
+        Fraction(exact_all, 1) / factor
         <= estimate_all
-        <= Fraction(exact_projected, 1) * factor
+        <= Fraction(exact_all, 1) * factor
     )
+    projection_semantics_ok = exact_all > exact_projected
     debug = {
         "exact_projected_count_by_z3": exact_projected,
+        "exact_all_cnf_models_by_z3": exact_all,
         "approxmc_projected_raw": list(raw_projected) if isinstance(raw_projected, (tuple, list)) else raw_projected,
         "approxmc_projected_estimate": fstr(estimate_projected),
         "approxmc_all_variables_raw": list(raw_all) if isinstance(raw_all, (tuple, list)) else raw_all,
@@ -247,10 +309,13 @@ def self_test(epsilon, delta, outdir):
         "projection_size": len(cnf.projection),
         "projected_interval_check": projected_ok,
         "all_variables_interval_check": all_ok,
+        "projection_discards_free_auxiliary_multiplicity": projection_semantics_ok,
     }
     atomic_json(outdir / "self_test_debug.json", debug)
     if exact_projected != 256:
-        raise AssertionError(f"Generated CNF changed the known projected count: expected 256, got {exact_projected}")
+        raise AssertionError(f"Expected exactly 256 projected assignments, got {exact_projected}")
+    if not projection_semantics_ok:
+        raise AssertionError(f"Self-test did not create non-projected auxiliary multiplicity: {debug}")
     if not projected_ok or not all_ok:
         raise AssertionError(f"ApproxMC projected-count self-test failed: {debug}")
     return {"status":"PASS", **debug}
@@ -340,6 +405,10 @@ def source_equivalence_audit():
         "coverage_interpretation": "Both key-schedule S-box input positions cover all 16 nibble values across archived witnesses. This is behavioral regression evidence, not recovery of the historical source file.",
         "cases": per_case,
     }
+
+def public_record(record):
+    """Remove internal Fraction objects before JSON serialization."""
+    return {key: value for key, value in record.items() if not key.startswith("_")}
 
 def derive(records, epsilon, delta):
     b, m = records["baseline_total"], records["middle_total"]
