@@ -184,31 +184,76 @@ def count_once(cnf, label, seed, epsilon, delta, units=None):
         "_est":estimate, "_lo":lo, "_hi":hi
     }
 
-def self_test(epsilon, delta):
-    x,y,z = z3.Bools("v03_test_x v03_test_y v03_test_aux")
-    s = z3.Solver()
-    s.add(x == z, y == z)
-    cnf = make_cnf(list(s.assertions()), [x,y], [])
-    c = pyapproxmc.Counter(seed=20261123, epsilon=epsilon, delta=delta)
-    try:
-        for clause in cnf.clauses:
-            c.add_clause(clause)
-        raw = c.count(cnf.projection)
-    finally:
-        if hasattr(c,"delete"):
-            c.delete()
-    est = parse_count(raw)
-    f = Fraction(1) + Fraction(str(epsilon))
-    if not (Fraction(2)/f <= est <= Fraction(2)*f):
-        raise AssertionError(f"Projected-count self-test failed: expected 2, got {est}")
-    return {"status":"PASS","known_projected_count":2,"estimate":fstr(est),"cnf_variables":cnf.nvars,"cnf_clauses":len(cnf.clauses)}
+def self_test(epsilon, delta, outdir):
+    """Check CNF conversion and projected ApproxMC on a known 256-model formula."""
+    xs = [z3.Bool(f"v03_self_x_{i}") for i in range(8)]
+    aux = [z3.Bool(f"v03_self_aux_{i}") for i in range(4)]
+    solver = z3.Solver()
+    for i in range(4):
+        solver.add(aux[i] == z3.Xor(xs[2*i], xs[2*i+1]))
+    cnf = make_cnf(list(solver.assertions()), xs, [])
 
-def theta_units(theta_vars, theta):
-    return [v if ((theta >> b) & 1) else -v for b,v in enumerate(theta_vars)]
+    # Independently count the projected assignments of the generated CNF with Z3.
+    cnf_vars = [z3.Bool(f"v03_self_cnf_{i}") for i in range(1, cnf.nvars + 1)]
+    cnf_solver = z3.Solver()
+    for clause in cnf.clauses:
+        literals = [
+            cnf_vars[abs(lit)-1] if lit > 0 else z3.Not(cnf_vars[abs(lit)-1])
+            for lit in clause
+        ]
+        cnf_solver.add(z3.Or(*literals) if literals else z3.BoolVal(False))
+    exact_projected = 0
+    for assignment in range(1 << 8):
+        cnf_solver.push()
+        for bit, var in enumerate(cnf.projection):
+            cnf_solver.add(cnf_vars[var-1] == z3.BoolVal(bool((assignment >> bit) & 1)))
+        if cnf_solver.check() == z3.sat:
+            exact_projected += 1
+        cnf_solver.pop()
 
-def public_record(r):
-    return {k:v for k,v in r.items() if not k.startswith("_")}
+    def approx(raw_projection):
+        c = pyapproxmc.Counter(seed=20261123, epsilon=epsilon, delta=delta)
+        try:
+            for clause in cnf.clauses:
+                c.add_clause(clause)
+            raw = c.count(cnf.projection) if raw_projection else c.count()
+        finally:
+            if hasattr(c, "delete"):
+                c.delete()
+        return raw, parse_count(raw)
 
+    raw_projected, estimate_projected = approx(True)
+    raw_all, estimate_all = approx(False)
+    factor = Fraction(1) + Fraction(str(epsilon))
+    projected_ok = (
+        Fraction(exact_projected, 1) / factor
+        <= estimate_projected
+        <= Fraction(exact_projected, 1) * factor
+    )
+    all_ok = (
+        Fraction(exact_projected, 1) / factor
+        <= estimate_all
+        <= Fraction(exact_projected, 1) * factor
+    )
+    debug = {
+        "exact_projected_count_by_z3": exact_projected,
+        "approxmc_projected_raw": list(raw_projected) if isinstance(raw_projected, (tuple, list)) else raw_projected,
+        "approxmc_projected_estimate": fstr(estimate_projected),
+        "approxmc_all_variables_raw": list(raw_all) if isinstance(raw_all, (tuple, list)) else raw_all,
+        "approxmc_all_variables_estimate": fstr(estimate_all),
+        "projection_ids": cnf.projection,
+        "cnf_variables": cnf.nvars,
+        "cnf_clauses": len(cnf.clauses),
+        "projection_size": len(cnf.projection),
+        "projected_interval_check": projected_ok,
+        "all_variables_interval_check": all_ok,
+    }
+    atomic_json(outdir / "self_test_debug.json", debug)
+    if exact_projected != 256:
+        raise AssertionError(f"Generated CNF changed the known projected count: expected 256, got {exact_projected}")
+    if not projected_ok or not all_ok:
+        raise AssertionError(f"ApproxMC projected-count self-test failed: {debug}")
+    return {"status":"PASS", **debug}
 
 def source_equivalence_audit():
     """Replay every archived corrected-V03 witness with the vendored source.
@@ -368,7 +413,7 @@ def main(argv=None):
         raise RuntimeError(f"Vendored enc.py SHA-256 mismatch: expected {EXPECTED_ENC_SHA256}, got {enc_hash}")
     source_audit=source_equivalence_audit()
     atomic_json(a.outdir/"source_equivalence_audit.json",source_audit)
-    test=self_test(a.epsilon,a.delta)
+    test=self_test(a.epsilon,a.delta,a.outdir)
     atomic_json(a.outdir/"self_test.json",test)
     manifest={
         "study_date":"2026-11-23","recorded_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
