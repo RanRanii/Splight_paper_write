@@ -147,6 +147,8 @@ def build_profile(middle, outdir):
     d = outdir / name
     d.mkdir(parents=True, exist_ok=False)
     solver, base, _, keys, _ = build_constraints(middle, True)
+    # Match the archived V-03 support-query timeout; UNKNOWN is a hard stop.
+    solver.set(timeout=15000)
     p_alias = []
     for j, nib in enumerate(base):
         for b in range(4):
@@ -491,6 +493,7 @@ def main(argv=None):
         "source_commit":"96bb1dc35b2399042cf381b810700cd6e49aa94c",
         "source_path":"Splight_implement_py/enc.py",
         "delta_K":DELTA_K,"nabla_K":NABLA_K,"epsilon":a.epsilon,"delta_per_run":a.delta,
+        "theta_support_query_timeout_ms":15000,
         "projected_object":"128 bits of tagged base master key K",
         "theta_support":[f"{t:X}" for t in THETA_SUPPORT],
         "local_probability_table":{f"{t:X}":f"{R_NUM[t]}/{R_DEN}" for t in THETA_SUPPORT},
