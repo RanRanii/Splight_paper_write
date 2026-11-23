@@ -1,0 +1,62 @@
+{
+  "status": "PASS_WITNESS_BEHAVIORAL_REPLAY",
+  "historical_source_hash": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+  "current_source_hash": "5308c1fecff2646e096f7a273af11324513f065d9c48d5d74d14b4e6d9f79fa0",
+  "byte_for_byte_source_identity": false,
+  "historical_source_bytes_available": false,
+  "records_replayed": 2048,
+  "unique_base_keys": 2048,
+  "derived_key_schedule_traces_replayed": 8192,
+  "all_22_rounds_checked_per_track": true,
+  "sbox_input_coverage": {
+    "3": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "7": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "coverage_interpretation": "Both key-schedule S-box input positions cover all 16 nibble values across archived witnesses. This is behavioral regression evidence, not recovery of the historical source file.",
+  "cases": {
+    "baseline": {
+      "records_replayed": 1024,
+      "status": "PASS"
+    },
+    "with_middle": {
+      "records_replayed": 1024,
+      "status": "PASS"
+    }
+  },
+  "recorded_utc": "2026-11-23T15:39:08Z",
+  "provenance": "Downloaded from GitHub Actions artifact 14834152759, run 45207444844"
+}
