@@ -1,0 +1,25 @@
+{
+  "exact_projected_count_by_z3": 256,
+  "exact_all_cnf_models_by_z3": 512,
+  "approxmc_explicit_projection_raw": [
+    256,
+    0
+  ],
+  "approxmc_explicit_projection_estimate": "256",
+  "projection_ids": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14
+  ],
+  "cnf_variables": 18,
+  "cnf_clauses": 38,
+  "projection_size": 8,
+  "projected_interval_check": true,
+  "projection_discards_free_auxiliary_multiplicity": true,
+  "note": "Only the explicit projection API is used and validated here; production counting also always supplies the explicit 128-bit master-key projection."
+}

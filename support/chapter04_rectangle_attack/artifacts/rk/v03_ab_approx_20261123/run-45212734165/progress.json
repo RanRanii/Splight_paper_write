@@ -1,0 +1,245 @@
+{
+  "status": "COMPLETE_APPROXIMATE",
+  "completed": {
+    "baseline_total": {
+      "label": "baseline_total",
+      "seed": 644292729,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        257,
+        107
+      ],
+      "estimate": "41700634145107834391635548644048896",
+      "estimate_log2": 115.00562454919388,
+      "pac_interval": [
+        "104251585362769585979088871610122240/3",
+        "250203804870647006349813291864293376/5"
+      ],
+      "pac_interval_log2": [
+        114.74259014336008,
+        115.26865895502766
+      ],
+      "elapsed_seconds": 63.55509112600001,
+      "projection_size": 128,
+      "cnf_variables": 9138,
+      "cnf_clauses": 50588
+    },
+    "middle_total": {
+      "label": "middle_total",
+      "seed": 1961762554,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        106
+      ],
+      "estimate": "20769187434139310514121985316880384",
+      "estimate_log2": 114.0,
+      "pac_interval": [
+        "51922968585348276285304963292200960/3",
+        "124615124604835863084731911901282304/5"
+      ],
+      "pac_interval_log2": [
+        113.73696559416621,
+        114.26303440583379
+      ],
+      "elapsed_seconds": 10.29882658999999,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_0": {
+      "label": "middle_theta_0",
+      "seed": 1333400725,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.955030194000003,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_1": {
+      "label": "middle_theta_1",
+      "seed": 1609167405,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.269741140999997,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_2": {
+      "label": "middle_theta_2",
+      "seed": 574968112,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.59470829099999,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_3": {
+      "label": "middle_theta_3",
+      "seed": 779880085,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.57705588600001,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_8": {
+      "label": "middle_theta_8",
+      "seed": 1835602582,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.99627443,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_9": {
+      "label": "middle_theta_9",
+      "seed": 2076728071,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.693322316000007,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_A": {
+      "label": "middle_theta_A",
+      "seed": 1490070718,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.81793440200002,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_B": {
+      "label": "middle_theta_B",
+      "seed": 1848108455,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.029736611999994,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    }
+  }
+}

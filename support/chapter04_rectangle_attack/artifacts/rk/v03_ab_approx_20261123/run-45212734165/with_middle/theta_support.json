@@ -1,0 +1,26 @@
+{
+  "profile": "with_middle",
+  "status": "PASS_EXACT_16_VALUE_SUPPORT",
+  "sat": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "8",
+    "9",
+    "A",
+    "B"
+  ],
+  "unsat": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "unknown": [],
+  "scope": "existential support only; not a distribution or count"
+}

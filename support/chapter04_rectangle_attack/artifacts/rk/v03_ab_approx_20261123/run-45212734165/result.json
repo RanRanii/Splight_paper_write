@@ -1,0 +1,550 @@
+{
+  "status": "COMPLETE_APPROXIMATE",
+  "scope": "V-03-A and V-03-B only; no complete data-path or four-path probability proof",
+  "manifest": {
+    "study_date": "2026-11-23",
+    "recorded_utc": "2026-11-23T16:06:54Z",
+    "python": "3.13.18 (main, Oct 26 2026, 14:20:56) [GCC 13.3.0]",
+    "z3": "4.16.0",
+    "pyapproxmc": "4.4.0",
+    "implementation_sha256": "5308c1fecff2646e096f7a273af11324513f065d9c48d5d74d14b4e6d9f79fa0",
+    "implementation_path": "/home/runner/work/Splight_paper_write/Splight_paper_write/support/chapter04_rectangle_attack/vendor/enc.py",
+    "historical_v03_implementation_sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+    "historical_source_hash_match": false,
+    "source_equivalence_audit": {
+      "status": "PASS_WITNESS_BEHAVIORAL_REPLAY",
+      "historical_source_hash": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+      "current_source_hash": "5308c1fecff2646e096f7a273af11324513f065d9c48d5d74d14b4e6d9f79fa0",
+      "byte_for_byte_source_identity": false,
+      "historical_source_bytes_available": false,
+      "records_replayed": 2048,
+      "unique_base_keys": 2048,
+      "derived_key_schedule_traces_replayed": 8192,
+      "all_22_rounds_checked_per_track": true,
+      "sbox_input_coverage": {
+        "3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "7": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "coverage_interpretation": "Both key-schedule S-box input positions cover all 16 nibble values across archived witnesses. This is behavioral regression evidence, not recovery of the historical source file.",
+      "cases": {
+        "baseline": {
+          "records_replayed": 1024,
+          "status": "PASS"
+        },
+        "with_middle": {
+          "records_replayed": 1024,
+          "status": "PASS"
+        }
+      }
+    },
+    "source_repo": "RanRanii/Splight_figure_generate",
+    "source_commit": "96bb1dc35b2399042cf381b810700cd6e49aa94c",
+    "source_path": "Splight_implement_py/enc.py",
+    "delta_K": "20000000000000000020008002000000",
+    "nabla_K": "200000000002000000C0002000000800",
+    "epsilon": 0.2,
+    "delta_per_run": 0.005,
+    "theta_support_query_timeout_ms": 15000,
+    "projected_object": "128 bits of tagged base master key K",
+    "theta_support": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "8",
+      "9",
+      "A",
+      "B"
+    ],
+    "local_probability_table": {
+      "0": "337/4096",
+      "1": "290/4096",
+      "2": "279/4096",
+      "3": "261/4096",
+      "8": "337/4096",
+      "9": "290/4096",
+      "A": "279/4096",
+      "B": "261/4096"
+    },
+    "self_test": {
+      "status": "PASS",
+      "exact_projected_count_by_z3": 256,
+      "exact_all_cnf_models_by_z3": 512,
+      "approxmc_explicit_projection_raw": [
+        256,
+        0
+      ],
+      "approxmc_explicit_projection_estimate": "256",
+      "projection_ids": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13,
+        14
+      ],
+      "cnf_variables": 18,
+      "cnf_clauses": 38,
+      "projection_size": 8,
+      "projected_interval_check": true,
+      "projection_discards_free_auxiliary_multiplicity": true,
+      "note": "Only the explicit projection API is used and validated here; production counting also always supplies the explicit 128-bit master-key projection."
+    }
+  },
+  "summary": {
+    "domain_counts": {
+      "baseline": {
+        "estimate": "41700634145107834391635548644048896",
+        "log2": 115.00562454919388,
+        "pac_interval": [
+          "104251585362769585979088871610122240/3",
+          "250203804870647006349813291864293376/5"
+        ],
+        "pac_log2": [
+          114.74259014336008,
+          115.26865895502766
+        ]
+      },
+      "with_middle": {
+        "estimate": "20769187434139310514121985316880384",
+        "log2": 114.0,
+        "pac_interval": [
+          "51922968585348276285304963292200960/3",
+          "124615124604835863084731911901282304/5"
+        ],
+        "pac_log2": [
+          113.73696559416621,
+          114.26303440583379
+        ]
+      },
+      "middle_over_baseline": {
+        "point": 0.4980544747081712,
+        "interval": [
+          0.34587116299178555,
+          0.7171984435797666
+        ],
+        "interval_exact": [
+          "800/2313",
+          "4608/6425"
+        ]
+      }
+    },
+    "theta_weights_middle": {
+      "0": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "1": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "2": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "3": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "8": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "9": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "A": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "B": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      }
+    },
+    "theta_sum_check": {
+      "status": "PASS",
+      "sum_estimates": "20769187434139310514121985316880384",
+      "sum_interval": [
+        "51922968585348276285304963292200960/3",
+        "124615124604835863084731911901282304/5"
+      ],
+      "middle_total_interval": [
+        "51922968585348276285304963292200960/3",
+        "124615124604835863084731911901282304/5"
+      ]
+    },
+    "rbar_middle": {
+      "point": "1167/16384",
+      "decimal": 0.07122802734375,
+      "log2": -3.811411154292651,
+      "pac_interval": [
+        "35115/499712",
+        "16441/227328"
+      ],
+      "pac_interval_decimal": [
+        0.07027047579405737,
+        0.07232281109234234
+      ],
+      "conditional_product_2_minus_52": {
+        "point": "1167/73786976294838206464",
+        "interval": [
+          "35115/2250502776992565297152",
+          "16441/1023794296090880114688"
+        ],
+        "warning": "Conditional on the external 2^-52 factor and probability-combination assumptions; not a global attack probability."
+      }
+    },
+    "pac_guarantee": {
+      "method": "ApproxMC projected model counting",
+      "epsilon": 0.2,
+      "delta_per_run": 0.005,
+      "number_of_runs": 10,
+      "union_bound_failure_probability": 0.05,
+      "familywise_success_probability_lower_bound": 0.95
+    }
+  },
+  "counts": {
+    "baseline_total": {
+      "label": "baseline_total",
+      "seed": 644292729,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        257,
+        107
+      ],
+      "estimate": "41700634145107834391635548644048896",
+      "estimate_log2": 115.00562454919388,
+      "pac_interval": [
+        "104251585362769585979088871610122240/3",
+        "250203804870647006349813291864293376/5"
+      ],
+      "pac_interval_log2": [
+        114.74259014336008,
+        115.26865895502766
+      ],
+      "elapsed_seconds": 63.55509112600001,
+      "projection_size": 128,
+      "cnf_variables": 9138,
+      "cnf_clauses": 50588
+    },
+    "middle_total": {
+      "label": "middle_total",
+      "seed": 1961762554,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        106
+      ],
+      "estimate": "20769187434139310514121985316880384",
+      "estimate_log2": 114.0,
+      "pac_interval": [
+        "51922968585348276285304963292200960/3",
+        "124615124604835863084731911901282304/5"
+      ],
+      "pac_interval_log2": [
+        113.73696559416621,
+        114.26303440583379
+      ],
+      "elapsed_seconds": 10.29882658999999,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_0": {
+      "label": "middle_theta_0",
+      "seed": 1333400725,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.955030194000003,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_1": {
+      "label": "middle_theta_1",
+      "seed": 1609167405,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.269741140999997,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_2": {
+      "label": "middle_theta_2",
+      "seed": 574968112,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.59470829099999,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_3": {
+      "label": "middle_theta_3",
+      "seed": 779880085,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.57705588600001,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_8": {
+      "label": "middle_theta_8",
+      "seed": 1835602582,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.99627443,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_9": {
+      "label": "middle_theta_9",
+      "seed": 2076728071,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 9.693322316000007,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_A": {
+      "label": "middle_theta_A",
+      "seed": 1490070718,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.81793440200002,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    },
+    "middle_theta_B": {
+      "label": "middle_theta_B",
+      "seed": 1848108455,
+      "epsilon": 0.2,
+      "delta": 0.005,
+      "raw_return": [
+        256,
+        103
+      ],
+      "estimate": "2596148429267413814265248164610048",
+      "estimate_log2": 111.0,
+      "pac_interval": [
+        "6490371073168534535663120411525120/3",
+        "15576890575604482885591488987660288/5"
+      ],
+      "pac_interval_log2": [
+        110.73696559416621,
+        111.26303440583379
+      ],
+      "elapsed_seconds": 10.029736611999994,
+      "projection_size": 128,
+      "cnf_variables": 9148,
+      "cnf_clauses": 51642
+    }
+  }
+}

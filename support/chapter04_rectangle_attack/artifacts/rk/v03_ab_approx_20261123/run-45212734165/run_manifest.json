@@ -1,0 +1,126 @@
+{
+  "study_date": "2026-11-23",
+  "recorded_utc": "2026-11-23T16:06:54Z",
+  "python": "3.13.18 (main, Oct 26 2026, 14:20:56) [GCC 13.3.0]",
+  "z3": "4.16.0",
+  "pyapproxmc": "4.4.0",
+  "implementation_sha256": "5308c1fecff2646e096f7a273af11324513f065d9c48d5d74d14b4e6d9f79fa0",
+  "implementation_path": "/home/runner/work/Splight_paper_write/Splight_paper_write/support/chapter04_rectangle_attack/vendor/enc.py",
+  "historical_v03_implementation_sha256": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+  "historical_source_hash_match": false,
+  "source_equivalence_audit": {
+    "status": "PASS_WITNESS_BEHAVIORAL_REPLAY",
+    "historical_source_hash": "feeeaf368c0634b606221f00360d9bae7fba6e2ea6a16abbe68115bfe39d8867",
+    "current_source_hash": "5308c1fecff2646e096f7a273af11324513f065d9c48d5d74d14b4e6d9f79fa0",
+    "byte_for_byte_source_identity": false,
+    "historical_source_bytes_available": false,
+    "records_replayed": 2048,
+    "unique_base_keys": 2048,
+    "derived_key_schedule_traces_replayed": 8192,
+    "all_22_rounds_checked_per_track": true,
+    "sbox_input_coverage": {
+      "3": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "7": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "coverage_interpretation": "Both key-schedule S-box input positions cover all 16 nibble values across archived witnesses. This is behavioral regression evidence, not recovery of the historical source file.",
+    "cases": {
+      "baseline": {
+        "records_replayed": 1024,
+        "status": "PASS"
+      },
+      "with_middle": {
+        "records_replayed": 1024,
+        "status": "PASS"
+      }
+    }
+  },
+  "source_repo": "RanRanii/Splight_figure_generate",
+  "source_commit": "96bb1dc35b2399042cf381b810700cd6e49aa94c",
+  "source_path": "Splight_implement_py/enc.py",
+  "delta_K": "20000000000000000020008002000000",
+  "nabla_K": "200000000002000000C0002000000800",
+  "epsilon": 0.2,
+  "delta_per_run": 0.005,
+  "theta_support_query_timeout_ms": 15000,
+  "projected_object": "128 bits of tagged base master key K",
+  "theta_support": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "8",
+    "9",
+    "A",
+    "B"
+  ],
+  "local_probability_table": {
+    "0": "337/4096",
+    "1": "290/4096",
+    "2": "279/4096",
+    "3": "261/4096",
+    "8": "337/4096",
+    "9": "290/4096",
+    "A": "279/4096",
+    "B": "261/4096"
+  },
+  "self_test": {
+    "status": "PASS",
+    "exact_projected_count_by_z3": 256,
+    "exact_all_cnf_models_by_z3": 512,
+    "approxmc_explicit_projection_raw": [
+      256,
+      0
+    ],
+    "approxmc_explicit_projection_estimate": "256",
+    "projection_ids": [
+      1,
+      2,
+      5,
+      6,
+      9,
+      10,
+      13,
+      14
+    ],
+    "cnf_variables": 18,
+    "cnf_clauses": 38,
+    "projection_size": 8,
+    "projected_interval_check": true,
+    "projection_discards_free_auxiliary_multiplicity": true,
+    "note": "Only the explicit projection API is used and validated here; production counting also always supplies the explicit 128-bit master-key projection."
+  }
+}

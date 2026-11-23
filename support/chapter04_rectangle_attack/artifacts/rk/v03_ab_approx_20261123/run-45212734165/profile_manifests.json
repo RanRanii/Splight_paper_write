@@ -1,0 +1,1389 @@
+{
+  "baseline": {
+    "projection_semantics": "128 bits of tagged base master key K",
+    "theta_semantics": "theta = RK_10^(a)[1], bit aliases listed least-significant first",
+    "theta_support_exact": {
+      "profile": "baseline",
+      "status": "PASS_EXACT_16_VALUE_SUPPORT",
+      "sat": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "unsat": [],
+      "unknown": [],
+      "scope": "existential support only; not a distribution or count"
+    },
+    "projection_variables": [
+      {
+        "nibble": 0,
+        "bit_lsb": 0,
+        "cnf_var": 5402
+      },
+      {
+        "nibble": 0,
+        "bit_lsb": 1,
+        "cnf_var": 5403
+      },
+      {
+        "nibble": 0,
+        "bit_lsb": 2,
+        "cnf_var": 5405
+      },
+      {
+        "nibble": 0,
+        "bit_lsb": 3,
+        "cnf_var": 5407
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 0,
+        "cnf_var": 5408
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 1,
+        "cnf_var": 5410
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 2,
+        "cnf_var": 5412
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 3,
+        "cnf_var": 5414
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 0,
+        "cnf_var": 5415
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 1,
+        "cnf_var": 5417
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 2,
+        "cnf_var": 5419
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 3,
+        "cnf_var": 5421
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 0,
+        "cnf_var": 5422
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 1,
+        "cnf_var": 5423
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 2,
+        "cnf_var": 5424
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 3,
+        "cnf_var": 5425
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 0,
+        "cnf_var": 5426
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 1,
+        "cnf_var": 5428
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 2,
+        "cnf_var": 5429
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 3,
+        "cnf_var": 5431
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 0,
+        "cnf_var": 5432
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 1,
+        "cnf_var": 5434
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 2,
+        "cnf_var": 5436
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 3,
+        "cnf_var": 5438
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 0,
+        "cnf_var": 5439
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 1,
+        "cnf_var": 5441
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 2,
+        "cnf_var": 5443
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 3,
+        "cnf_var": 5445
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 0,
+        "cnf_var": 5446
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 1,
+        "cnf_var": 5447
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 2,
+        "cnf_var": 5448
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 3,
+        "cnf_var": 5449
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 0,
+        "cnf_var": 5450
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 1,
+        "cnf_var": 5452
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 2,
+        "cnf_var": 5454
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 3,
+        "cnf_var": 5456
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 0,
+        "cnf_var": 5457
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 1,
+        "cnf_var": 5459
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 2,
+        "cnf_var": 5461
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 3,
+        "cnf_var": 5463
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 0,
+        "cnf_var": 5464
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 1,
+        "cnf_var": 5466
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 2,
+        "cnf_var": 5468
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 3,
+        "cnf_var": 5470
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 0,
+        "cnf_var": 5471
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 1,
+        "cnf_var": 5473
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 2,
+        "cnf_var": 5474
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 3,
+        "cnf_var": 5476
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 0,
+        "cnf_var": 5477
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 1,
+        "cnf_var": 5479
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 2,
+        "cnf_var": 5481
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 3,
+        "cnf_var": 5483
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 0,
+        "cnf_var": 5484
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 1,
+        "cnf_var": 5486
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 2,
+        "cnf_var": 5488
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 3,
+        "cnf_var": 5490
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 0,
+        "cnf_var": 5491
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 1,
+        "cnf_var": 5493
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 2,
+        "cnf_var": 5495
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 3,
+        "cnf_var": 5497
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 0,
+        "cnf_var": 5498
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 1,
+        "cnf_var": 5499
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 2,
+        "cnf_var": 5501
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 3,
+        "cnf_var": 5503
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 0,
+        "cnf_var": 5504
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 1,
+        "cnf_var": 5506
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 2,
+        "cnf_var": 5508
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 3,
+        "cnf_var": 5510
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 0,
+        "cnf_var": 5511
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 1,
+        "cnf_var": 5513
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 2,
+        "cnf_var": 5515
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 3,
+        "cnf_var": 5517
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 0,
+        "cnf_var": 5518
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 1,
+        "cnf_var": 5519
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 2,
+        "cnf_var": 5521
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 3,
+        "cnf_var": 5523
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 0,
+        "cnf_var": 5524
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 1,
+        "cnf_var": 5526
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 2,
+        "cnf_var": 5528
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 3,
+        "cnf_var": 5530
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 0,
+        "cnf_var": 5531
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 1,
+        "cnf_var": 5533
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 2,
+        "cnf_var": 5535
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 3,
+        "cnf_var": 5537
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 0,
+        "cnf_var": 5538
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 1,
+        "cnf_var": 5540
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 2,
+        "cnf_var": 5542
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 3,
+        "cnf_var": 5544
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 0,
+        "cnf_var": 5545
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 1,
+        "cnf_var": 5547
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 2,
+        "cnf_var": 5548
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 3,
+        "cnf_var": 5549
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 0,
+        "cnf_var": 5550
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 1,
+        "cnf_var": 5552
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 2,
+        "cnf_var": 5554
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 3,
+        "cnf_var": 5556
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 0,
+        "cnf_var": 5557
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 1,
+        "cnf_var": 5559
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 2,
+        "cnf_var": 5561
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 3,
+        "cnf_var": 5563
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 0,
+        "cnf_var": 5564
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 1,
+        "cnf_var": 5566
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 2,
+        "cnf_var": 5568
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 3,
+        "cnf_var": 5570
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 0,
+        "cnf_var": 5571
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 1,
+        "cnf_var": 5573
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 2,
+        "cnf_var": 5575
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 3,
+        "cnf_var": 5577
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 0,
+        "cnf_var": 5578
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 1,
+        "cnf_var": 5580
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 2,
+        "cnf_var": 5582
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 3,
+        "cnf_var": 5584
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 0,
+        "cnf_var": 5585
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 1,
+        "cnf_var": 5587
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 2,
+        "cnf_var": 5589
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 3,
+        "cnf_var": 5591
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 0,
+        "cnf_var": 5592
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 1,
+        "cnf_var": 5594
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 2,
+        "cnf_var": 5595
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 3,
+        "cnf_var": 5597
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 0,
+        "cnf_var": 5598
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 1,
+        "cnf_var": 5600
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 2,
+        "cnf_var": 5602
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 3,
+        "cnf_var": 5604
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 0,
+        "cnf_var": 5605
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 1,
+        "cnf_var": 5607
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 2,
+        "cnf_var": 5609
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 3,
+        "cnf_var": 5611
+      }
+    ],
+    "theta_variables": [
+      {
+        "bit_lsb": 0,
+        "cnf_var": 5612
+      },
+      {
+        "bit_lsb": 1,
+        "cnf_var": 5614
+      },
+      {
+        "bit_lsb": 2,
+        "cnf_var": 5616
+      },
+      {
+        "bit_lsb": 3,
+        "cnf_var": 5618
+      }
+    ],
+    "cnf_variables": 9138,
+    "cnf_clauses": 50588,
+    "cnf_sha256": "df3c1fe3c2b9b37aa31c5970af6afee1e98af28f96edf23e5494f68a12bf5986",
+    "smt2_sha256": "e24009af21fe66f38da84ddfa553b33e0af1aeac4baa00d5eb09860ad3c2d034"
+  },
+  "with_middle": {
+    "projection_semantics": "128 bits of tagged base master key K",
+    "theta_semantics": "theta = RK_10^(a)[1], bit aliases listed least-significant first",
+    "theta_support_exact": {
+      "profile": "with_middle",
+      "status": "PASS_EXACT_16_VALUE_SUPPORT",
+      "sat": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "8",
+        "9",
+        "A",
+        "B"
+      ],
+      "unsat": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "unknown": [],
+      "scope": "existential support only; not a distribution or count"
+    },
+    "projection_variables": [
+      {
+        "nibble": 0,
+        "bit_lsb": 0,
+        "cnf_var": 5380
+      },
+      {
+        "nibble": 0,
+        "bit_lsb": 1,
+        "cnf_var": 5381
+      },
+      {
+        "nibble": 0,
+        "bit_lsb": 2,
+        "cnf_var": 5383
+      },
+      {
+        "nibble": 0,
+        "bit_lsb": 3,
+        "cnf_var": 5385
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 0,
+        "cnf_var": 5386
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 1,
+        "cnf_var": 5388
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 2,
+        "cnf_var": 5390
+      },
+      {
+        "nibble": 1,
+        "bit_lsb": 3,
+        "cnf_var": 5392
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 0,
+        "cnf_var": 5393
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 1,
+        "cnf_var": 5395
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 2,
+        "cnf_var": 5397
+      },
+      {
+        "nibble": 2,
+        "bit_lsb": 3,
+        "cnf_var": 5399
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 0,
+        "cnf_var": 5400
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 1,
+        "cnf_var": 5401
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 2,
+        "cnf_var": 5402
+      },
+      {
+        "nibble": 3,
+        "bit_lsb": 3,
+        "cnf_var": 5403
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 0,
+        "cnf_var": 5404
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 1,
+        "cnf_var": 5405
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 2,
+        "cnf_var": 5407
+      },
+      {
+        "nibble": 4,
+        "bit_lsb": 3,
+        "cnf_var": 5409
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 0,
+        "cnf_var": 5410
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 1,
+        "cnf_var": 5412
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 2,
+        "cnf_var": 5414
+      },
+      {
+        "nibble": 5,
+        "bit_lsb": 3,
+        "cnf_var": 5416
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 0,
+        "cnf_var": 5417
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 1,
+        "cnf_var": 5419
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 2,
+        "cnf_var": 5421
+      },
+      {
+        "nibble": 6,
+        "bit_lsb": 3,
+        "cnf_var": 5423
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 0,
+        "cnf_var": 5424
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 1,
+        "cnf_var": 5425
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 2,
+        "cnf_var": 5426
+      },
+      {
+        "nibble": 7,
+        "bit_lsb": 3,
+        "cnf_var": 5427
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 0,
+        "cnf_var": 5428
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 1,
+        "cnf_var": 5430
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 2,
+        "cnf_var": 5432
+      },
+      {
+        "nibble": 8,
+        "bit_lsb": 3,
+        "cnf_var": 5434
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 0,
+        "cnf_var": 5435
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 1,
+        "cnf_var": 5437
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 2,
+        "cnf_var": 5439
+      },
+      {
+        "nibble": 9,
+        "bit_lsb": 3,
+        "cnf_var": 5441
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 0,
+        "cnf_var": 5442
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 1,
+        "cnf_var": 5444
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 2,
+        "cnf_var": 5446
+      },
+      {
+        "nibble": 10,
+        "bit_lsb": 3,
+        "cnf_var": 5448
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 0,
+        "cnf_var": 5449
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 1,
+        "cnf_var": 5450
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 2,
+        "cnf_var": 5452
+      },
+      {
+        "nibble": 11,
+        "bit_lsb": 3,
+        "cnf_var": 5454
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 0,
+        "cnf_var": 5455
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 1,
+        "cnf_var": 5457
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 2,
+        "cnf_var": 5459
+      },
+      {
+        "nibble": 12,
+        "bit_lsb": 3,
+        "cnf_var": 5461
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 0,
+        "cnf_var": 5462
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 1,
+        "cnf_var": 5464
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 2,
+        "cnf_var": 5466
+      },
+      {
+        "nibble": 13,
+        "bit_lsb": 3,
+        "cnf_var": 5468
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 0,
+        "cnf_var": 5469
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 1,
+        "cnf_var": 5471
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 2,
+        "cnf_var": 5473
+      },
+      {
+        "nibble": 14,
+        "bit_lsb": 3,
+        "cnf_var": 5475
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 0,
+        "cnf_var": 5476
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 1,
+        "cnf_var": 5477
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 2,
+        "cnf_var": 5479
+      },
+      {
+        "nibble": 15,
+        "bit_lsb": 3,
+        "cnf_var": 5481
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 0,
+        "cnf_var": 5482
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 1,
+        "cnf_var": 5484
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 2,
+        "cnf_var": 5486
+      },
+      {
+        "nibble": 16,
+        "bit_lsb": 3,
+        "cnf_var": 5488
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 0,
+        "cnf_var": 5489
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 1,
+        "cnf_var": 5491
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 2,
+        "cnf_var": 5493
+      },
+      {
+        "nibble": 17,
+        "bit_lsb": 3,
+        "cnf_var": 5495
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 0,
+        "cnf_var": 5496
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 1,
+        "cnf_var": 5497
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 2,
+        "cnf_var": 5499
+      },
+      {
+        "nibble": 18,
+        "bit_lsb": 3,
+        "cnf_var": 5500
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 0,
+        "cnf_var": 5501
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 1,
+        "cnf_var": 5503
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 2,
+        "cnf_var": 5505
+      },
+      {
+        "nibble": 19,
+        "bit_lsb": 3,
+        "cnf_var": 5507
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 0,
+        "cnf_var": 5508
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 1,
+        "cnf_var": 5510
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 2,
+        "cnf_var": 5512
+      },
+      {
+        "nibble": 20,
+        "bit_lsb": 3,
+        "cnf_var": 5514
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 0,
+        "cnf_var": 5515
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 1,
+        "cnf_var": 5517
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 2,
+        "cnf_var": 5519
+      },
+      {
+        "nibble": 21,
+        "bit_lsb": 3,
+        "cnf_var": 5521
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 0,
+        "cnf_var": 5522
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 1,
+        "cnf_var": 5523
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 2,
+        "cnf_var": 5524
+      },
+      {
+        "nibble": 22,
+        "bit_lsb": 3,
+        "cnf_var": 5525
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 0,
+        "cnf_var": 5526
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 1,
+        "cnf_var": 5528
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 2,
+        "cnf_var": 5530
+      },
+      {
+        "nibble": 23,
+        "bit_lsb": 3,
+        "cnf_var": 5532
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 0,
+        "cnf_var": 5533
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 1,
+        "cnf_var": 5535
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 2,
+        "cnf_var": 5537
+      },
+      {
+        "nibble": 24,
+        "bit_lsb": 3,
+        "cnf_var": 5539
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 0,
+        "cnf_var": 5540
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 1,
+        "cnf_var": 5541
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 2,
+        "cnf_var": 5543
+      },
+      {
+        "nibble": 25,
+        "bit_lsb": 3,
+        "cnf_var": 5545
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 0,
+        "cnf_var": 5546
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 1,
+        "cnf_var": 5548
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 2,
+        "cnf_var": 5550
+      },
+      {
+        "nibble": 26,
+        "bit_lsb": 3,
+        "cnf_var": 5552
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 0,
+        "cnf_var": 5553
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 1,
+        "cnf_var": 5555
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 2,
+        "cnf_var": 5557
+      },
+      {
+        "nibble": 27,
+        "bit_lsb": 3,
+        "cnf_var": 5559
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 0,
+        "cnf_var": 5560
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 1,
+        "cnf_var": 5562
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 2,
+        "cnf_var": 5564
+      },
+      {
+        "nibble": 28,
+        "bit_lsb": 3,
+        "cnf_var": 5566
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 0,
+        "cnf_var": 5567
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 1,
+        "cnf_var": 5569
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 2,
+        "cnf_var": 5571
+      },
+      {
+        "nibble": 29,
+        "bit_lsb": 3,
+        "cnf_var": 5572
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 0,
+        "cnf_var": 5573
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 1,
+        "cnf_var": 5575
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 2,
+        "cnf_var": 5577
+      },
+      {
+        "nibble": 30,
+        "bit_lsb": 3,
+        "cnf_var": 5579
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 0,
+        "cnf_var": 5580
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 1,
+        "cnf_var": 5581
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 2,
+        "cnf_var": 5582
+      },
+      {
+        "nibble": 31,
+        "bit_lsb": 3,
+        "cnf_var": 5584
+      }
+    ],
+    "theta_variables": [
+      {
+        "bit_lsb": 0,
+        "cnf_var": 5585
+      },
+      {
+        "bit_lsb": 1,
+        "cnf_var": 5587
+      },
+      {
+        "bit_lsb": 2,
+        "cnf_var": 5589
+      },
+      {
+        "bit_lsb": 3,
+        "cnf_var": 5591
+      }
+    ],
+    "cnf_variables": 9148,
+    "cnf_clauses": 51642,
+    "cnf_sha256": "d26b2a83f1cbb4aa31e9f866ca137e878f03a6c75995324e1c3c57191bfda99f",
+    "smt2_sha256": "da970161be09bfac5fbc415262430ba59c1fb8720b4278244513dc1670978843"
+  }
+}
