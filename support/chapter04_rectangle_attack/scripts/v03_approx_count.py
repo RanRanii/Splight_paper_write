@@ -403,6 +403,15 @@ def source_equivalence_audit():
         "cases": per_case,
     }
 
+def theta_units(theta_vars, theta):
+    """Return unit literals fixing a four-bit theta alias in LSB-first order."""
+    if not (0 <= theta < 16) or len(theta_vars) != 4:
+        raise ValueError("theta must be a 4-bit value and theta_vars must have length 4")
+    return [
+        var if ((theta >> bit) & 1) else -var
+        for bit, var in enumerate(theta_vars)
+    ]
+
 def public_record(record):
     """Remove internal Fraction objects before JSON serialization."""
     return {key: value for key, value in record.items() if not key.startswith("_")}

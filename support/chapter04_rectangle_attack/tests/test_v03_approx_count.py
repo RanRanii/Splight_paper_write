@@ -36,6 +36,12 @@ class V03ApproxCountHelpersTest(unittest.TestCase):
         )
         self.assertEqual(len(v03.THETA_SUPPORT), 8)
 
+    def test_theta_unit_literals_use_lsb_first_bit_order(self):
+        self.assertEqual(
+            v03.theta_units([11, 12, 13, 14], 0xA),
+            [-11, 12, -13, 14],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
