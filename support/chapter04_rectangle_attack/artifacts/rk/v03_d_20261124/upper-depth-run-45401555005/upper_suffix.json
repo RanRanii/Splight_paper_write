@@ -1,0 +1,64 @@
+{
+  "task": "V-03-D02-upper-suffix",
+  "status": "EARLIEST_UPPER_SUFFIX_CONTRADICTION_FOUND",
+  "base_master_key": "A043F9645102B05409859E33DA128E71",
+  "upper_original_differences": [
+    "0000000000000200",
+    "0002000000000000",
+    "0000000000020000",
+    "0200000000000000",
+    "0000000002000000",
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000",
+    "2000000000000000"
+  ],
+  "middle_event": "X10 upper Δ=2000000000000000, full rounds 10,11 true four-key schedule, lower X12 ∇=0000000000000004",
+  "tested": [
+    {
+      "upper_backward_rounds": 0,
+      "upper_start_full_round": 10,
+      "scope": "Both E0 upper paths constrained X10..X10, revised true two-round middle to X12; E1 outer rounds unconstrained.",
+      "status": "sat",
+      "seconds": 0.12134931299999963,
+      "timeout_ms": 20000,
+      "replay": "PASS",
+      "Xstart": [
+        "984276082DCBDBE9",
+        "B84276082DCBDBE9",
+        "9842B60829CB97E7",
+        "B842B60829CB97E7"
+      ],
+      "X10": [
+        "984276082DCBDBE9",
+        "B84276082DCBDBE9",
+        "9842B60829CB97E7",
+        "B842B60829CB97E7"
+      ],
+      "X11": [
+        "38EF0C7298427608",
+        "3EEF0C13B8427608",
+        "38EF0C769842B608",
+        "3EEF0C17B842B608"
+      ],
+      "X12": [
+        "9685C83938EF0C72",
+        "26158D193EEF0C13",
+        "9685C83938EF0C76",
+        "26158D193EEF0C17"
+      ]
+    },
+    {
+      "upper_backward_rounds": 1,
+      "upper_start_full_round": 9,
+      "scope": "Both E0 upper paths constrained X9..X10, revised true two-round middle to X12; E1 outer rounds unconstrained.",
+      "status": "unsat",
+      "seconds": 1.1410180440000026,
+      "timeout_ms": 20000
+    }
+  ],
+  "first_unsat_upper_suffix_depth": 1,
+  "last_sat_upper_suffix_depth": 0,
+  "interpretation": "If first UNSAT depth d>0, adding backward E0 round full (10-d) with its original exact state difference makes the modified middle quartet impossible for this fixed master key. E1 is entirely unconstrained, so changing E1 cannot repair the contradiction.",
+  "scope_limitation": "Single true base master key; do not infer all Omega_m keys or general statistical probability from one UNSAT."
+}
