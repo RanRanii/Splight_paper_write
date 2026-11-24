@@ -1,8 +1,26 @@
-# V-03-D01/D02：2026-11-24 完成批次
+# V-03-D01/D02：2026-11-24 最终研究结论与复现归档
 
 研究分支：`research/v03-d-path-search-20261124`；从 V-03-C 冻结提交 `6624a88ef3a052c1181687b0998a69a6049cac57` 建立，不修改已冻结的 A/B/C 分支和论文 `main`。
 
 本批 GitHub Actions [Run 45398945390](https://github.com/RanRanii/Splight_paper_write/actions/runs/45398945390) 全部步骤运行成功，保留脚本、测试、初始源数据、逐轮具体见证与机器可读报告。该 CI 成功表示规定的求解/回放流程成功执行，**不表示完整 18 轮 SAT 得到确定性解**。
+
+
+## 最终研究结论（更新于 2026-11-24）
+
+**D-01 COMPLETE，D-02 COMPLETE_WITH_NO_GO_FOR_FROZEN_SHARED_UPPER_TRAIL。** 已证明原上下外部 8 轮轮密钥差分在全部 \(\Omega_K^{(m)}\) 上与历史路径相符，但原 E0 末轮差分和修订中间事件无法构成同一标准上路径差分特征。对真实密钥编排与整个加强域施加 \(\Delta X_{10}=\mathtt{2000000000000000}\)、\(\nabla X_{12}=\mathtt{0000000000000004}\)、\(\Delta RK_9=\mathtt{00200000}\)，允许两条 upper 边采用共同 \(\Delta X_9\) 的全部可能值 \(\{0,4,A,C\}\)（位于右分支位置 [2]），全域 SMT 确定 UNSAT。该结论不否定其他差分边界或其他密钥域的 RK-Boomerang 区分器。
+
+**优先阅读：[D-01/D-02 完整技术报告](D01_D02_FINAL_2026-11-24.md)**；此前 `run-45398945390` 是第一批数据，不代表最终所有核验结果。
+
+### 后续补充的机器证据
+
+- [单密钥切分模型的完整 18 轮 UNSAT](split-run-45400037911/split.json)，[运行记录](https://github.com/RanRanii/Splight_paper_write/actions/runs/45400037911)。
+- [16 个有效主密钥：15 UNSAT、1 UNKNOWN](diagnostic-run-45400828738/multikey.json)，[下外部前缀 0 已 UNSAT](diagnostic-run-45400828738/lower_prefix.json)。
+- [固定密钥上外部后缀从深度 0 的 SAT 到深度 1 的 UNSAT](upper-depth-run-45401555005/upper_suffix.json)。
+- [实际轮密钥值放宽后第 9–11 轮 SAT](free-key-run-45401983903/free_roundkey.json)。
+- [真实全域加强密钥编排下 \(\Delta X_9=0\) 的三轮 UNSAT](symbolic-run-45402218392/symbolic_domain.json)。
+- [固定密钥 \(X_9\) 稀疏替代差分搜索](alternative-run-45402621329/alternative_X9.json)。
+- [整个加强域上 \(\{0,4,A,C\}\) 四种可能共同 X9 差分均 UNSAT](x9-choice-run-45403000483/x9_candidates.json)，[最终运行记录](https://github.com/RanRanii/Splight_paper_write/actions/runs/45403000483)。
+
 
 ## 文件索引
 
@@ -35,4 +53,4 @@
 
 ## 阶段结论和后续
 
-**D-01 已完成；D-02 的独立外部路径及新中间局部可实现性已完成，完整四路径兼容性仍未决。** 下一步优先改进 18 轮联合模型求解效率，或采用分段约束与中间状态接口重新搜索兼容完整路径。若完整联合 SAT 或严格证明前，不能宣称新的 18 轮区分器成功率。后续 D-03 对应四路径联合性严格核验、D-04 对应外部事件条件下的中间输入分布、D-05 才能重新评估概率。
+**D-01 已完成；D-02 已证明冻结的相同上路径末轮差分与修订中间事件在整个加强域中不可联合。** 早期完整 18 轮端点求解的 UNKNOWN 已由更强的局部全域 UNSAT 证据明确其特定组合的阻塞原因，但并不代表其他攻击实例均不可能。下一阶段必须先改变密钥域或中间数据边界等研究条件，再搜索新的完整区分器。
