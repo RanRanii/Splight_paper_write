@@ -11,7 +11,7 @@
 - [D-01 基线、概率口径和全域轮密钥条件 SMT](run-45398945390/d01.json)。
 - [D-02 四条外部路径数据 SAT、八个中间四元组回放、完整 18 轮联合 SAT 探测](run-45398945390/d02.json)。
 - [冻结原搜索输出及两个 accepted.json](source_frozen/)。
-- [研究方案](../../v03_d_research_protocol.md)，[D-01 程序](../../scripts/v03_d_baseline.py)，[D-02 程序](../../scripts/v03_d_search_paths.py)，[回归测试](../../tests/test_v03_d.py)。
+- [研究方案](../../../v03_d_research_protocol.md)，[D-01 程序](../../../scripts/v03_d_baseline.py)，[D-02 程序](../../../scripts/v03_d_search_paths.py)，[回归测试](../../../tests/test_v03_d.py)。
 
 ## D-01 已确定的结论
 
