@@ -1,0 +1,572 @@
+{
+  "task": "V-03-D02",
+  "status": "SEARCH_CONCLUDED_WITH_UNKNOWN",
+  "base_key": "A043F9645102B05409859E33DA128E71",
+  "four_master_keys": [
+    "A043F9645102B05409859E33DA128E71",
+    "8043F9645102B05409A59EB3D8128E71",
+    "8043F9645100B05409459E13DA128671",
+    "A043F9645100B05409659E93D8128671"
+  ],
+  "external_edge_paths": [
+    {
+      "edge": "upper_ab",
+      "master_indices": [
+        0,
+        1
+      ],
+      "start_full_round": 2,
+      "fixed_state_difference_trail": [
+        "0000000000000200",
+        "0002000000000000",
+        "0000000000020000",
+        "0200000000000000",
+        "0000000002000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "2000000000000000"
+      ],
+      "status": "sat",
+      "seconds": 0.20930165900000475,
+      "timeout_ms": 20000,
+      "scope": "All nine consecutive 64-bit differential states for the selected 8-round external edge under one fixed real four-key schedule.",
+      "replay": "PASS",
+      "base_states": [
+        "D102FF3CB32FD380",
+        "32682DFFD102FF3C",
+        "82131BDA32682DFF",
+        "53EE97E882131BDA",
+        "E8B382BC53EE97E8",
+        "FD9D55F4E8B382BC",
+        "9A53DA3BFD9D55F4",
+        "FC76230A9A53DA3B",
+        "83DF1944FC76230A"
+      ],
+      "partner_states": [
+        "D102FF3CB32FD180",
+        "326A2DFFD102FF3C",
+        "82131BDA326A2DFF",
+        "51EE97E882131BDA",
+        "E8B382BC51EE97E8",
+        "FD9D55F4E8B382BC",
+        "9A53DA3BFD9D55F4",
+        "FC76230A9A53DA3B",
+        "A3DF1944FC76230A"
+      ]
+    },
+    {
+      "edge": "upper_cd",
+      "master_indices": [
+        2,
+        3
+      ],
+      "start_full_round": 2,
+      "fixed_state_difference_trail": [
+        "0000000000000200",
+        "0002000000000000",
+        "0000000000020000",
+        "0200000000000000",
+        "0000000002000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "2000000000000000"
+      ],
+      "status": "sat",
+      "seconds": 0.13505865700000186,
+      "timeout_ms": 20000,
+      "scope": "All nine consecutive 64-bit differential states for the selected 8-round external edge under one fixed real four-key schedule.",
+      "replay": "PASS",
+      "base_states": [
+        "E047AEB14991A76F",
+        "59BA1F6FE047AEB1",
+        "D8210B3859BA1F6F",
+        "A1ABF0A4D8210B38",
+        "45550CC3A1ABF0A4",
+        "4226B08445550CC3",
+        "311FD4634226B084",
+        "33837D1C311FD463",
+        "4F856FBD33837D1C"
+      ],
+      "partner_states": [
+        "E047AEB14991A56F",
+        "59B81F6FE047AEB1",
+        "D8210B3859B81F6F",
+        "A3ABF0A4D8210B38",
+        "45550CC3A3ABF0A4",
+        "4226B08445550CC3",
+        "311FD4634226B084",
+        "33837D1C311FD463",
+        "6F856FBD33837D1C"
+      ]
+    },
+    {
+      "edge": "lower_ac",
+      "master_indices": [
+        0,
+        2
+      ],
+      "start_full_round": 12,
+      "fixed_state_difference_trail": [
+        "0000000000000004",
+        "0000020000000000",
+        "0000000000000200",
+        "0000000000000000",
+        "0000000000000000",
+        "0000080000000000",
+        "0000000000000800",
+        "0000000000000000",
+        "00A0000000000000"
+      ],
+      "status": "sat",
+      "seconds": 0.28058548900000346,
+      "timeout_ms": 20000,
+      "scope": "All nine consecutive 64-bit differential states for the selected 8-round external edge under one fixed real four-key schedule.",
+      "replay": "PASS",
+      "base_states": [
+        "322AE7688D085C45",
+        "BBD6710A322AE768",
+        "52437502BBD6710A",
+        "6E44BEA552437502",
+        "35D2C44D6E44BEA5",
+        "367726D235D2C44D",
+        "01735956367726D2",
+        "52A88F4B01735956",
+        "59EF85A652A88F4B"
+      ],
+      "partner_states": [
+        "322AE7688D085C41",
+        "BBD6730A322AE768",
+        "52437502BBD6730A",
+        "6E44BEA552437502",
+        "35D2C44D6E44BEA5",
+        "36772ED235D2C44D",
+        "0173595636772ED2",
+        "52A88F4B01735956",
+        "594F85A652A88F4B"
+      ]
+    },
+    {
+      "edge": "lower_bd",
+      "master_indices": [
+        1,
+        3
+      ],
+      "start_full_round": 12,
+      "fixed_state_difference_trail": [
+        "0000000000000004",
+        "0000020000000000",
+        "0000000000000200",
+        "0000000000000000",
+        "0000000000000000",
+        "0000080000000000",
+        "0000000000000800",
+        "0000000000000000",
+        "00A0000000000000"
+      ],
+      "status": "sat",
+      "seconds": 0.17542724900000906,
+      "timeout_ms": 20000,
+      "scope": "All nine consecutive 64-bit differential states for the selected 8-round external edge under one fixed real four-key schedule.",
+      "replay": "PASS",
+      "base_states": [
+        "3905B4A84311849B",
+        "041C41843905B4A8",
+        "30C8E67B041C4184",
+        "D5ACC1E530C8E67B",
+        "19CE22D9D5ACC1E5",
+        "77D50E6F19CE22D9",
+        "50692C4677D50E6F",
+        "5D5656D950692C46",
+        "1D3543D75D5656D9"
+      ],
+      "partner_states": [
+        "3905B4A84311849F",
+        "041C43843905B4A8",
+        "30C8E67B041C4384",
+        "D5ACC1E530C8E67B",
+        "19CE22D9D5ACC1E5",
+        "77D5066F19CE22D9",
+        "50692C4677D5066F",
+        "5D5656D950692C46",
+        "1D9543D75D5656D9"
+      ]
+    }
+  ],
+  "external_all_four_SAT": true,
+  "revised_middle_eight_theta_quartets": [
+    {
+      "theta": "0",
+      "base_key": "90C7102DA1AC9A1FF3AE125A19130C05",
+      "four_master_keys": [
+        "90C7102DA1AC9A1FF3AE125A19130C05",
+        "B0C7102DA1AC9A1FF38E12DA1B130C05",
+        "B0C7102DA1AE9A1FF36E127A19130405",
+        "90C7102DA1AE9A1FF34E12FA1B130405"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "9A445C92850402E0",
+        "BA445C92850402E0",
+        "9A440C928104DDE4",
+        "BA440C928104DDE4"
+      ],
+      "X11": [
+        "54CD97699A445C92",
+        "59CD977CBA445C92",
+        "54CD976D9A440C92",
+        "59CD9778BA440C92"
+      ],
+      "X12": [
+        "E093C09A54CD9769",
+        "0093D5BA59CD977C",
+        "E093C09A54CD976D",
+        "0093D5BA59CD9778"
+      ],
+      "X11_upper_diffs": [
+        "0D00001520000000",
+        "0D00001520000000"
+      ],
+      "X11_lower_diffs": [
+        "0000000400005000",
+        "0000000400005000"
+      ],
+      "replay": "PASS"
+    },
+    {
+      "theta": "1",
+      "base_key": "034693FA609CB426A13A4E7359691E43",
+      "four_master_keys": [
+        "034693FA609CB426A13A4E7359691E43",
+        "234693FA609CB426A11A4EF35B691E43",
+        "234693FA609EB426A1FA4E5359691643",
+        "034693FA609EB426A1DA4ED35B691643"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "BA7379E40B021F51",
+        "9A7379E40B021F51",
+        "BA7329E40F025456",
+        "9A7329E40F025456"
+      ],
+      "X11": [
+        "35493DE5BA7379E4",
+        "39493DF49A7379E4",
+        "35493DE1BA7329E4",
+        "39493DF09A7329E4"
+      ],
+      "X12": [
+        "F456CA6535493DE5",
+        "8416B54539493DF4",
+        "F456CA6535493DE1",
+        "8416B54539493DF0"
+      ],
+      "X11_upper_diffs": [
+        "0C00001120000000",
+        "0C00001120000000"
+      ],
+      "X11_lower_diffs": [
+        "0000000400005000",
+        "0000000400005000"
+      ],
+      "replay": "PASS"
+    },
+    {
+      "theta": "2",
+      "base_key": "B09B90053C1E816D3464295A810D56E7",
+      "four_master_keys": [
+        "B09B90053C1E816D3464295A810D56E7",
+        "909B90053C1E816D344429DA830D56E7",
+        "909B90053C1C816D34A4297A810D5EE7",
+        "B09B90053C1C816D348429FA830D5EE7"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "A1D1EA2A87ACB30B",
+        "81D1EA2A87ACB30B",
+        "A1D1BA2A83AC9501",
+        "81D1BA2A83AC9501"
+      ],
+      "X11": [
+        "E2185707A1D1EA2A",
+        "EC1857E981D1EA2A",
+        "E2185703A1D1BA2A",
+        "EC1857ED81D1BA2A"
+      ],
+      "X12": [
+        "BAEEE5C7E2185707",
+        "1A7ED6E7EC1857E9",
+        "BAEEE5C7E2185703",
+        "1A7ED6E7EC1857ED"
+      ],
+      "X11_upper_diffs": [
+        "0E0000EE20000000",
+        "0E0000EE20000000"
+      ],
+      "X11_lower_diffs": [
+        "0000000400005000",
+        "0000000400005000"
+      ],
+      "replay": "PASS"
+    },
+    {
+      "theta": "3",
+      "base_key": "A1B58450D78FDCCE1B8E3E0EC4C345BA",
+      "four_master_keys": [
+        "A1B58450D78FDCCE1B8E3E0EC4C345BA",
+        "81B58450D78FDCCE1BAE3E8EC6C345BA",
+        "81B58450D78DDCCE1B4E3E2EC4C34DBA",
+        "A1B58450D78DDCCE1B6E3EAEC6C34DBA"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "8CA74B620C7EF28E",
+        "ACA74B620C7EF28E",
+        "8CA71B62087ECC8D",
+        "ACA71B62087ECC8D"
+      ],
+      "X11": [
+        "CF6704058CA74B62",
+        "C76704EDACA74B62",
+        "CF6704018CA71B62",
+        "C76704E9ACA71B62"
+      ],
+      "X12": [
+        "39222DB1CF670405",
+        "99D23E91C76704ED",
+        "39222DB1CF670401",
+        "99D23E91C76704E9"
+      ],
+      "X11_upper_diffs": [
+        "080000E820000000",
+        "080000E820000000"
+      ],
+      "X11_lower_diffs": [
+        "0000000400005000",
+        "0000000400005000"
+      ],
+      "replay": "PASS"
+    },
+    {
+      "theta": "8",
+      "base_key": "12527C9048CAE7456346B24B05F40FCC",
+      "four_master_keys": [
+        "12527C9048CAE7456346B24B05F40FCC",
+        "32527C9048CAE7456366B2CB07F40FCC",
+        "32527C9048C8E7456386B26B05F407CC",
+        "12527C9048C8E74563A6B2EB07F407CC"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "D477CD143BB4D07C",
+        "F477CD143BB4D07C",
+        "D477BD143FB4A67B",
+        "F477BD143FB4A67B"
+      ],
+      "X11": [
+        "7CE98F70D477CD14",
+        "79E98FD1F477CD14",
+        "7CE98F74D477BD14",
+        "79E98FD5F477BD14"
+      ],
+      "X12": [
+        "E21DF2347CE98F70",
+        "926DE01479E98FD1",
+        "E21DF2347CE98F74",
+        "926DE01479E98FD5"
+      ],
+      "X11_upper_diffs": [
+        "050000A120000000",
+        "050000A120000000"
+      ],
+      "X11_lower_diffs": [
+        "0000000400007000",
+        "0000000400007000"
+      ],
+      "replay": "PASS"
+    },
+    {
+      "theta": "9",
+      "base_key": "0029148575341A1E8791BE33019B35A2",
+      "four_master_keys": [
+        "0029148575341A1E8791BE33019B35A2",
+        "2029148575341A1E87B1BEB3039B35A2",
+        "2029148575361A1E8751BE13019B3DA2",
+        "0029148575361A1E8771BE93039B3DA2"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "D24169F2530409B8",
+        "F24169F2530409B8",
+        "D241A9F25704EAB4",
+        "F241A9F25704EAB4"
+      ],
+      "X11": [
+        "C4B4B05BD24169F2",
+        "C6B4B07EF24169F2",
+        "C4B4B05FD241A9F2",
+        "C6B4B07AF241A9F2"
+      ],
+      "X12": [
+        "5CFF9310C4B4B05B",
+        "FC8F0530C6B4B07E",
+        "5CFF9310C4B4B05F",
+        "FC8F0530C6B4B07A"
+      ],
+      "X11_upper_diffs": [
+        "0200002520000000",
+        "0200002520000000"
+      ],
+      "X11_lower_diffs": [
+        "000000040000C000",
+        "000000040000C000"
+      ],
+      "replay": "PASS"
+    },
+    {
+      "theta": "A",
+      "base_key": "1CCCBD5C507EBAF7E3AD1441C3BFDD85",
+      "four_master_keys": [
+        "1CCCBD5C507EBAF7E3AD1441C3BFDD85",
+        "3CCCBD5C507EBAF7E38D14C1C1BFDD85",
+        "3CCCBD5C507CBAF7E36D1461C3BFD585",
+        "1CCCBD5C507CBAF7E34D14E1C1BFD585"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "96542DB297C51B1B",
+        "B6542DB297C51B1B",
+        "96543DB293C5EE1C",
+        "B6543DB293C5EE1C"
+      ],
+      "X11": [
+        "2804497096542DB2",
+        "2504496CB6542DB2",
+        "2804497496543DB2",
+        "25044968B6543DB2"
+      ],
+      "X12": [
+        "EA6BB64E28044970",
+        "5ADBA76E2504496C",
+        "EA6BB64E28044974",
+        "5ADBA76E25044968"
+      ],
+      "X11_upper_diffs": [
+        "0D00001C20000000",
+        "0D00001C20000000"
+      ],
+      "X11_lower_diffs": [
+        "0000000400001000",
+        "0000000400001000"
+      ],
+      "replay": "PASS"
+    },
+    {
+      "theta": "B",
+      "base_key": "8C0358174162EDFE12C0910AFAD90501",
+      "four_master_keys": [
+        "8C0358174162EDFE12C0910AFAD90501",
+        "AC0358174162EDFE12E0918AF8D90501",
+        "AC0358174160EDFE1200912AFAD90D01",
+        "8C0358174160EDFE122091AAF8D90D01"
+      ],
+      "full_round_key_diffs_upper": [
+        "00000000",
+        "00000000"
+      ],
+      "full_round_key_diffs_lower": [
+        "00000000",
+        "00002000"
+      ],
+      "X10": [
+        "FAAA4A1715E9DB26",
+        "DAAA4A1715E9DB26",
+        "FAAA0A1711E96E2B",
+        "DAAA0A1711E96E2B"
+      ],
+      "X11": [
+        "2F51DD8AFAAA4A17",
+        "2651DD43DAAA4A17",
+        "2F51DD8EFAAA0A17",
+        "2651DD47DAAA0A17"
+      ],
+      "X12": [
+        "E7114A262F51DD8A",
+        "67F18F062651DD43",
+        "E7114A262F51DD8E",
+        "67F18F062651DD47"
+      ],
+      "X11_upper_diffs": [
+        "090000C920000000",
+        "090000C920000000"
+      ],
+      "X11_lower_diffs": [
+        "0000000400004000",
+        "0000000400004000"
+      ],
+      "replay": "PASS"
+    }
+  ],
+  "middle_all_local_replays_PASS": true,
+  "full_joint_18r": {
+    "status": "unknown",
+    "seconds": 60.77375390200001,
+    "timeout_ms": 60000,
+    "rounds": "Full 2..19 (18 rounds)",
+    "constraints": "Both upper a/b and c/d x2..x10 trails AND both lower a/c and b/d x12..x20 trails, real four-key schedule; key middle with revised zero upper RK_10/RK_11",
+    "interpretation": "SAT yields a concrete full-data quartet for this fixed K and these exact outer differential states, UNKNOWN yields no conclusion, UNSAT is only for this fixed K and frozen outer paths.",
+    "reason_unknown": "timeout"
+  },
+  "disclaimer": "Four standalone 8-round path SAT solutions plus a separate local 2-round quartet cannot be pasted together to prove a global quartet. Only full_joint SAT with concrete replay proves one global witness; neither result is a full probability estimate.",
+  "original_legacy_middle": "Incompatible nonzero upper RK activity excluded by prior C01 UNSAT."
+}
