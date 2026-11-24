@@ -52,3 +52,11 @@
 - CI 在 .github/workflows/v03-c-probability.yml，只在 research/v03-c-probability-20261124 分支运行；本地无需同步。
 
 本文件作为执行协议，最终结果以运行生成的 c01.json、c02.json、c03.json、c04.json、c05_result.json 和 final_report.md 为准。
+
+## 9. 已执行结果（2026-11-24）
+
+GitHub Actions Run 45347760208 已完成并全部成功归档。结果见 [V-03-C 结果索引](artifacts/rk/v03_c_20261124/README.md) 和 [C01-C05 阶段报告](artifacts/rk/v03_c_20261124/run-45347760208/final_report.md)。
+
+**总体判定：BLOCKED_OLD_CHARACTERISTIC_INCOMPATIBLE。** 原上外部 8 轮、下外部 8 轮的实际轮密钥差分均与旧记录吻合，但原图中间上轮密钥活动与当前加强密钥域出现四项可确定的 UNSAT 冲突。C-02 的局部精确概率表得到真实四密钥具体回放验证，C-03 完成有限单侧 E0 条件数据诊断。C-04 的两轮四路径 SAT 已回放通过，但完整 18 轮端点四路径在 60 秒后返回 UNKNOWN。
+
+因此 V-03-C 的实验审计与阻塞原因已明确，**完整 18 轮区分器概率尚未得到严格证明**；当前无法把 1167/2^66 替换成原图具体区分器的已验证概率。下一阶段应先解决差分路径与修订中间密钥条件的实例对应问题，再讨论完整事件概率。
