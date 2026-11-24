@@ -1,0 +1,17 @@
+{
+  "task": "V-03-D02-split",
+  "status": "unsat",
+  "fixed_base_master": "A043F9645102B05409859E33DA128E71",
+  "four_real_master_keys": [
+    "A043F9645102B05409859E33DA128E71",
+    "8043F9645102B05409A59EB3D8128E71",
+    "8043F9645100B05409459E13DA128671",
+    "A043F9645100B05409659E93D8128671"
+  ],
+  "build_seconds": 0.6972067640000006,
+  "solve_seconds": 3.244725206000002,
+  "timeout_ms": 120000,
+  "method": "X10 cutpoint, invert E0 X10->X2 on 2 paired base flows, preserve all upper differences; forward true 2-round middle on 4 key paths; forward E1 X12->X20 on 2 paired base flows, preserve all lower differences.",
+  "scope": "One fixed master-key quartet in Omega_m, both legacy external eight-round exact state differences, revised middle key schedule; excludes incompatible original nonzero middle upper RK activity.",
+  "inference": "This fixed K and the specified two external eight-round trails have no full joined data quartet; other K or new outer trails not excluded."
+}
