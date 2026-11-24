@@ -1,0 +1,33 @@
+{
+  "task": "V-03-D01-D02",
+  "status": "OUTER_AND_MIDDLE_LOCAL_ONLY_FULL_UNDETERMINED",
+  "D01": {
+    "selected": "Plan A, fixed Omega_K^(m) and frozen full master differences",
+    "status": "BASELINE_A_SELECTED_OLD_MIDDLE_TRAIL_EXCLUDED",
+    "universal_outer_RK": {
+      "upper": "UNIVERSAL_EQUALITY_PROVED",
+      "lower": "UNIVERSAL_EQUALITY_PROVED"
+    },
+    "lower_state_DDT_weight": 14.0,
+    "lower_key_schedule_DDT_weight": 4.0,
+    "upper_state_DDT_weight": 8.0
+  },
+  "D02": {
+    "independent_external_real_key_edge_SAT": {
+      "upper_ab": "sat",
+      "upper_cd": "sat",
+      "lower_ac": "sat",
+      "lower_bd": "sat"
+    },
+    "middle_real_key_quartet_replays": 8,
+    "full_18r_joined_SAT": "unknown",
+    "full_18r_joined_timeout_ms": 60000,
+    "scope": "One fixed Omega_m key, exact legacy external state difference paths on four data edges, NEW modified middle zero-upper-roundkey setting."
+  },
+  "warnings": [
+    "Old original complete 8-2-8 specific characteristic remains incompatible with the revised middle; do not reuse original complete characteristic.",
+    "The original lower external weight includes key schedule S-box contribution. In a conditional Omega_m data probability calculation, it is not valid to treat this as independent data event probability without a joint key-data distribution.",
+    "Independent outer SAT and local middle SAT do not imply one compatible entire 18-round quartet; only the full joined query with concrete replay can establish that for the fixed key.",
+    "Neither SAT feasibility nor one successful quartet yields the full event probability or the complete key-space attack success."
+  ]
+}
