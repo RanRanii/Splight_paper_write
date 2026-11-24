@@ -1,0 +1,49 @@
+{
+  "task": "V-03-D02-alternative-E0-interface",
+  "status": "NO_WITNESS_WITHIN_BOUNDS_OR_INCOMPLETE",
+  "fixed_master_key": "A043F9645102B05409859E33DA128E71",
+  "actual_four_master_keys": [
+    "A043F9645102B05409859E33DA128E71",
+    "8043F9645102B05409A59EB3D8128E71",
+    "8043F9645100B05409459E13DA128671",
+    "A043F9645100B05409659E93D8128671"
+  ],
+  "old_X9_upper_diff": "0000000000000000",
+  "desired_X10_upper_diff": "2000000000000000",
+  "desired_X12_lower_diff": "0000000000000004",
+  "search": "Enumerate increasing upper X9 differential active nibble bounds; both upper edges share same X9 delta; global rounds 9,10,11 exact actual four-key rounds.",
+  "queries": [
+    {
+      "max_active_nibbles": 1,
+      "status": "unsat",
+      "solve_seconds": 4.578235625999998
+    },
+    {
+      "max_active_nibbles": 2,
+      "status": "unsat",
+      "solve_seconds": 0.0018777420000013478
+    },
+    {
+      "max_active_nibbles": 3,
+      "status": "unsat",
+      "solve_seconds": 8.225300000219704e-05
+    },
+    {
+      "max_active_nibbles": 4,
+      "status": "unsat",
+      "solve_seconds": 4.531399999763153e-05
+    },
+    {
+      "max_active_nibbles": 5,
+      "status": "unsat",
+      "solve_seconds": 0.0011894830000009904
+    },
+    {
+      "max_active_nibbles": 6,
+      "status": "unsat",
+      "solve_seconds": 0.0006063979999986202
+    }
+  ],
+  "first_found": null,
+  "strict_warning": "A 3-round interface witness DOES NOT prove existence of a compatible 8-round E0 path from the original alpha. To obtain a full 18-round distinguisher, re-search E0 X2..X9 and jointly validate E1, then compute qualified probabilities."
+}
