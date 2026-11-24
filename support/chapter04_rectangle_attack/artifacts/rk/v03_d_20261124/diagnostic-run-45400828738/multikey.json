@@ -1,0 +1,145 @@
+{
+  "task": "V-03-D02-multikey",
+  "status": "SAMPLED_KEYS_PARTLY_UNDETERMINED",
+  "sampling": "16 deterministically archived SAT witness master keys, exactly two per theta, not uniform key sampling",
+  "key_domain": "Omega_m, fixed Delta K* and Nabla K*, actual 22-round schedule",
+  "paths": "Original upper and lower external exact state-difference trails, revised zero upper RK_10/RK_11 middle quartet",
+  "results": [
+    {
+      "theta": "0",
+      "key_index_within_theta": 0,
+      "base_master_key": "90C7102DA1AC9A1FF3AE125A19130C05",
+      "status": "unsat",
+      "seconds": 3.9419947019999952,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "0",
+      "key_index_within_theta": 1,
+      "base_master_key": "3017A94D100D864790A694CB470C7DC8",
+      "status": "unsat",
+      "seconds": 6.181200847999996,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "1",
+      "key_index_within_theta": 0,
+      "base_master_key": "034693FA609CB426A13A4E7359691E43",
+      "status": "unknown",
+      "seconds": 15.020758921999999,
+      "timeout_ms": 15000,
+      "reason_unknown": "timeout"
+    },
+    {
+      "theta": "1",
+      "key_index_within_theta": 1,
+      "base_master_key": "82D1083E3CC793BC98DA197A934C85CF",
+      "status": "unsat",
+      "seconds": 5.168985067000001,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "2",
+      "key_index_within_theta": 0,
+      "base_master_key": "B09B90053C1E816D3464295A810D56E7",
+      "status": "unsat",
+      "seconds": 5.059525428000001,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "2",
+      "key_index_within_theta": 1,
+      "base_master_key": "908BF0E3181AEEF515F901DB1C1F0540",
+      "status": "unsat",
+      "seconds": 3.6996119719999996,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "3",
+      "key_index_within_theta": 0,
+      "base_master_key": "A1B58450D78FDCCE1B8E3E0EC4C345BA",
+      "status": "unsat",
+      "seconds": 4.902388223000003,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "3",
+      "key_index_within_theta": 1,
+      "base_master_key": "20A1AA6D0837E0CE4C762A992FC90553",
+      "status": "unsat",
+      "seconds": 6.543470564000003,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "8",
+      "key_index_within_theta": 0,
+      "base_master_key": "12527C9048CAE7456346B24B05F40FCC",
+      "status": "unsat",
+      "seconds": 5.8938585140000015,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "8",
+      "key_index_within_theta": 1,
+      "base_master_key": "19F87B028F60A1D5507F632802573FC8",
+      "status": "unsat",
+      "seconds": 6.687842231999994,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "9",
+      "key_index_within_theta": 0,
+      "base_master_key": "0029148575341A1E8791BE33019B35A2",
+      "status": "unsat",
+      "seconds": 6.456824279999992,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "9",
+      "key_index_within_theta": 1,
+      "base_master_key": "0533513650E01EEE0091E70BF1191513",
+      "status": "unsat",
+      "seconds": 11.69642648499999,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "A",
+      "key_index_within_theta": 0,
+      "base_master_key": "1CCCBD5C507EBAF7E3AD1441C3BFDD85",
+      "status": "unsat",
+      "seconds": 4.882493116999996,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "A",
+      "key_index_within_theta": 1,
+      "base_master_key": "3B242827A395920701AB10831F5D2577",
+      "status": "unsat",
+      "seconds": 6.868010013999992,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "B",
+      "key_index_within_theta": 0,
+      "base_master_key": "8C0358174162EDFE12C0910AFAD90501",
+      "status": "unsat",
+      "seconds": 4.646210441000022,
+      "timeout_ms": 15000
+    },
+    {
+      "theta": "B",
+      "key_index_within_theta": 1,
+      "base_master_key": "2E08823DE0C5CC3C1010C3D5B14587E6",
+      "status": "unsat",
+      "seconds": 7.561619944,
+      "timeout_ms": 15000
+    }
+  ],
+  "counts": {
+    "sat": 0,
+    "unsat": 15,
+    "unknown": 1
+  },
+  "total_seconds": 124.57547707,
+  "strict_scope": "Each UNSAT excludes only the corresponding fixed base master key. Even 16 UNSAT outcomes do not prove the entire Omega_m key domain is incompatible. Any SAT requires all 4×18 concrete round replays to be accepted."
+}

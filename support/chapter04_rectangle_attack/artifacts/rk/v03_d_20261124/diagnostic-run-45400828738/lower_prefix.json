@@ -1,0 +1,19 @@
+{
+  "task": "V-03-D02-lower-prefix",
+  "scope": "One fixed valid base master key, both original complete upper E0 paths and the revised real-key middle, plus increasing prefixes of the original lower E1 path.",
+  "results": [
+    {
+      "lower_prefix_rounds": 0,
+      "status": "unsat",
+      "seconds": 2.5663083560000075,
+      "timeout_ms": 20000,
+      "upper_external": "Both upper paths full 8 rounds exact",
+      "middle": "Both upper X10 and both lower X12 differences under actual related-key 2-round cipher",
+      "lower_external": "Both lower paths exactly 0 original rounds starting at X12"
+    }
+  ],
+  "first_unsat_lower_prefix": 0,
+  "largest_sat_lower_prefix": null,
+  "status": "PREFIX_INCOMPATIBILITY_LOCATED",
+  "strict_warning": "UNSAT excludes only the indicated fixed key and differential prefix; SAT prefixes do not satisfy the unconstrained original lower suffix or necessarily the final X20 delta. Unknown does not imply feasible or infeasible."
+}
