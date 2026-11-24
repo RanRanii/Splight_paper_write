@@ -1,0 +1,145 @@
+{
+  "task": "V-03-D01",
+  "status": "BASELINE_A_SELECTED_OLD_MIDDLE_TRAIL_EXCLUDED",
+  "study_policy": "Plan A: freeze fixed 22-round master differences and Omega_m; original E0 and E1 data characteristics are candidate outer trails, but original U8 and U9 key activity is discarded and cannot define the same middle.",
+  "full_key_differences": {
+    "delta": "20000000000000000020008002000000",
+    "nabla": "200000000002000000C0002000000800"
+  },
+  "original_core_key_differences": {
+    "upper": "00200000020000002000000000000002",
+    "lower": "002000A0000008002000000000020002",
+    "warning": "These describe original local core entry KS0; not full 22-round master-key differences."
+  },
+  "legacy_middle_conflict": "Previously four concrete UNSAT checks (C01) for upper local U8[1] and U9[0], mapped to full rounds 10,11; not repeated as a new path proof.",
+  "real_witness": {
+    "base_key": "A043F9645102B05409859E33DA128E71",
+    "four_master_keys": [
+      "A043F9645102B05409859E33DA128E71",
+      "8043F9645102B05409A59EB3D8128E71",
+      "8043F9645100B05409459E13DA128671",
+      "A043F9645100B05409659E93D8128671"
+    ],
+    "actual_external_schedule_matches_both_upper_and_lower_edges": true
+  },
+  "outer_trails": {
+    "upper": {
+      "round_offset": 2,
+      "x_differences": [
+        "0000000000000200",
+        "0002000000000000",
+        "0000000000020000",
+        "0200000000000000",
+        "0000000002000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "2000000000000000"
+      ],
+      "rk_differences": [
+        "00000000",
+        "20000000",
+        "00000000",
+        "00200000",
+        "02000000",
+        "00000000",
+        "00000000",
+        "00200000"
+      ],
+      "round_state_weight": [
+        "-0",
+        "-2",
+        "-0",
+        "-2",
+        "-2",
+        "-0",
+        "-0",
+        "-2"
+      ],
+      "round_key_schedule_weight": [
+        "-0",
+        "-0",
+        "-0",
+        "-0",
+        "-0",
+        "-0",
+        "-0",
+        "-0"
+      ],
+      "state_weight": 8.0,
+      "key_schedule_weight": 0.0,
+      "legacy_total_weight": 8.0
+    },
+    "lower": {
+      "round_offset": 12,
+      "x_differences": [
+        "0000000000000004",
+        "0000020000000000",
+        "0000000000000200",
+        "0000000000000000",
+        "0000000000000000",
+        "0000080000000000",
+        "0000000000000800",
+        "0000000000000000",
+        "00A0000000000000"
+      ],
+      "rk_differences": [
+        "00000002",
+        "00000020",
+        "00000200",
+        "00000000",
+        "00000002",
+        "000000A0",
+        "00000800",
+        "00008000"
+      ],
+      "round_state_weight": [
+        "-2",
+        "-2",
+        "-2",
+        "-0",
+        "-2",
+        "-2",
+        "-2",
+        "-2"
+      ],
+      "round_key_schedule_weight": [
+        "-0",
+        "-2",
+        "-0",
+        "-0",
+        "-0",
+        "-2",
+        "-0",
+        "-0"
+      ],
+      "state_weight": 14.0,
+      "key_schedule_weight": 4.0,
+      "legacy_total_weight": 18.0
+    }
+  },
+  "outer_schedule_universality": {
+    "upper": {
+      "query": "exist K in Omega_m whose projected outer round key difference differs from frozen legacy",
+      "status": "unsat",
+      "interpretation": "UNIVERSAL_EQUALITY_PROVED",
+      "seconds": 0.1728187410000004
+    },
+    "lower": {
+      "query": "exist K in Omega_m whose projected outer round key difference differs from frozen legacy",
+      "status": "unsat",
+      "interpretation": "UNIVERSAL_EQUALITY_PROVED",
+      "seconds": 1.7802564509999996
+    }
+  },
+  "separate_probability_spaces": {
+    "state_only_upper_weight": 8.0,
+    "state_only_lower_weight": 14.0,
+    "lower_key_schedule_weight": 4.0,
+    "state_only_independent_external_heuristic_exponent": 44.0,
+    "legacy_total_weight_combination_exponent": 52.0,
+    "strict_warning": "Within a fixed master-key domain, nonlinear key schedule DDT weights are not independent data transition probabilities. Do not multiply key-schedule weight twice without a joint probability model. State-only DDT product is still heuristic for continuous ciphers."
+  },
+  "source": "Frozen Splight_test distinguishers/RK-BD-18r_8-2-8_636 .json/8-2-8.json",
+  "not_proved": "Global outer E0/E1 data-path probabilities, four-path compatibility, independence, or a valid full 18-round boomerang probability."
+}
