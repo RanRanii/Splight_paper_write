@@ -22,7 +22,7 @@ ANCHOR = "A043F9645102B05409859E33DA128E71"
 
 def legacy_records(source):
     pattern = re.compile(
-        r"\\rkbdRecord\{([UL])(\d+)\}\{rk\}\{[^}]*\}\{([^}]+)\}\{([^}]+)\}"
+        r"\\rkbdRecord\{([UL])(\d+)\}\{\d+\}\{rk\}\{[^}]*\}\{([^}]+)\}\{([^}]+)\}"
     )
     records = {}
     for trail, round_id, upper, lower in pattern.findall(source):
