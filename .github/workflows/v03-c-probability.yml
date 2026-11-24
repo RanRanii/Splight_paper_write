@@ -1,0 +1,77 @@
+name: V-03-C four-path probability validation
+
+on:
+  push:
+    branches:
+      - research/v03-c-probability-20261124
+    paths:
+      - '.github/workflows/v03-c-probability.yml'
+      - 'support/chapter04_rectangle_attack/scripts/v03_c_*.py'
+      - 'support/chapter04_rectangle_attack/tests/test_v03_c.py'
+      - 'support/chapter04_rectangle_attack/vendor/rk_bd_compact_data_legacy.tex'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  v03-c:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r support/chapter04_rectangle_attack/requirements-v03-approx.txt
+      - name: Source and cipher regression tests
+        run: |
+          python -B -m unittest discover -s support/chapter04_rectangle_attack/tests -p test_v03_c.py -v
+      - name: C-01 original characteristic compatibility
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          OUTDIR="support/chapter04_rectangle_attack/artifacts/rk/v03_c_20261124/run-${GITHUB_RUN_ID}"
+          python -B support/chapter04_rectangle_attack/scripts/v03_c_trail_consistency.py --out "$OUTDIR/c01.json"
+      - name: C-02 real-schedule local probability and return experiment
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          OUTDIR="support/chapter04_rectangle_attack/artifacts/rk/v03_c_20261124/run-${GITHUB_RUN_ID}"
+          python -B support/chapter04_rectangle_attack/scripts/v03_c_middle_probability.py --out "$OUTDIR/c02.json" --samples 8192
+      - name: C-03 upper external conditioned data diagnostic
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          OUTDIR="support/chapter04_rectangle_attack/artifacts/rk/v03_c_20261124/run-${GITHUB_RUN_ID}"
+          python -B support/chapter04_rectangle_attack/scripts/v03_c_conditional_distribution.py --out "$OUTDIR/c03.json" --samples-per-theta-edge 16384
+      - name: C-04 fixed-key 2r and 18r fourpath SAT
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          OUTDIR="support/chapter04_rectangle_attack/artifacts/rk/v03_c_20261124/run-${GITHUB_RUN_ID}"
+          python -B support/chapter04_rectangle_attack/scripts/v03_c_fourpath_verify.py --out "$OUTDIR/c04.json" --sanity-timeout-ms 15000 --full-timeout-ms 60000
+      - name: C-05 conservative final report
+        if: always()
+        run: |
+          OUTDIR="support/chapter04_rectangle_attack/artifacts/rk/v03_c_20261124/run-${GITHUB_RUN_ID}"
+          python -B support/chapter04_rectangle_attack/scripts/v03_c_report.py --outdir "$OUTDIR"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v03-c-probability-${{ github.run_id }}
+          path: support/chapter04_rectangle_attack/artifacts/rk/v03_c_20261124/
+          if-no-files-found: warn
+          retention-days: 60
+      - name: Commit results to dedicated research branch
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add support/chapter04_rectangle_attack/artifacts/rk/v03_c_20261124/
+          git commit -m 'Archive V-03-C probability and quartet evidence'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
