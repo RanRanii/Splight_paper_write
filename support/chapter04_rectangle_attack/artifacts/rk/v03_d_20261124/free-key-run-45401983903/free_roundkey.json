@@ -1,0 +1,71 @@
+{
+  "task": "V-03-D02-free-roundkeys",
+  "status": "sat",
+  "solve_seconds": 0.18220994700000048,
+  "timeout_ms": 60000,
+  "rounds": [
+    9,
+    10,
+    11
+  ],
+  "original_upper_last_round_difference_X9": "0000000000000000",
+  "original_upper_boundary_difference_X10": "2000000000000000",
+  "revised_lower_middle_output_difference_X12": "0000000000000004",
+  "round_key_differences": {
+    "upper9": "00200000",
+    "upper10": "00000000",
+    "lower10": "00000000",
+    "upper11": "00000000",
+    "lower11": "00002000"
+  },
+  "model_strength": "Key-schedule RELAXATION: free actual 8-nibble round keys each round, restricted only by these XOR relationships. Any real master-key schedule satisfying frozen differences is a subcase.",
+  "interpretation": "UNSAT proves a structural contradiction independent of actual key values. SAT only proves feasible artificial round-key values, not a valid Splight global master-key instance.",
+  "replay": "PASS",
+  "roundkeys_synthetic": {
+    "9": [
+      "6D899F46",
+      "6DA99F46",
+      "92DC4304",
+      "92FC4304"
+    ],
+    "10": [
+      "00AA0837",
+      "00AA0837",
+      "00AA0837",
+      "00AA0837"
+    ],
+    "11": [
+      "EFEE3654",
+      "EFEE3654",
+      "EFEE1654",
+      "EFEE1654"
+    ]
+  },
+  "states_synthetic": {
+    "9": [
+      "EA87FB858B2541C1",
+      "EA87FB858B2541C1",
+      "EE87158B38A16AD8",
+      "EE87158B38A16AD8"
+    ],
+    "10": [
+      "7B31C3DAEA87FB85",
+      "5B31C3DAEA87FB85",
+      "7B31F3DAEE87158B",
+      "5B31F3DAEE87158B"
+    ],
+    "11": [
+      "595FD9207B31C3DA",
+      "535FD9D15B31C3DA",
+      "595FD9247B31F3DA",
+      "535FD9D55B31F3DA"
+    ],
+    "12": [
+      "FA399166595FD920",
+      "BA790346535FD9D1",
+      "FA399166595FD924",
+      "BA790346535FD9D5"
+    ]
+  },
+  "strict_scope": "An UNSAT would cover ANY 3-round key triple respecting the exact stated key differences; a SAT would NOT establish existence of global 22-round master-key schedules."
+}
