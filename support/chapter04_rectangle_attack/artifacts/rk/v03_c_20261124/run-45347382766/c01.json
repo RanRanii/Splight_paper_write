@@ -1,0 +1,234 @@
+{
+  "task": "V-03-C01",
+  "status": "PASS_DEFINITE_LEGACY_MIDDLE_INCOMPATIBILITY",
+  "old_characteristic_with_strengthened_domain": "UNSAT",
+  "old_characteristic_data_probability_on_strengthened_domain": "zero as an exact old trail event; other/new trail events unassessed",
+  "source_path": "Splight_figure_generate/Splight_FIG_tex/test_splight/splight_bd/rk_bd_compact_data.tex",
+  "source_file_is_legacy_data": true,
+  "source_original_record": "Splight_BD/RK-BD_8-2-8_636/.json/8-2-8.json",
+  "legacy_source_master_key_diff_labels": {
+    "upper": "00200000020000002000000000000002",
+    "lower": "002000A0000008002000000000020002"
+  },
+  "true_full_master_key_diffs": {
+    "delta": "20000000000000000020008002000000",
+    "nabla": "200000000002000000C0002000000800"
+  },
+  "warning_master_key_diffs": "Legacy labels refer to the original core-entry state; do not use them as fixed full-attack master-key differences.",
+  "known_strengthened_witness": "A043F9645102B05409859E33DA128E71",
+  "known_four_master_keys": [
+    "A043F9645102B05409859E33DA128E71",
+    "8043F9645102B05409A59EB3D8128E71",
+    "8043F9645100B05409459E13DA128671",
+    "A043F9645100B05409659E93D8128671"
+  ],
+  "upper_outer_round_key_diffs": [
+    {
+      "legacy_local": 0,
+      "full_round": 2,
+      "record": "00000000",
+      "actual_upper_ab": "00000000",
+      "actual_upper_cd": "00000000",
+      "matches_both_edges": true
+    },
+    {
+      "legacy_local": 1,
+      "full_round": 3,
+      "record": "20000000",
+      "actual_upper_ab": "20000000",
+      "actual_upper_cd": "20000000",
+      "matches_both_edges": true
+    },
+    {
+      "legacy_local": 2,
+      "full_round": 4,
+      "record": "00000000",
+      "actual_upper_ab": "00000000",
+      "actual_upper_cd": "00000000",
+      "matches_both_edges": true
+    },
+    {
+      "legacy_local": 3,
+      "full_round": 5,
+      "record": "00200000",
+      "actual_upper_ab": "00200000",
+      "actual_upper_cd": "00200000",
+      "matches_both_edges": true
+    },
+    {
+      "legacy_local": 4,
+      "full_round": 6,
+      "record": "02000000",
+      "actual_upper_ab": "02000000",
+      "actual_upper_cd": "02000000",
+      "matches_both_edges": true
+    },
+    {
+      "legacy_local": 5,
+      "full_round": 7,
+      "record": "00000000",
+      "actual_upper_ab": "00000000",
+      "actual_upper_cd": "00000000",
+      "matches_both_edges": true
+    },
+    {
+      "legacy_local": 6,
+      "full_round": 8,
+      "record": "00000000",
+      "actual_upper_ab": "00000000",
+      "actual_upper_cd": "00000000",
+      "matches_both_edges": true
+    },
+    {
+      "legacy_local": 7,
+      "full_round": 9,
+      "record": "00200000",
+      "actual_upper_ab": "00200000",
+      "actual_upper_cd": "00200000",
+      "matches_both_edges": true
+    }
+  ],
+  "upper_outer_all_match": true,
+  "middle_round_activity": [
+    {
+      "legacy_panel": "U8",
+      "full_round": 10,
+      "edge": "upper_ab",
+      "legacy_activity_pattern": "01000000",
+      "legacy_active_positions": [
+        1
+      ],
+      "new_actual_round_key_difference": "00000000",
+      "new_active_positions": [],
+      "activity_compatible": false,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    },
+    {
+      "legacy_panel": "U8",
+      "full_round": 10,
+      "edge": "upper_cd",
+      "legacy_activity_pattern": "01000000",
+      "legacy_active_positions": [
+        1
+      ],
+      "new_actual_round_key_difference": "00000000",
+      "new_active_positions": [],
+      "activity_compatible": false,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    },
+    {
+      "legacy_panel": "L8",
+      "full_round": 10,
+      "edge": "lower_ac",
+      "legacy_activity_pattern": "00000000",
+      "legacy_active_positions": [],
+      "new_actual_round_key_difference": "00000000",
+      "new_active_positions": [],
+      "activity_compatible": true,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    },
+    {
+      "legacy_panel": "L8",
+      "full_round": 10,
+      "edge": "lower_bd",
+      "legacy_activity_pattern": "00000000",
+      "legacy_active_positions": [],
+      "new_actual_round_key_difference": "00000000",
+      "new_active_positions": [],
+      "activity_compatible": true,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    },
+    {
+      "legacy_panel": "U9",
+      "full_round": 11,
+      "edge": "upper_ab",
+      "legacy_activity_pattern": "10000000",
+      "legacy_active_positions": [
+        0
+      ],
+      "new_actual_round_key_difference": "00000000",
+      "new_active_positions": [],
+      "activity_compatible": false,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    },
+    {
+      "legacy_panel": "U9",
+      "full_round": 11,
+      "edge": "upper_cd",
+      "legacy_activity_pattern": "10000000",
+      "legacy_active_positions": [
+        0
+      ],
+      "new_actual_round_key_difference": "00000000",
+      "new_active_positions": [],
+      "activity_compatible": false,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    },
+    {
+      "legacy_panel": "L9",
+      "full_round": 11,
+      "edge": "lower_ac",
+      "legacy_activity_pattern": "00001000",
+      "legacy_active_positions": [
+        4
+      ],
+      "new_actual_round_key_difference": "00002000",
+      "new_active_positions": [
+        4
+      ],
+      "activity_compatible": true,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    },
+    {
+      "legacy_panel": "L9",
+      "full_round": 11,
+      "edge": "lower_bd",
+      "legacy_activity_pattern": "00001000",
+      "legacy_active_positions": [
+        4
+      ],
+      "new_actual_round_key_difference": "00002000",
+      "new_active_positions": [
+        4
+      ],
+      "activity_compatible": true,
+      "legacy_middle_activity_is_not_a_numeric_key_difference": true
+    }
+  ],
+  "unsat_checks": [
+    {
+      "edge": "upper_ab",
+      "legacy_local": 8,
+      "full_round": 10,
+      "legacy_required_nonzero_position": 1,
+      "strengthened_model_plus_legacy_activity": "unsat",
+      "seconds": 0.008761831999997582
+    },
+    {
+      "edge": "upper_cd",
+      "legacy_local": 8,
+      "full_round": 10,
+      "legacy_required_nonzero_position": 1,
+      "strengthened_model_plus_legacy_activity": "unsat",
+      "seconds": 0.002604269999999076
+    },
+    {
+      "edge": "upper_ab",
+      "legacy_local": 9,
+      "full_round": 11,
+      "legacy_required_nonzero_position": 0,
+      "strengthened_model_plus_legacy_activity": "unsat",
+      "seconds": 0.0024486060000015186
+    },
+    {
+      "edge": "upper_cd",
+      "legacy_local": 9,
+      "full_round": 11,
+      "legacy_required_nonzero_position": 0,
+      "strengthened_model_plus_legacy_activity": "unsat",
+      "seconds": 0.003011111000002842
+    }
+  ],
+  "round_number_shift": 2,
+  "scope": "Key-schedule activity contradiction only; does not rule out a different full-data boomerang trail satisfying the revised middle schedule."
+}

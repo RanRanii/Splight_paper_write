@@ -1,0 +1,50 @@
+{
+  "task": "V-03-C04",
+  "status": "LOCAL_SAT_GLOBAL_UNKNOWN",
+  "base_master_key": "A043F9645102B05409859E33DA128E71",
+  "four_master_keys": [
+    "A043F9645102B05409859E33DA128E71",
+    "8043F9645102B05409A59EB3D8128E71",
+    "8043F9645100B05409459E13DA128671",
+    "A043F9645100B05409659E93D8128671"
+  ],
+  "four_master_keys_schedule_replay": "PASS",
+  "local_two_round_fourpath": {
+    "start_round": 10,
+    "num_rounds": 2,
+    "input_upper_difference": "2000000000000000",
+    "output_lower_difference": "0000000000000004",
+    "status": "sat",
+    "solver_seconds": 0.11533160900000183,
+    "timeout_ms": 15000,
+    "scope": "Fixed true 22-round key schedule; boundary quartet only, no legacy characteristic intermediate constraints.",
+    "replay": "PASS",
+    "inputs_abcd": [
+      "DCB9A8A93D7E9060",
+      "FCB9A8A93D7E9060",
+      "DCB9B8A9397EA367",
+      "FCB9B8A9397EA367"
+    ],
+    "outputs_abcd": [
+      "A55FFF32206B5A5D",
+      "950FA3122A6B5ACF",
+      "A55FFF32206B5A59",
+      "950FA3122A6B5ACB"
+    ]
+  },
+  "full_18_round_boundary_quartet": {
+    "start_round": 2,
+    "num_rounds": 18,
+    "input_upper_difference": "0000000000000200",
+    "output_lower_difference": "00A0000000000000",
+    "status": "unknown",
+    "solver_seconds": 60.05671759999999,
+    "timeout_ms": 60000,
+    "scope": "Fixed true 22-round key schedule; boundary quartet only, no legacy characteristic intermediate constraints.",
+    "reason_unknown": "timeout",
+    "inference": "UNDETERMINED, cannot infer impossible or possible"
+  },
+  "original_legacy_trail": "INCOMPATIBLE_WITH_OMEGA_M, independently demonstrated by C01 key-schedule UNSAT",
+  "full_query_does_not_enforce": "Legacy middle key activity or full internal DDT characteristic; a positive boundary quartet cannot establish 8-2-8 characteristic probability",
+  "inference_policy": "UNKNOWN or timeout -> UNDETERMINED; SAT -> specific concrete witness; UNSAT -> fixed-key query only"
+}

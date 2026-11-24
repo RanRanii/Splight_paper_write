@@ -1,0 +1,160 @@
+{
+  "task": "V-03-C05",
+  "status": "BLOCKED_OLD_CHARACTERISTIC_INCOMPATIBLE",
+  "available_artifacts": [
+    "c01",
+    "c02",
+    "c03",
+    "c04"
+  ],
+  "baseline_AB": {
+    "source_run": "45212734165",
+    "middle_key_domain_log2_estimate": 114.0,
+    "rbar_middle_pac": {
+      "point": "1167/16384",
+      "decimal": 0.07122802734375,
+      "log2": -3.811411154292651,
+      "pac_interval": [
+        "35115/499712",
+        "16441/227328"
+      ],
+      "pac_interval_decimal": [
+        0.07027047579405737,
+        0.07232281109234234
+      ],
+      "conditional_product_2_minus_52": {
+        "point": "1167/73786976294838206464",
+        "interval": [
+          "35115/2250502776992565297152",
+          "16441/1023794296090880114688"
+        ],
+        "warning": "Conditional on the external 2^-52 factor and probability-combination assumptions; not a global attack probability."
+      }
+    },
+    "theta_weights_pac": {
+      "0": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "1": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "2": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "3": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "8": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "9": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "A": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      },
+      "B": {
+        "count_estimate": "2596148429267413814265248164610048",
+        "pi_estimate": 0.125,
+        "pi_interval": [
+          0.09025270758122744,
+          0.17061611374407584
+        ],
+        "pi_interval_exact": [
+          "25/277",
+          "36/211"
+        ]
+      }
+    }
+  },
+  "claims": {
+    "legacy_characteristic_and_strong_key_domain": {
+      "status": "UNSAT",
+      "reason": "Legacy upper middle round-key activity is nonzero at rounds 8,9, but strong key domain enforces zero after shifting to full 10,11."
+    },
+    "fixed_key_local_r_theta": {
+      "status": "VERIFIED_UNIFORM_LOCAL_MODEL",
+      "scope": "Corrected 2-round local model at full rounds 10,11; actual scheduled keys and independent uniform local data."
+    },
+    "external_conditioned_data_distribution": {
+      "status": "E0_ONLY_FINITE_SAMPLE",
+      "scope": "No complete E1 or full four-path condition."
+    },
+    "local_two_round_sat": {
+      "status": "SAT_PASS"
+    },
+    "global_18_round_endpoint_quartet": {
+      "status": "unknown",
+      "scope": "One fixed real master key; endpoints only; no legacy internal characteristic."
+    },
+    "original_full_boomerang_probability_equals_1167_over_2_pow_66": {
+      "status": "NOT_JUSTIFIED",
+      "reason": "Existing old trail is incompatible with constrained middle schedule; replacement characteristic and probability composition not proven."
+    }
+  },
+  "remaining": "New complete compatible differential trails, real external-path weights, full data distribution conditional on all four paths, probability composition, key coverage and cost.",
+  "warning": "Uniform-in-strong-domain success is not uniform-in-all-128-bit-keys success."
+}
