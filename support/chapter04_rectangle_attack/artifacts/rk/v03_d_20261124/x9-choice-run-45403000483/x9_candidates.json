@@ -1,0 +1,23 @@
+{
+  "task": "V-03-D02-symbolic-X9-alternatives",
+  "status": "unsat",
+  "seconds": 11.192292437999999,
+  "timeout_ms": 120000,
+  "allowed_common_upper_X9_nibble10": [
+    "0",
+    "4",
+    "A",
+    "C"
+  ],
+  "allowed_common_upper_X9_hex": [
+    "0000000000000000",
+    "0000000000400000",
+    "0000000000A00000",
+    "0000000000C00000"
+  ],
+  "derivation": "X10 right difference is zero -> X9 left difference zero. Only second-layer RK9 nibble[2] differs by 2; X9 right nibble[2] = 2 xor D_2 S(z), giving {0,4,A,C} for S3. Full global nibble index 10.",
+  "frozen_key_domain": "All fixed-difference Omega_K^(m) master keys under four real 22-round Splight schedules.",
+  "conditions": "Both upper edges have the same candidate X9 difference; X10 upper is 2000000000000000; X12 lower is 0000000000000004; actual rounds 9,10,11.",
+  "scope": "All X9 common-upper difference choices compatible with RK9 upper difference and X10 target, but not a complete E0 or E1 trail proof.",
+  "inference": "For every true Omega_m master K, NO common X9 upper differential matching any of the four exhaustive possible values can satisfy the revised X10/X12 boomerang connection. The selected middle boundary, E0 characteristic requirement, or key-domain conditions must change to obtain a common-upper-trail 18-round distinguisher."
+}
