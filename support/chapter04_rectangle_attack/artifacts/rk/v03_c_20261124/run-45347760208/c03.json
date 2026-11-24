@@ -1,0 +1,1932 @@
+{
+  "task": "V-03-C03",
+  "status": "FINITE_SAMPLE_DIAGNOSTIC",
+  "sampling_distribution": "Uniform core input X2 for each selected upper edge; fixed K from SAT witness of each theta",
+  "conditioning": "Single upper external event E0 only, X2->X10",
+  "theta_domain": "eight reachable values in Omega_K^(m)",
+  "not_measured": "P(M|complete E0 and E1 and theta) for an actual 18-round quartet",
+  "never_extrapolate": "Absence of sampled hits cannot imply UNSAT. Difference between finite-sample frequency and local formula cannot prove or disprove full probability independence.",
+  "records": [
+    {
+      "theta": "0",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 57,
+      "outer_frequency": 0.00347900390625,
+      "outer_wilson95": [
+        0.002686426850233968,
+        0.004504359020913596
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        2,
+        9,
+        2,
+        4,
+        3,
+        3,
+        2,
+        0,
+        3,
+        5,
+        2,
+        2,
+        2,
+        5,
+        8,
+        5
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        2,
+        2,
+        5,
+        5,
+        2,
+        2,
+        4,
+        5,
+        3,
+        2,
+        3,
+        5,
+        5,
+        6,
+        4,
+        2
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1014,
+        1052,
+        1025,
+        1021,
+        1052,
+        974,
+        981,
+        993,
+        1030,
+        1065,
+        1003,
+        991,
+        1011,
+        1080,
+        1036,
+        1056
+      ],
+      "conditioned_local_return_hits": 4,
+      "conditioned_local_return_trials": 57,
+      "conditioned_local_return_frequency": 0.07017543859649122,
+      "conditioned_local_return_wilson95": [
+        0.027626420229066015,
+        0.1670017009603369
+      ],
+      "unconditional_local_r_theta": 0.082275390625,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "9E63F27E8008B2C7",
+            "9E63F27E8008B0C7"
+          ],
+          "X10_upper_pair": [
+            "EE3E5020EF40E8B2",
+            "CE3E5020EF40E8B2"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "5AC9741BA3BAB67B",
+            "5AC9741BA3BAB47B"
+          ],
+          "X10_upper_pair": [
+            "EB51254C95359CF9",
+            "CB51254C95359CF9"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "D8C322180B6781F6",
+            "D8C322180B6783F6"
+          ],
+          "X10_upper_pair": [
+            "FD7ED62ABD83BEFC",
+            "DD7ED62ABD83BEFC"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "90C7102DA1AC9A1FF3AE125A19130C05"
+    },
+    {
+      "theta": "0",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 61,
+      "outer_frequency": 0.00372314453125,
+      "outer_wilson95": [
+        0.002899783491115607,
+        0.004779169172473925
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        2,
+        2,
+        2,
+        2,
+        4,
+        2,
+        3,
+        4,
+        3,
+        1,
+        5,
+        5,
+        4,
+        11,
+        7,
+        4
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        6,
+        3,
+        3,
+        4,
+        2,
+        5,
+        4,
+        4,
+        0,
+        6,
+        4,
+        4,
+        3,
+        5,
+        5,
+        3
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        994,
+        1010,
+        1035,
+        1054,
+        988,
+        981,
+        1022,
+        1060,
+        1067,
+        1114,
+        1047,
+        1014,
+        1044,
+        970,
+        942,
+        1042
+      ],
+      "conditioned_local_return_hits": 2,
+      "conditioned_local_return_trials": 61,
+      "conditioned_local_return_frequency": 0.03278688524590164,
+      "conditioned_local_return_wilson95": [
+        0.009037890398362391,
+        0.11189490419495614
+      ],
+      "unconditional_local_r_theta": 0.082275390625,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "CBE7BAA20E9B7342",
+            "CBE7BAA20E9B7142"
+          ],
+          "X10_upper_pair": [
+            "DF180EE6E53F6E26",
+            "FF180EE6E53F6E26"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "9FE16956EB21E5FD",
+            "9FE16956EB21E7FD"
+          ],
+          "X10_upper_pair": [
+            "E90F269034F3CB8B",
+            "C90F269034F3CB8B"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "A42B225F844A8BF8",
+            "A42B225F844A89F8"
+          ],
+          "X10_upper_pair": [
+            "DEE201C22ECC542A",
+            "FEE201C22ECC542A"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "90C7102DA1AC9A1FF3AE125A19130C05"
+    },
+    {
+      "theta": "1",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 59,
+      "outer_frequency": 0.00360107421875,
+      "outer_wilson95": [
+        0.002792975612575435,
+        0.004641893654793113
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        7,
+        3,
+        5,
+        5,
+        2,
+        3,
+        2,
+        7,
+        1,
+        2,
+        3,
+        3,
+        4,
+        3,
+        4,
+        5
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        4,
+        4,
+        3,
+        5,
+        2,
+        4,
+        5,
+        5,
+        2,
+        3,
+        2,
+        2,
+        3,
+        4,
+        7,
+        4
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1060,
+        1011,
+        1020,
+        1006,
+        1059,
+        1006,
+        1028,
+        1035,
+        1012,
+        923,
+        1042,
+        1011,
+        1043,
+        1077,
+        1005,
+        1046
+      ],
+      "conditioned_local_return_hits": 2,
+      "conditioned_local_return_trials": 59,
+      "conditioned_local_return_frequency": 0.03389830508474576,
+      "conditioned_local_return_wilson95": [
+        0.00934590909166131,
+        0.11543570750110752
+      ],
+      "unconditional_local_r_theta": 0.07080078125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "63AFEA261B2B23CF",
+            "63AFEA261B2B21CF"
+          ],
+          "X10_upper_pair": [
+            "30DBEBF2ABD87CC4",
+            "10DBEBF2ABD87CC4"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "F6B0DD8C038D81E5",
+            "F6B0DD8C038D83E5"
+          ],
+          "X10_upper_pair": [
+            "77C5544CF0C0F32C",
+            "57C5544CF0C0F32C"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "1FB78AA2EF8084E6",
+            "1FB78AA2EF8086E6"
+          ],
+          "X10_upper_pair": [
+            "20F2CBE2AFF0D734",
+            "00F2CBE2AFF0D734"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "00347A3285726AC616065FD05A47CE5B"
+    },
+    {
+      "theta": "1",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 59,
+      "outer_frequency": 0.00360107421875,
+      "outer_wilson95": [
+        0.002792975612575435,
+        0.004641893654793113
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        5,
+        2,
+        5,
+        6,
+        5,
+        4,
+        2,
+        5,
+        5,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        4
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        3,
+        4,
+        3,
+        1,
+        2,
+        6,
+        2,
+        1,
+        6,
+        4,
+        8,
+        3,
+        2,
+        4,
+        4,
+        6
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1022,
+        1066,
+        1118,
+        1021,
+        1034,
+        952,
+        939,
+        1061,
+        1043,
+        983,
+        993,
+        1054,
+        1033,
+        991,
+        1043,
+        1031
+      ],
+      "conditioned_local_return_hits": 1,
+      "conditioned_local_return_trials": 59,
+      "conditioned_local_return_frequency": 0.01694915254237288,
+      "conditioned_local_return_wilson95": [
+        0.0029982339183556445,
+        0.08995725964142297
+      ],
+      "unconditional_local_r_theta": 0.07080078125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "23B8280F4EB74918",
+            "23B8280F4EB74B18"
+          ],
+          "X10_upper_pair": [
+            "7F19A86CCF0D0886",
+            "5F19A86CCF0D0886"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "13DED5265DC332DC",
+            "13DED5265DC330DC"
+          ],
+          "X10_upper_pair": [
+            "8BE5695A633EC82F",
+            "ABE5695A633EC82F"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "A078E0C4932F5EB6",
+            "A078E0C4932F5CB6"
+          ],
+          "X10_upper_pair": [
+            "CAE2AA2F0BBF023B",
+            "EAE2AA2F0BBF023B"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "00347A3285726AC616065FD05A47CE5B"
+    },
+    {
+      "theta": "2",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 61,
+      "outer_frequency": 0.00372314453125,
+      "outer_wilson95": [
+        0.002899783491115607,
+        0.004779169172473925
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        4,
+        2,
+        2,
+        4,
+        2,
+        5,
+        6,
+        1,
+        5,
+        4,
+        4,
+        3,
+        3,
+        6,
+        3,
+        7
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        2,
+        2,
+        3,
+        5,
+        3,
+        3,
+        5,
+        3,
+        7,
+        2,
+        3,
+        4,
+        3,
+        7,
+        5,
+        4
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1052,
+        994,
+        1024,
+        1001,
+        1028,
+        1037,
+        1023,
+        1002,
+        1004,
+        1016,
+        1001,
+        1006,
+        985,
+        1015,
+        1075,
+        1121
+      ],
+      "conditioned_local_return_hits": 4,
+      "conditioned_local_return_trials": 61,
+      "conditioned_local_return_frequency": 0.06557377049180328,
+      "conditioned_local_return_wilson95": [
+        0.02579370448956657,
+        0.1568280167989577
+      ],
+      "unconditional_local_r_theta": 0.068115234375,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "69034BAF5AE8A2B2",
+            "69034BAF5AE8A0B2"
+          ],
+          "X10_upper_pair": [
+            "F93F5D82DF7C7CCA",
+            "D93F5D82DF7C7CCA"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "360FEF4C776F4F9A",
+            "360FEF4C776F4D9A"
+          ],
+          "X10_upper_pair": [
+            "2DD500AB98130427",
+            "0DD500AB98130427"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "47A525FCD05294D2",
+            "47A525FCD05296D2"
+          ],
+          "X10_upper_pair": [
+            "D3C50469D182F870",
+            "F3C50469D182F870"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "325A00BA00C77E97B641F5508B1C059E"
+    },
+    {
+      "theta": "2",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 56,
+      "outer_frequency": 0.00341796875,
+      "outer_wilson95": [
+        0.002633253805447339,
+        0.004435490367589732
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        6,
+        7,
+        2,
+        5,
+        6,
+        6,
+        3,
+        4,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4,
+        1
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        4,
+        3,
+        5,
+        7,
+        4,
+        4,
+        4,
+        5,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1013,
+        1031,
+        1022,
+        1022,
+        992,
+        1056,
+        1008,
+        1056,
+        1075,
+        1006,
+        980,
+        1052,
+        999,
+        1057,
+        1004,
+        1011
+      ],
+      "conditioned_local_return_hits": 5,
+      "conditioned_local_return_trials": 56,
+      "conditioned_local_return_frequency": 0.08928571428571429,
+      "conditioned_local_return_wilson95": [
+        0.03874214844958693,
+        0.19256001385511162
+      ],
+      "unconditional_local_r_theta": 0.068115234375,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "B2A8D03F9B8845D7",
+            "B2A8D03F9B8847D7"
+          ],
+          "X10_upper_pair": [
+            "0F6538F5FA3EAF42",
+            "2F6538F5FA3EAF42"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "5C057430CC0A55F4",
+            "5C057430CC0A57F4"
+          ],
+          "X10_upper_pair": [
+            "62D1C964B7FE09B5",
+            "42D1C964B7FE09B5"
+          ],
+          "middle_return": true
+        },
+        {
+          "X2_upper_pair": [
+            "5C3190156ED6337F",
+            "5C3190156ED6317F"
+          ],
+          "X10_upper_pair": [
+            "2095A375C32DDAB7",
+            "0095A375C32DDAB7"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "325A00BA00C77E97B641F5508B1C059E"
+    },
+    {
+      "theta": "3",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 64,
+      "outer_frequency": 0.00390625,
+      "outer_wilson95": [
+        0.003060454283440273,
+        0.004984623474480736
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        7,
+        6,
+        2,
+        2,
+        2,
+        6,
+        6,
+        4,
+        4,
+        4,
+        3,
+        7,
+        1,
+        3,
+        6,
+        1
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        4,
+        2,
+        6,
+        6,
+        1,
+        6,
+        2,
+        10,
+        0,
+        3,
+        2,
+        4,
+        3,
+        5,
+        5,
+        5
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1045,
+        974,
+        1010,
+        988,
+        1061,
+        1030,
+        1005,
+        1019,
+        1003,
+        1019,
+        1038,
+        1046,
+        1011,
+        1060,
+        1028,
+        1047
+      ],
+      "conditioned_local_return_hits": 3,
+      "conditioned_local_return_trials": 64,
+      "conditioned_local_return_frequency": 0.046875,
+      "conditioned_local_return_wilson95": [
+        0.016069016786292974,
+        0.12899653740093686
+      ],
+      "unconditional_local_r_theta": 0.063720703125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "ADC26E9DF7193F9F",
+            "ADC26E9DF7193D9F"
+          ],
+          "X10_upper_pair": [
+            "B7F103B1C580D4A5",
+            "97F103B1C580D4A5"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "781E9A85D3560E05",
+            "781E9A85D3560C05"
+          ],
+          "X10_upper_pair": [
+            "EB5827B1CFFA1F29",
+            "CB5827B1CFFA1F29"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "C6028C968F416195",
+            "C6028C968F416395"
+          ],
+          "X10_upper_pair": [
+            "12DD6462F1BA06D2",
+            "32DD6462F1BA06D2"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "868C7CA5404815BEF8B4FE564D0B87AD"
+    },
+    {
+      "theta": "3",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 50,
+      "outer_frequency": 0.0030517578125,
+      "outer_wilson95": [
+        0.0023157527916109854,
+        0.004020741192763134
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        4,
+        7,
+        4,
+        3,
+        5,
+        2,
+        7,
+        1,
+        4,
+        5,
+        0,
+        4,
+        0,
+        1,
+        3,
+        0
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        3,
+        0,
+        2,
+        4,
+        4,
+        0,
+        4,
+        1,
+        2,
+        2,
+        5,
+        4,
+        5,
+        8,
+        3,
+        3
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1042,
+        1054,
+        1094,
+        1029,
+        1034,
+        998,
+        1030,
+        1028,
+        1050,
+        994,
+        1008,
+        1036,
+        1008,
+        1020,
+        998,
+        961
+      ],
+      "conditioned_local_return_hits": 3,
+      "conditioned_local_return_trials": 50,
+      "conditioned_local_return_frequency": 0.06,
+      "conditioned_local_return_wilson95": [
+        0.02061497034897397,
+        0.16217091688838173
+      ],
+      "unconditional_local_r_theta": 0.063720703125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "EAE2665748DCDBC8",
+            "EAE2665748DCD9C8"
+          ],
+          "X10_upper_pair": [
+            "2D2DEAAD0DB706FA",
+            "0D2DEAAD0DB706FA"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "79F525085690F578",
+            "79F525085690F778"
+          ],
+          "X10_upper_pair": [
+            "6D09DC5E96FE7DB7",
+            "4D09DC5E96FE7DB7"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "A62E7ED05F5DA727",
+            "A62E7ED05F5DA527"
+          ],
+          "X10_upper_pair": [
+            "922405FBA74F31E9",
+            "B22405FBA74F31E9"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "868C7CA5404815BEF8B4FE564D0B87AD"
+    },
+    {
+      "theta": "8",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 66,
+      "outer_frequency": 0.0040283203125,
+      "outer_wilson95": [
+        0.0031678577600404677,
+        0.005121303394101525
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        1,
+        6,
+        3,
+        3,
+        3,
+        4,
+        7,
+        2,
+        6,
+        4,
+        7,
+        4,
+        2,
+        4,
+        7,
+        3
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        4,
+        3,
+        4,
+        5,
+        9,
+        5,
+        3,
+        6,
+        5,
+        4,
+        0,
+        1,
+        5,
+        2,
+        5,
+        5
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1013,
+        1016,
+        1053,
+        1051,
+        1005,
+        1003,
+        1019,
+        1030,
+        999,
+        1029,
+        1048,
+        982,
+        1045,
+        1050,
+        1006,
+        1035
+      ],
+      "conditioned_local_return_hits": 8,
+      "conditioned_local_return_trials": 66,
+      "conditioned_local_return_frequency": 0.12121212121212122,
+      "conditioned_local_return_wilson95": [
+        0.06271845599597657,
+        0.22137439022640315
+      ],
+      "unconditional_local_r_theta": 0.082275390625,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "85D7CA44B538C5C2",
+            "85D7CA44B538C7C2"
+          ],
+          "X10_upper_pair": [
+            "A53E997F79C2DC5C",
+            "853E997F79C2DC5C"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "F1E250F8F98481C5",
+            "F1E250F8F98483C5"
+          ],
+          "X10_upper_pair": [
+            "6D28DB4C038CCD0B",
+            "4D28DB4C038CCD0B"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "73AC9E7AB8C6FF9E",
+            "73AC9E7AB8C6FD9E"
+          ],
+          "X10_upper_pair": [
+            "9E366F60032AF9C7",
+            "BE366F60032AF9C7"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "3EC7FD15B5D0048D3970B9DCC019F6D6"
+    },
+    {
+      "theta": "8",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 60,
+      "outer_frequency": 0.003662109375,
+      "outer_wilson95": [
+        0.002846347961418207,
+        0.0047105630040608325
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        0,
+        4,
+        5,
+        2,
+        7,
+        4,
+        5,
+        5,
+        2,
+        2,
+        8,
+        1,
+        4,
+        2,
+        5,
+        4
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        3,
+        3,
+        6,
+        2,
+        5,
+        3,
+        5,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        6,
+        3
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1020,
+        1010,
+        1003,
+        1042,
+        1095,
+        995,
+        1073,
+        1009,
+        1036,
+        993,
+        1008,
+        1018,
+        995,
+        1083,
+        1024,
+        980
+      ],
+      "conditioned_local_return_hits": 5,
+      "conditioned_local_return_trials": 60,
+      "conditioned_local_return_frequency": 0.08333333333333333,
+      "conditioned_local_return_wilson95": [
+        0.03612045660173077,
+        0.1806894201833441
+      ],
+      "unconditional_local_r_theta": 0.082275390625,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "5FB16EA35D8D8EB0",
+            "5FB16EA35D8D8CB0"
+          ],
+          "X10_upper_pair": [
+            "E4EFF9FBAAB34382",
+            "C4EFF9FBAAB34382"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "5A088B45866DC495",
+            "5A088B45866DC695"
+          ],
+          "X10_upper_pair": [
+            "49E2DB4C1ECD8F51",
+            "69E2DB4C1ECD8F51"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "DAB0CD68E6E55757",
+            "DAB0CD68E6E55557"
+          ],
+          "X10_upper_pair": [
+            "2EEE218C34C4F9E6",
+            "0EEE218C34C4F9E6"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "3EC7FD15B5D0048D3970B9DCC019F6D6"
+    },
+    {
+      "theta": "9",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 61,
+      "outer_frequency": 0.00372314453125,
+      "outer_wilson95": [
+        0.002899783491115607,
+        0.004779169172473925
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        4,
+        4,
+        6,
+        3,
+        4,
+        1,
+        3,
+        6,
+        2,
+        4,
+        3,
+        6,
+        3,
+        4,
+        2,
+        6
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        6,
+        5,
+        5,
+        5,
+        4,
+        7,
+        5,
+        0,
+        0,
+        3,
+        3,
+        5,
+        4,
+        1,
+        3,
+        5
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        996,
+        1052,
+        1043,
+        1003,
+        1051,
+        1074,
+        987,
+        1032,
+        1048,
+        988,
+        1024,
+        1021,
+        996,
+        1056,
+        1007,
+        1006
+      ],
+      "conditioned_local_return_hits": 6,
+      "conditioned_local_return_trials": 61,
+      "conditioned_local_return_frequency": 0.09836065573770492,
+      "conditioned_local_return_wilson95": [
+        0.04586457581547049,
+        0.19844607216825946
+      ],
+      "unconditional_local_r_theta": 0.07080078125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "BC3CFE65840E550D",
+            "BC3CFE65840E570D"
+          ],
+          "X10_upper_pair": [
+            "62DAE36F14EF9A85",
+            "42DAE36F14EF9A85"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "A1BBB6A08FEB4BBD",
+            "A1BBB6A08FEB49BD"
+          ],
+          "X10_upper_pair": [
+            "20B46FE1EBBE96D0",
+            "00B46FE1EBBE96D0"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "68D13D2A324298D3",
+            "68D13D2A32429AD3"
+          ],
+          "X10_upper_pair": [
+            "152C2D605E968285",
+            "352C2D605E968285"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "2A91A49CCFCFAE1E110082756A152F8E"
+    },
+    {
+      "theta": "9",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 49,
+      "outer_frequency": 0.00299072265625,
+      "outer_wilson95": [
+        0.0022631118430052484,
+        0.00395134044325838
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        1,
+        5,
+        1,
+        1,
+        2,
+        5,
+        6,
+        3,
+        2,
+        3,
+        2,
+        5,
+        3,
+        3,
+        2,
+        5
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        7,
+        6,
+        5,
+        2,
+        2,
+        4,
+        2,
+        2,
+        3,
+        1,
+        1,
+        4,
+        3,
+        1,
+        2,
+        4
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1036,
+        1059,
+        949,
+        1039,
+        1064,
+        1020,
+        1062,
+        1036,
+        1039,
+        1003,
+        1033,
+        1026,
+        989,
+        1030,
+        968,
+        1031
+      ],
+      "conditioned_local_return_hits": 4,
+      "conditioned_local_return_trials": 49,
+      "conditioned_local_return_frequency": 0.08163265306122448,
+      "conditioned_local_return_wilson95": [
+        0.032202817667763686,
+        0.19189127596571287
+      ],
+      "unconditional_local_r_theta": 0.07080078125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "5B447FD7DE0283FD",
+            "5B447FD7DE0281FD"
+          ],
+          "X10_upper_pair": [
+            "916892D4A9772B22",
+            "B16892D4A9772B22"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "492CB56C046C7543",
+            "492CB56C046C7743"
+          ],
+          "X10_upper_pair": [
+            "FF70AD8177E5CD63",
+            "DF70AD8177E5CD63"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "4E39F8661072B506",
+            "4E39F8661072B706"
+          ],
+          "X10_upper_pair": [
+            "6CF3F78F3F008F06",
+            "4CF3F78F3F008F06"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "2A91A49CCFCFAE1E110082756A152F8E"
+    },
+    {
+      "theta": "A",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 68,
+      "outer_frequency": 0.004150390625,
+      "outer_wilson95": [
+        0.0032754809283588445,
+        0.005257763622004132
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        5,
+        5,
+        1,
+        3,
+        6,
+        4,
+        9,
+        7,
+        4,
+        4,
+        2,
+        3,
+        6,
+        4,
+        1,
+        4
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        3,
+        4,
+        2,
+        4,
+        5,
+        1,
+        2,
+        6,
+        9,
+        5,
+        5
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1021,
+        1035,
+        1003,
+        1008,
+        1022,
+        1015,
+        1030,
+        1047,
+        1009,
+        1049,
+        1063,
+        994,
+        1025,
+        1003,
+        1011,
+        1049
+      ],
+      "conditioned_local_return_hits": 4,
+      "conditioned_local_return_trials": 68,
+      "conditioned_local_return_frequency": 0.058823529411764705,
+      "conditioned_local_return_wilson95": [
+        0.023110765539635758,
+        0.1417168843310147
+      ],
+      "unconditional_local_r_theta": 0.068115234375,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "9D7D404641653352",
+            "9D7D404641653152"
+          ],
+          "X10_upper_pair": [
+            "A6E598AB10F3D79D",
+            "86E598AB10F3D79D"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "2A774CAAA66E039E",
+            "2A774CAAA66E019E"
+          ],
+          "X10_upper_pair": [
+            "C11306605BB8D0DB",
+            "E11306605BB8D0DB"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "83573E66503F74C7",
+            "83573E66503F76C7"
+          ],
+          "X10_upper_pair": [
+            "0B94F7E7A3D5C62C",
+            "2B94F7E7A3D5C62C"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "11055F420EF0AF67B09C091792B657E1"
+    },
+    {
+      "theta": "A",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 67,
+      "outer_frequency": 0.00408935546875,
+      "outer_wilson95": [
+        0.003221642489797139,
+        0.0051895603624553446
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        8,
+        2,
+        3,
+        5,
+        3,
+        3,
+        5,
+        4,
+        3,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        3
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        1,
+        0,
+        2,
+        4,
+        9,
+        3,
+        4,
+        10,
+        6,
+        4,
+        2,
+        3,
+        5,
+        3,
+        6,
+        5
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1037,
+        1020,
+        1085,
+        946,
+        1046,
+        1045,
+        1003,
+        1040,
+        1072,
+        1047,
+        1016,
+        1018,
+        1000,
+        1027,
+        987,
+        995
+      ],
+      "conditioned_local_return_hits": 3,
+      "conditioned_local_return_trials": 67,
+      "conditioned_local_return_frequency": 0.04477611940298507,
+      "conditioned_local_return_wilson95": [
+        0.015343975122038639,
+        0.12357833089093759
+      ],
+      "unconditional_local_r_theta": 0.068115234375,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "E530C7BF1FBB204C",
+            "E530C7BF1FBB224C"
+          ],
+          "X10_upper_pair": [
+            "4962EF3776CAC0E4",
+            "6962EF3776CAC0E4"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "9F0536EDEC850F54",
+            "9F0536EDEC850D54"
+          ],
+          "X10_upper_pair": [
+            "DEE7DBB69FC9D1C8",
+            "FEE7DBB69FC9D1C8"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "B1FB087C1BE619BA",
+            "B1FB087C1BE61BBA"
+          ],
+          "X10_upper_pair": [
+            "330BB093AE7D3527",
+            "130BB093AE7D3527"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "11055F420EF0AF67B09C091792B657E1"
+    },
+    {
+      "theta": "B",
+      "upper_start_pair": [
+        0,
+        1
+      ],
+      "lower_partner_pair": [
+        2,
+        3
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 69,
+      "outer_frequency": 0.00421142578125,
+      "outer_wilson95": [
+        0.0033293719164447,
+        0.0053259143320287675
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        6,
+        7,
+        2,
+        3,
+        2,
+        4,
+        4,
+        5,
+        6,
+        5,
+        1,
+        8,
+        4,
+        4,
+        6,
+        2
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        4,
+        1,
+        2,
+        3,
+        1,
+        5,
+        5,
+        7,
+        5,
+        3,
+        2,
+        6,
+        9,
+        6,
+        5,
+        5
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1074,
+        1012,
+        1060,
+        1025,
+        1000,
+        998,
+        1010,
+        1066,
+        1030,
+        1018,
+        1041,
+        1005,
+        1017,
+        1009,
+        1013,
+        1006
+      ],
+      "conditioned_local_return_hits": 5,
+      "conditioned_local_return_trials": 69,
+      "conditioned_local_return_frequency": 0.07246376811594203,
+      "conditioned_local_return_wilson95": [
+        0.03134777142998149,
+        0.1586739420939903
+      ],
+      "unconditional_local_r_theta": 0.063720703125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "E3AA1AF296B0F4CE",
+            "E3AA1AF296B0F6CE"
+          ],
+          "X10_upper_pair": [
+            "2A322A427BD05588",
+            "0A322A427BD05588"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "8693E4609A8C0272",
+            "8693E4609A8C0072"
+          ],
+          "X10_upper_pair": [
+            "9767D231485E5E4F",
+            "B767D231485E5E4F"
+          ],
+          "middle_return": true
+        },
+        {
+          "X2_upper_pair": [
+            "EC0B064E9DA9FE81",
+            "EC0B064E9DA9FC81"
+          ],
+          "X10_upper_pair": [
+            "99F692B133D89CFB",
+            "B9F692B133D89CFB"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "80F4FD0F98AACDF4F07725000711C420"
+    },
+    {
+      "theta": "B",
+      "upper_start_pair": [
+        2,
+        3
+      ],
+      "lower_partner_pair": [
+        0,
+        1
+      ],
+      "sampling": "uniform independent X2 base state, fixed upper alpha difference",
+      "upper_outer_rounds": "full 2..9",
+      "upper_boundary": "X10 upper difference 2000000000000000",
+      "outer_samples": 16384,
+      "outer_hits": 55,
+      "outer_frequency": 0.00335693359375,
+      "outer_wilson95": [
+        0.002580150687424785,
+        0.0043665517875017944
+      ],
+      "conditioned_middle_input_nibble0_hist": [
+        5,
+        4,
+        3,
+        4,
+        1,
+        4,
+        2,
+        6,
+        5,
+        2,
+        5,
+        4,
+        2,
+        4,
+        1,
+        3
+      ],
+      "conditioned_middle_input_nibble1_hist": [
+        4,
+        7,
+        4,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        5,
+        4,
+        4,
+        1,
+        4,
+        4,
+        3
+      ],
+      "unconditional_middle_input_nibble0_hist": [
+        1030,
+        1008,
+        1024,
+        1035,
+        1001,
+        1004,
+        998,
+        1040,
+        969,
+        1073,
+        1026,
+        1045,
+        1025,
+        1051,
+        1046,
+        1009
+      ],
+      "conditioned_local_return_hits": 3,
+      "conditioned_local_return_trials": 55,
+      "conditioned_local_return_frequency": 0.05454545454545454,
+      "conditioned_local_return_wilson95": [
+        0.01872321555468448,
+        0.14853060544053792
+      ],
+      "unconditional_local_r_theta": 0.063720703125,
+      "examples": [
+        {
+          "X2_upper_pair": [
+            "E8BC28AAFBF34A87",
+            "E8BC28AAFBF34887"
+          ],
+          "X10_upper_pair": [
+            "07BD227E231049F3",
+            "27BD227E231049F3"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "9B606813CEF4C387",
+            "9B606813CEF4C187"
+          ],
+          "X10_upper_pair": [
+            "B118C32B047B5D63",
+            "9118C32B047B5D63"
+          ],
+          "middle_return": false
+        },
+        {
+          "X2_upper_pair": [
+            "B00A315F24AF5D1C",
+            "B00A315F24AF5F1C"
+          ],
+          "X10_upper_pair": [
+            "7AEDA8A6AF0DFF12",
+            "5AEDA8A6AF0DFF12"
+          ],
+          "middle_return": false
+        }
+      ],
+      "note": "Conditioned only on one upper E0 pair. Does not impose the lower E1 event, both upper pairs simultaneously, or the full quartet.",
+      "base_master": "80F4FD0F98AACDF4F07725000711C420"
+    }
+  ],
+  "elapsed_seconds": 14.959762562999998
+}
