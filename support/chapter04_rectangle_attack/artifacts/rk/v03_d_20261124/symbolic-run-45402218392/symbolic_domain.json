@@ -1,0 +1,18 @@
+{
+  "task": "V-03-D02-symbolic-strong-domain",
+  "status": "unsat",
+  "build_seconds": 0.5411327780000015,
+  "solve_seconds": 13.28266026,
+  "timeout_ms": 120000,
+  "master_key_domain": "Omega_K^(m): exact fixed master-key XOR differences and all frozen core/outer/middle KS constraints",
+  "rounds": [
+    9,
+    10,
+    11
+  ],
+  "X9_upper": "0000000000000000",
+  "X10_upper": "2000000000000000",
+  "X12_lower": "0000000000000004",
+  "proof_scope": "For all actual strengthened-domain master keys, if UNSAT. SAT demonstrates one genuine four-master-key three-round local path but not the prior eight-round E0 characteristic.",
+  "inference": "No actual K in Omega_m can realize this exact one-round E0 suffix plus revised middle event. This does not exclude a changed E0 trail."
+}
