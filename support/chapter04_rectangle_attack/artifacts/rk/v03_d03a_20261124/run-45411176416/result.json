@@ -1,0 +1,307 @@
+{
+  "task": "D-03-A",
+  "rounds": 18,
+  "round_constants": "0..17",
+  "master_differences": {
+    "upper": "00200000020000002000000000000002",
+    "lower": "002000A0000008002000000000020002"
+  },
+  "no_22_round_constraints": true,
+  "modes": {
+    "entry": "only core master XOR differences",
+    "outer_rk": "entry plus both upper/lower outer RK differences",
+    "recorded_ks": "outer_rk plus recorded upper KS0..8 and lower KS0..18 differences on both parallel edges"
+  },
+  "queries": [
+    {
+      "name": "core_entry_key_domain",
+      "key_mode": "entry",
+      "data_scope": null,
+      "status": "sat",
+      "seconds": 0.07867326499999905,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "2E22F4912468680FC1BBE77C286278E8",
+          "2E02F4912668680FE1BBE77C286278EA",
+          "2E02F4312468600FE1BBE77C286078EA",
+          "2E22F4312668600FC1BBE77C286078E8"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00200000",
+            "00200000",
+            "00B00040",
+            "00B00040"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "0B000A00",
+            "0B000A00"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "B0006000",
+            "B0006000"
+          ]
+        },
+        "replay": "PASS"
+      }
+    },
+    {
+      "name": "truncated_upper_rk8_active",
+      "key_mode": "entry",
+      "data_scope": null,
+      "status": "unsat",
+      "seconds": 0.15452041400000027,
+      "timeout_ms": 30000,
+      "original_truncated_required_active_rk": [
+        8,
+        1
+      ]
+    },
+    {
+      "name": "truncated_upper_rk9_active",
+      "key_mode": "entry",
+      "data_scope": null,
+      "status": "unsat",
+      "seconds": 0.13383625000000166,
+      "timeout_ms": 30000,
+      "original_truncated_required_active_rk": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "recorded_outer_rk_key_domain",
+      "key_mode": "outer_rk",
+      "data_scope": null,
+      "status": "sat",
+      "seconds": 0.16466838899999914,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "0AC339AE5BA1C3C07AAF393738A3934E",
+          "0AE339AE59A1C3C05AAF393738A3934C",
+          "0AE3390E5BA1CBC05AAF393738A1934C",
+          "0AC3390E59A1CBC07AAF393738A1934E"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00200000",
+            "00200000",
+            "00000000",
+            "00000000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "00002000",
+            "00002000"
+          ]
+        },
+        "replay": "PASS"
+      }
+    },
+    {
+      "name": "recorded_key_characteristics",
+      "key_mode": "recorded_ks",
+      "data_scope": null,
+      "status": "sat",
+      "seconds": 0.09824902699999782,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "3B3274450454537076E2593BB6007BD6",
+          "3B1274450654537056E2593BB6007BD4",
+          "3B1274E504545B7056E2593BB6027BD4",
+          "3B3274E506545B7076E2593BB6027BD6"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00200000",
+            "00200000",
+            "00000000",
+            "00000000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "00002000",
+            "00002000"
+          ]
+        },
+        "replay": "PASS"
+      }
+    },
+    {
+      "name": "standalone_middle",
+      "key_mode": "entry",
+      "data_scope": "middle",
+      "status": "sat",
+      "seconds": 2.085035274999999,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "B0793748AEBBBAF65D6222DE883B2B05",
+          "B0593748ACBBBAF67D6222DE883B2B07",
+          "B05937E8AEBBB2F67D6222DE88392B07",
+          "B07937E8ACBBB2F65D6222DE88392B05"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00200000",
+            "00200000",
+            "00E00020",
+            "00E00020"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "0E000C00",
+            "0E000C00"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "E0000000",
+            "E0000000"
+          ]
+        },
+        "replay": "PASS",
+        "data_states": {
+          "8": [
+            "0B794EA3A335B0AC",
+            "2B794EA3A335B0AC",
+            "5B799EA34131CFA4",
+            "7B799EA34131CFA4"
+          ],
+          "9": [
+            "A3D841150B794EA3",
+            "A1D841D72B794EA3",
+            "A3D841115B799EA3",
+            "A1D841D37B799EA3"
+          ],
+          "10": [
+            "48F481D5A3D84115",
+            "C8046FF5A1D841D7",
+            "48F481D5A3D84111",
+            "C8046FF5A1D841D3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "last_upper_middle_entry",
+      "key_mode": "entry",
+      "data_scope": "last_upper_middle",
+      "status": "sat",
+      "seconds": 15.986628891999999,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "5B6FD87700ABAAB3DB95B473B5AC207E",
+          "5B4FD87702ABAAB3FB95B473B5AC207C",
+          "5B4FD8D700ABA2B3FB95B473B5AE207C",
+          "5B6FD8D702ABA2B3DB95B473B5AE207E"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00200000",
+            "00200000",
+            "00F000A0",
+            "00F000A0"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "0F000C00",
+            "0F000C00"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "F0008000",
+            "F0008000"
+          ]
+        },
+        "replay": "PASS",
+        "data_states": {
+          "7": [
+            "4B8D29817806064D",
+            "4B8D29817806064D",
+            "0E815689C7DF9823",
+            "0E815689C7DF9823"
+          ],
+          "8": [
+            "DF7815864B8D2981",
+            "FF7815864B8D2981",
+            "0F78D5860E815689",
+            "2F78D5860E815689"
+          ],
+          "9": [
+            "734EDE46DF781586",
+            "794EDE63FF781586",
+            "734EDE420F78D586",
+            "794EDE672F78D586"
+          ],
+          "10": [
+            "781F779C734EDE46",
+            "28CFCDBC794EDE63",
+            "781F779C734EDE42",
+            "28CFCDBC794EDE67"
+          ]
+        }
+      }
+    },
+    {
+      "name": "last_upper_middle_outer_rk",
+      "key_mode": "outer_rk",
+      "data_scope": "last_upper_middle",
+      "status": "unsat",
+      "seconds": 11.156234155,
+      "timeout_ms": 30000
+    },
+    {
+      "name": "last_upper_middle_recorded_ks",
+      "key_mode": "recorded_ks",
+      "data_scope": "last_upper_middle",
+      "status": "unsat",
+      "seconds": 2.376381224999996,
+      "timeout_ms": 30000
+    },
+    {
+      "name": "full_original_concrete_characteristic",
+      "status": "unsat_by_necessary_subsystem",
+      "basis": [
+        "last_upper_middle_outer_rk",
+        "last_upper_middle_recorded_ks"
+      ],
+      "scope": "Original exact outer characteristic with recorded key states; includes the local necessary conditions."
+    },
+    {
+      "name": "endpoint_only_distinguisher",
+      "key_mode": "entry",
+      "data_scope": "endpoints",
+      "status": "unknown",
+      "seconds": 90.06504706799998,
+      "timeout_ms": 90000,
+      "reason_unknown": "timeout"
+    }
+  ],
+  "warning": "UNSAT fixed characteristic does not exclude other trails with same endpoints. SAT is existence only. Original truncated activity is checked separately; it is not assumed to be the exact middle trail."
+}
