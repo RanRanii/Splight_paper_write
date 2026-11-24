@@ -77,6 +77,19 @@ def main():
             "matches_both_edges": pattern == actual == observed["upper_cd"][local + 2],
         })
 
+    lower_outer = []
+    for local in range(10, 18):
+        pattern = original.get(("L", local))
+        actual = observed["lower_ac"][local + 2]
+        if pattern is None or "-" in pattern:
+            raise AssertionError(f"Missing original lower external round {local}")
+        lower_outer.append({
+            "legacy_local": local, "full_round": local + 2,
+            "record": pattern, "actual_lower_ac": actual,
+            "actual_lower_bd": observed["lower_bd"][local + 2],
+            "matches_both_edges": pattern == actual == observed["lower_bd"][local + 2],
+        })
+
     middle = []
     for local in (8, 9):
         full = local + 2
@@ -139,6 +152,8 @@ def main():
         "known_four_master_keys": masters,
         "upper_outer_round_key_diffs": upper_outer,
         "upper_outer_all_match": all(x["matches_both_edges"] for x in upper_outer),
+        "lower_outer_round_key_diffs": lower_outer,
+        "lower_outer_all_match": all(x["matches_both_edges"] for x in lower_outer),
         "middle_round_activity": middle,
         "unsat_checks": proof,
         "round_number_shift": 2,
@@ -147,7 +162,8 @@ def main():
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "task": result["task"], "status": result["status"],
-        "outer_match": result["upper_outer_all_match"],
+        "upper_outer_match": result["upper_outer_all_match"],
+        "lower_outer_match": result["lower_outer_all_match"],
         "middle_activity_compatible": all(x["activity_compatible"] for x in middle),
         "proof_checks": [x["strengthened_model_plus_legacy_activity"] for x in proof]
     }, indent=2))
