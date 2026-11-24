@@ -1,0 +1,48 @@
+name: V-03-D02 exhaustive candidate common X9 upper delta
+
+on:
+  push:
+    branches:
+      - research/v03-d-path-search-20261124
+    paths:
+      - '.github/workflows/v03-d-x9-alternatives.yml'
+      - 'support/chapter04_rectangle_attack/scripts/cutpoint_symbolic_x9_alternatives.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  d02-x9:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Z3
+        run: |
+          python -m pip install -r support/chapter04_rectangle_attack/requirements-v03-approx.txt
+      - name: Enumerate candidate shared upper X9 differential and check all real Omega_m keys
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          OUTDIR="support/chapter04_rectangle_attack/artifacts/rk/v03_d_20261124/x9-choice-run-${GITHUB_RUN_ID}"
+          python -B support/chapter04_rectangle_attack/scripts/cutpoint_symbolic_x9_alternatives.py --out "$OUTDIR/x9_candidates.json" --timeout-ms 120000
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v03-d02-x9-choices-${{ github.run_id }}
+          path: support/chapter04_rectangle_attack/artifacts/rk/v03_d_20261124/x9-choice-run-${{ github.run_id }}/
+          if-no-files-found: warn
+          retention-days: 60
+      - name: Commit result
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "support/chapter04_rectangle_attack/artifacts/rk/v03_d_20261124/x9-choice-run-${GITHUB_RUN_ID}/"
+          git commit -m 'Archive D-02 exhaustive common X9 upper differential domain result'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
