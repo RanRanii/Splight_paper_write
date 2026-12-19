@@ -1,0 +1,134 @@
+{
+    "date":  "2026-12-18",
+    "scope":  "13 PDFs and 3 source notes; no downloads",
+    "files":  [
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\01_Splight_A_Lightweight_Block_Cipher_for_Resource-Constrained_Embedded_Devices.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\01_Splight_A_Lightweight_Block_Cipher_for_Resource-Constrained_Embedded_Devices.pdf",
+                      "source_sha256":  "CF22F428484E274910BFB2894BEC305FA92094A29FDDE90FF7C44E0CD36305DA",
+                      "destination_sha256":  "CF22F428484E274910BFB2894BEC305FA92094A29FDDE90FF7C44E0CD36305DA",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\02_The_Boomerang_Attack.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\02_The_Boomerang_Attack.pdf",
+                      "source_sha256":  "2AC732370A40B9DF99D8D3B49796495F4C7BB3B1CEAB22A6CB2567A4E0BA7DB1",
+                      "destination_sha256":  "2AC732370A40B9DF99D8D3B49796495F4C7BB3B1CEAB22A6CB2567A4E0BA7DB1",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\03_Boomerang_Connectivity_Table.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\03_Boomerang_Connectivity_Table.pdf",
+                      "source_sha256":  "7B8D06CE257CE011436013A58912518526B783CB0EE623F1E9A1379506B6DE10",
+                      "destination_sha256":  "7B8D06CE257CE011436013A58912518526B783CB0EE623F1E9A1379506B6DE10",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\04_Boomerang_Connectivity_Table_Revisited.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\04_Boomerang_Connectivity_Table_Revisited.pdf",
+                      "source_sha256":  "E0462751CC40F7DB281F6C786B8A98B6D9DDAD3EA378B3F42F54174674162E4D",
+                      "destination_sha256":  "E0462751CC40F7DB281F6C786B8A98B6D9DDAD3EA378B3F42F54174674162E4D",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\06_Feistel_Boomerang_Connectivity_Table.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\06_Feistel_Boomerang_Connectivity_Table.pdf",
+                      "source_sha256":  "106AE3FC0AFFB8E5A462DCDE30E1731A2F806AE47B7643658DEB83AEAE4C05A2",
+                      "destination_sha256":  "106AE3FC0AFFB8E5A462DCDE30E1731A2F806AE47B7643658DEB83AEAE4C05A2",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\07_Catching_the_Fastest_Boomerangs.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\07_Catching_the_Fastest_Boomerangs.pdf",
+                      "source_sha256":  "95154CFCF243A58CE1F68145EFC2BD97021775C50EACCA48627AFCEB21111B20",
+                      "destination_sha256":  "95154CFCF243A58CE1F68145EFC2BD97021775C50EACCA48627AFCEB21111B20",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\08_Improved_Rectangle_Attacks_on_SKINNY_and_CRAFT.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\08_Improved_Rectangle_Attacks_on_SKINNY_and_CRAFT.pdf",
+                      "source_sha256":  "AF1885B58D9D06344A3CCED03C64C45CF21E56E9D14F0C57FF147D469BD97B05",
+                      "destination_sha256":  "AF1885B58D9D06344A3CCED03C64C45CF21E56E9D14F0C57FF147D469BD97B05",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\09_Automated_Search_Oriented_to_Key_Recovery.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\09_Automated_Search_Oriented_to_Key_Recovery.pdf",
+                      "source_sha256":  "71A46A2928B1FD168E2AA639B9A7CE4F4C551E59847C2ED90F5D9A07AC706452",
+                      "destination_sha256":  "71A46A2928B1FD168E2AA639B9A7CE4F4C551E59847C2ED90F5D9A07AC706452",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\10_Throwing_Boomerangs_into_Feistel_Structures.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\10_Throwing_Boomerangs_into_Feistel_Structures.pdf",
+                      "source_sha256":  "3BEDAC78A87FE236D28CC912D98BB539E2FD145DFFB0074B67010C0C5D45157B",
+                      "destination_sha256":  "3BEDAC78A87FE236D28CC912D98BB539E2FD145DFFB0074B67010C0C5D45157B",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\11_Automatic_Search_of_Rectangle_Attacks_on_Feistel_Ciphers.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\11_Automatic_Search_of_Rectangle_Attacks_on_Feistel_Ciphers.pdf",
+                      "source_sha256":  "A26227D35379FA759140168ECBA2293C9EE7B1595245165CC3CC1C2B835A1047",
+                      "destination_sha256":  "A26227D35379FA759140168ECBA2293C9EE7B1595245165CC3CC1C2B835A1047",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\13_Revisiting_Related-Key_Boomerang_Attacks_on_AES.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\13_Revisiting_Related-Key_Boomerang_Attacks_on_AES.pdf",
+                      "source_sha256":  "EC68E5DAACF89691A28200C0961B789096131F52CB9A5D75529401FD6773BD96",
+                      "destination_sha256":  "EC68E5DAACF89691A28200C0961B789096131F52CB9A5D75529401FD6773BD96",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\16_Improved_Search_of_Boomerang_Distinguishers_for_Generalized_Feistel.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\16_Improved_Search_of_Boomerang_Distinguishers_for_Generalized_Feistel.pdf",
+                      "source_sha256":  "CA01AB0DC1C83B4D88BE1DE885623A2A6CE1B3626192A7DCA6373700CB294520",
+                      "destination_sha256":  "CA01AB0DC1C83B4D88BE1DE885623A2A6CE1B3626192A7DCA6373700CB294520",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "pdf",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\18_AutoDiVer.pdf",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\papers\\18_AutoDiVer.pdf",
+                      "source_sha256":  "D0F94C7DB8EC9B0CEF48258BAFF61505AC761AC4DC64C0308E2B79E8590A15AF",
+                      "destination_sha256":  "D0F94C7DB8EC9B0CEF48258BAFF61505AC761AC4DC64C0308E2B79E8590A15AF",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "note",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\paper_introductions.md",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\notes\\paper_introductions.md",
+                      "source_sha256":  "C2DBD57E5D30DCB118AFDB12C827E0DA483D998F4B11C7CF2E9586F244413F84",
+                      "destination_sha256":  "828B6B40A459A55359B3E25A752F454B995E44F03744F742E921D14C25549753",
+                      "change":  "PDF links and provenance comment only"
+                  },
+                  {
+                      "kind":  "note",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\literature_search_log.md",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\notes\\literature_search_log.md",
+                      "source_sha256":  "E4DF9A02189C139A63A7377DDD44CEAA6BC603FE44B935DCB4493A7653DC36F9",
+                      "destination_sha256":  "E4DF9A02189C139A63A7377DDD44CEAA6BC603FE44B935DCB4493A7653DC36F9",
+                      "change":  "none"
+                  },
+                  {
+                      "kind":  "note",
+                      "source":  "E:\\Codex_project\\Feistel-Boomerang自动化搜索\\Splight_research\\docs\\papers\\README.md",
+                      "destination":  "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft\\literature\\notes\\corpus_source_README.md",
+                      "source_sha256":  "AAF21123B490514EE646B4875449386CEC04DB06D9B99984BC25547DDC0E3651",
+                      "destination_sha256":  "AAF21123B490514EE646B4875449386CEC04DB06D9B99984BC25547DDC0E3651",
+                      "change":  "none"
+                  }
+              ]
+}
