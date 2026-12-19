@@ -1,0 +1,28 @@
+% !TEX program = xelatex
+%% Journal of Cyber Security (信息安全学报) LaTeX template.
+%% Edit config/metadata.tex, sections/*.tex, references/references.tex,
+%% and figures/*. Compile from this directory with:
+%%   latexmk -xelatex main.tex
+\documentclass{iie-journal}
+
+\input{config/metadata.tex}
+\input{sections/abstract_zh.tex}
+\input{sections/abstract_en.tex}
+
+\begin{document}
+
+\maketitle
+
+\begin{iietwocolumns}
+  \input{sections/01_introduction.tex}
+  \input{sections/02_preliminaries.tex}
+  \input{sections/03_boomerang_search.tex}
+  \input{sections/04_rectangle_attack.tex}
+  \input{sections/05_conclusion.tex}
+  \input{sections/acknowledgements.tex}
+  \input{references/references.tex}
+\end{iietwocolumns}
+
+\input{sections/biographies.tex}
+
+\end{document}

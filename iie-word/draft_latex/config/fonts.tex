@@ -1,0 +1,48 @@
+%% Font configuration for the Journal of Cyber Security LaTeX template.
+%% Values follow word/styles.xml, word/document.xml, and word/theme/theme1.xml.
+%% Required host fonts: Times New Roman, SimSun (宋体), SimHei (黑体),
+%% FangSong (仿宋), KaiTi (楷体), Cambria Math.
+
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}
+  \setsansfont{Times New Roman}
+}{%
+  \ClassError{iie-journal}{Required font ``Times New Roman'' was not found}%
+    {Install Times New Roman, then recompile with XeLaTeX.}%
+}
+
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{SimSun}
+  \newCJKfontfamily\songti[AutoFakeBold=2,AutoFakeSlant=0.2]{SimSun}
+  \setCJKmonofont[AutoFakeBold=2]{SimSun}
+}{%
+  \ClassError{iie-journal}{Required Chinese font SimSun (宋体) was not found}%
+    {Install 宋体 (simsun.ttc), then recompile with XeLaTeX.}%
+}
+\IfFontExistsTF{SimHei}{%
+  \newCJKfontfamily\heiti[AutoFakeBold=2]{SimHei}
+}{%
+  \ClassError{iie-journal}{Required Chinese font SimHei (黑体) was not found}%
+    {Install 黑体 (simhei.ttf), then recompile with XeLaTeX.}%
+}
+\IfFontExistsTF{FangSong}{%
+  \newCJKfontfamily\fangsong[AutoFakeBold=2]{FangSong}
+}{%
+  \ClassError{iie-journal}{Required Chinese font FangSong (仿宋) was not found}%
+    {Install 仿宋 (simfang.ttf), then recompile with XeLaTeX.}%
+}
+\IfFontExistsTF{KaiTi}{%
+  \newCJKfontfamily\kaishu[AutoFakeBold=2]{KaiTi}
+}{%
+  \ClassError{iie-journal}{Required Chinese font KaiTi (楷体) was not found}%
+    {Install 楷体 (simkai.ttf), then recompile with XeLaTeX.}%
+}
+
+%% Word uses Cambria Math as the math font (settings.xml / mathPr).
+\IfFontExistsTF{Cambria Math}{%
+  \setmathfont{Cambria Math}
+}{%
+  \setmathfont{XITSMath-Regular.otf}[Fallback]%
+}
+
+\IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{}

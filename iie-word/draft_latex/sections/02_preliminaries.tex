@@ -1,0 +1,110 @@
+\section{预备知识}
+
+% <!--
+% 中文初稿，2026-12-18。结构依据作者本轮确认：仅保留 2.1、2.2，不设下级标题。
+% 算法描述依据已有 LaTeX 稿及其规格对照附录；符号以当前第三、四章和 decisions/terminology_and_scope.md 为准。
+% 引用使用 ../literature/references.bib 的稳定键，最终编号留待整稿排版。
+% 结构图按作者要求仅预留位置；本章不包含相关工作综述、搜索模型或密钥恢复复杂度推导。
+% -->
+
+\subsection{Splight 算法简介}\par
+
+Splight 是一种采用 Feistel 型结构的轻量级分组密码，分组长度为 64 比特，主密钥长度为 128 比特，完整加密过程包含 32 轮 \textsuperscript{[31]}。记第 $i$ 轮输入状态为 $X_i=Xl_i\parallel Xr_i$，其中左右分支各为 32 比特，轮号从 $i=0$ 开始。以 4 比特半字节为基本单位，完整状态的半字节位置从左至右编号为 $j=0,\ldots,15$，左右分支内部均编号为 $j=0,\ldots,7$，因此 $Xl_i[j]=X_i[j]$、$Xr_i[j]=X_i[8+j]$。符号 $\oplus$ 表示按位异或，$\parallel$ 表示拼接。
+
+每轮依次对左分支执行 S 盒替换、线性变换、轮密钥加和第二次 S 盒替换，再与右分支异或并循环左移两个半字节；原左分支作为下一轮的右分支。记 32 比特轮密钥为 $RK_i$，则一轮更新为
+
+\begin{equation}
+\begin{aligned}
+Xl_{i+1}
+&=\operatorname{SHI}^{2}\!\left(
+S\!\left(\mathcal L(S(Xl_i))\oplus RK_i\right)\oplus Xr_i
+\right),\\
+Xr_{i+1}&=Xl_i.
+\end{aligned}
+\end{equation}
+
+其中，$S$ 对分支中的各半字节独立作用，其取值如下表所示，表中数值采用十六进制表示。
+
+\begin{table}[H]
+  \centering
+  \iieCaptionZh{表2\quad Splight 算法 4 比特 S 盒真值表}
+  \iieCaptionEn{Table 2\quad Truth table of the 4-bit S-box of Splight}
+  \vspace{1.5bp}
+  \begin{iietablefont}
+    \setlength{\tabcolsep}{2.2bp}
+    \begin{tabular}{@{}c|cccccccccccccccc@{}}
+      \toprule[1.5bp]
+      $x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & A & B & C & D & E & F \\
+      \midrule[0.75bp]
+      $S(x)$ & A & D & C & F & 9 & E & 1 & 0 & 7 & 2 & 5 & 4 & 3 & 6 & B & 8 \\
+      \bottomrule[1.5bp]
+    \end{tabular}
+  \end{iietablefont}
+\end{table}
+
+线性层 $\mathcal L$ 分别作用于位置 $0$—$3$ 和 $4$—$7$ 的两组半字节。对任一组输入 $(y_0,y_1,y_2,y_3)$，输出 $(\ell_0,\ell_1,\ell_2,\ell_3)$ 满足
+
+\begin{equation}
+\begin{aligned}
+\ell_0&=y_0\oplus y_2\oplus y_3,&\qquad \ell_1&=y_0,\\
+\ell_2&=y_1\oplus y_2,&\qquad \ell_3&=y_0\oplus y_2.
+\end{aligned}
+\end{equation}
+
+对于任意 8 个半字节组成的分支 $x$，$\operatorname{SHI}^{s}$ 表示循环左移 $s$ 个半字节，即 $\operatorname{SHI}^{s}(x)[j]=x[(j+s)\bmod 8]$。明文对应 $X_0$；原算法完整加密的密文按 $Xr_{32}\parallel Xl_{32}$ 输出。本文分析约化轮密码时统一保留内部状态顺序 $X_R=Xl_R\parallel Xr_R$，其中 $R$ 为所分析的轮数，后文密文侧的差分与位置均采用这一顺序。
+
+密钥编排将主密钥写为 $K=k_0^{(0)}\parallel k_1^{(0)}\parallel k_2^{(0)}\parallel k_3^{(0)}$，其中每个分块为 32 比特。记 $G$ 为先对输入分块中位置 $j=3,7$ 的半字节施加同一 S 盒 $S$、其余位置保持不变，再执行 $\operatorname{SHI}^{1}$ 的变换。第 $i$ 轮的密钥更新及轮密钥提取为
+
+\begin{equation}
+\begin{aligned}
+k_0^{(i+1)}&=G\!\left(k_0^{(i)}\right)\oplus k_1^{(i)}
+                 \oplus(0^{27}\parallel c_i),\\
+k_1^{(i+1)}&=k_2^{(i)},\\
+k_2^{(i+1)}&=k_3^{(i)},\\
+k_3^{(i+1)}&=k_0^{(i)},\\
+RK_i&=k_0^{(i+1)}.
+\end{aligned}
+\end{equation}
+
+本文采用的轮常数约定为 $c_i=i\bmod32$，$i=0,\ldots,31$，其中 $c_i$ 编码为 5 比特，故 $c_0=0$。这一约定与本文已有分析保持一致；原始接受稿的轮常数文字采用从 1 开始的编号，与本文采用的约定不同，本文的结果以此处给出的算法定义为准。
+
+% === 图位（待生成图片）：Splight 算法结构示意图 ===
+% 原图注草稿：（a）轮函数，包括两层 S 盒、线性层、轮密钥加、分支异或与循环移位；
+% （b）密钥编排，包括局部 S 盒、循环移位、轮常数注入、四分块更新与轮密钥提取。
+% 暂不生成图片，图号留待整稿排版确定。
+% \begin{figure}[H]
+%   \centering
+%   % \includegraphics[width=\columnwidth]{figures/splight_structure.pdf}
+%   \iieCaptionZh{图1\quad Splight 算法结构示意图}
+%   \iieCaptionEn{Figure 1\quad Structure of the Splight block cipher}
+% \end{figure}
+
+\subsection{飞去来器与矩形攻击}\par
+
+飞去来器攻击利用密码两个部分的差分性质构造四元组 \textsuperscript{[1]}。设 $E=E_1\circ E_0$，上段 $E_0$ 的差分为 $\alpha\rightarrow\beta$，概率为 $p$；下段 $E_1$ 的差分为 $\gamma\rightarrow\delta$，概率为 $q$。选择满足 $P^{(a)}\oplus P^{(b)}=\alpha$ 的明文对，加密得到 $C^{(a)},C^{(b)}$；令 $C^{(c)}=C^{(a)}\oplus\delta$、$C^{(d)}=C^{(b)}\oplus\delta$，解密得到 $P^{(c)},P^{(d)}$。若 $P^{(c)}\oplus P^{(d)}=\alpha$，则返回差分满足所需条件。在上下差分相容且相关传播事件满足独立性假设时，所选差分组合的返回概率通常以 $p^2q^2$ 估计。为单独处理上下路径的连接区域，后文采用 $E=E_1\circ E_m\circ E_0$ 的三段表示；中间段 $E_m$ 的影响需要另行考虑，不能直接把两条路径的概率乘积视为完整区分器的实测成功概率。
+
+矩形（Rectangle）攻击在选择明文设定下构造四元组，不要求对修改后的密文进行解密查询 \textsuperscript{[3]}。选择两对明文并加密，检查如下输入、输出差分关系：
+
+\begin{equation}
+\begin{aligned}
+P^{(a)}\oplus P^{(b)}
+&=P^{(c)}\oplus P^{(d)}=\alpha,\\
+C^{(a)}\oplus C^{(c)}
+&=C^{(b)}\oplus C^{(d)}=\delta.
+\end{aligned}
+\end{equation}
+
+满足这些条件的数据称为正确四元组。在中间状态近似均匀、所选差分相容及相应独立性假设下，对 $n$ 比特分组密码，固定一组上下差分所对应的正确四元组概率通常估计为 $2^{-n}p^2q^2$；这里的概率以两对明文已满足输入差分为前提。该表达式说明飞去来器差分组合与矩形构造之间的基本联系，并不包含其他中间差分的累积贡献。后文对 Splight 的具体概率与攻击开销另行分析，不将这一近似式无条件用于实际密钥编排下的四元组。
+
+相关密钥环境允许攻击者在预先规定的密钥关系下进行查询，而基准主密钥本身仍然未知 \textsuperscript{[5]}。沿用四组数据标签 $a,b,c,d$，令基准主密钥为 $K$，上、下方向的主密钥差分分别为 $\Delta K$ 和 $\nabla K$，四个主密钥满足
+
+\begin{equation}
+\begin{aligned}
+K^{(a)}&=K,\\
+K^{(b)}&=K\oplus\Delta K,\\
+K^{(c)}&=K\oplus\nabla K,\\
+K^{(d)}&=K\oplus\Delta K\oplus\nabla K.
+\end{aligned}
+\end{equation}
+
+数据 $P^{(u)}$ 使用 $K^{(u)}$ 加密为 $C^{(u)}$，其中 $u\in\{a,b,c,d\}$。上差分 $\Delta$ 对应配对 $(a,b)$、$(c,d)$，下差分 $\nabla$ 对应配对 $(a,c)$、$(b,d)$。相关密钥飞去来器构造使用 $K^{(a)},K^{(b)}$ 加密第一对明文，并使用 $K^{(c)},K^{(d)}$ 解密施加输出差分后的密文；相关密钥矩形构造则在四个密钥下分别进行加密查询，并检查上述四元组条件。每条执行的轮密钥均须由相应主密钥通过实际密钥编排生成，各轮的密钥差分不能独立指定。对于非线性密钥编排，主密钥差分也不能直接等同于某个内部轮边界的密钥状态差分。单密钥环境中四条执行使用同一未知主密钥，即 $\Delta K=\nabla K=0$。

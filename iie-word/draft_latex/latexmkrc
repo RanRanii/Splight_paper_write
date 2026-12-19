@@ -1,0 +1,9 @@
+# Run from iie-word/draft_latex:
+#   latexmk -xelatex main.tex
+# Build artifacts are placed in ../../tmp/iie-word-to-latex/build.
+$pdf_mode = 5;
+$xdv_mode = 0;
+$out_dir = '../../tmp/iie-word-to-latex/build';
+$aux_dir = '../../tmp/iie-word-to-latex/build';
+@generated_exts = qw(aux log out toc lof lot fls fdb_latexmk synctex.gz);
+$clean_ext = 'aux log out toc lof lot fls fdb_latexmk synctex.gz';
