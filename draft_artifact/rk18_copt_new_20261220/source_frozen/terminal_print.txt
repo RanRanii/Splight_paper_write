@@ -1,0 +1,599 @@
+========================================================================
+Search time limits
+single MILP optimize : 1200 seconds
+global search       : unlimited
+probability test     : excluded from global search time
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #1: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0001; lp_cleanup_deleted=2 lp_cleanup_bytes=1260980
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #2: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0002; lp_cleanup_deleted=2 lp_cleanup_bytes=1260852
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #3: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0003; lp_cleanup_deleted=2 lp_cleanup_bytes=1261260
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #4: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0004; lp_cleanup_deleted=2 lp_cleanup_bytes=1261308
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #5: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0005; lp_cleanup_deleted=2 lp_cleanup_bytes=1261292
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #6: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0006; lp_cleanup_deleted=2 lp_cleanup_bytes=1261284
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #7: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0007; lp_cleanup_deleted=2 lp_cleanup_bytes=1261276
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #8: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0008; lp_cleanup_deleted=2 lp_cleanup_bytes=1261260
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #9: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0009; lp_cleanup_deleted=2 lp_cleanup_bytes=1261276
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #10: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0010; lp_cleanup_deleted=2 lp_cleanup_bytes=1261268
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #11: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0011; lp_cleanup_deleted=2 lp_cleanup_bytes=1261244
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #12: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0012; lp_cleanup_deleted=2 lp_cleanup_bytes=1261284
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #13: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0013; lp_cleanup_deleted=2 lp_cleanup_bytes=1261268
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #14: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0014; lp_cleanup_deleted=2 lp_cleanup_bytes=1261292
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #15: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0015; lp_cleanup_deleted=2 lp_cleanup_bytes=1261252
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #16: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0016; lp_cleanup_deleted=2 lp_cleanup_bytes=1261252
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #17: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0017; lp_cleanup_deleted=2 lp_cleanup_bytes=1261236
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #18: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0018; lp_cleanup_deleted=2 lp_cleanup_bytes=1261244
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #19: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0019; lp_cleanup_deleted=2 lp_cleanup_bytes=1261268
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #20: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0020; lp_cleanup_deleted=2 lp_cleanup_bytes=1261228
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #21: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0021; lp_cleanup_deleted=2 lp_cleanup_bytes=1261276
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #22: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0022; lp_cleanup_deleted=2 lp_cleanup_bytes=1261268
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #23: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0023; lp_cleanup_deleted=2 lp_cleanup_bytes=1261260
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #24: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0024; lp_cleanup_deleted=2 lp_cleanup_bytes=1260916
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #25: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0025; lp_cleanup_deleted=2 lp_cleanup_bytes=1261228
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #26: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0026; lp_cleanup_deleted=2 lp_cleanup_bytes=1261220
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #27: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0027; lp_cleanup_deleted=2 lp_cleanup_bytes=1261220
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #28: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0028; lp_cleanup_deleted=2 lp_cleanup_bytes=1261212
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #29: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0029; lp_cleanup_deleted=2 lp_cleanup_bytes=1261236
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #30: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0030; lp_cleanup_deleted=2 lp_cleanup_bytes=1261228
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #31: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0031; lp_cleanup_deleted=2 lp_cleanup_bytes=1261236
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #32: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0032; lp_cleanup_deleted=2 lp_cleanup_bytes=1261196
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #33: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0033; lp_cleanup_deleted=2 lp_cleanup_bytes=1261204
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #34: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0034; lp_cleanup_deleted=2 lp_cleanup_bytes=1261188
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #35: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0035; lp_cleanup_deleted=2 lp_cleanup_bytes=1261196
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #36: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0036; lp_cleanup_deleted=2 lp_cleanup_bytes=1261252
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #37: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0037; lp_cleanup_deleted=2 lp_cleanup_bytes=1261244
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #38: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0038; lp_cleanup_deleted=2 lp_cleanup_bytes=1261252
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #39: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0039; lp_cleanup_deleted=2 lp_cleanup_bytes=1261236
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #40: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0040; lp_cleanup_deleted=2 lp_cleanup_bytes=1261212
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #41: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0041; lp_cleanup_deleted=2 lp_cleanup_bytes=1261220
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #42: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0042; lp_cleanup_deleted=2 lp_cleanup_bytes=1261244
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #43: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0043; lp_cleanup_deleted=2 lp_cleanup_bytes=1261196
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #44: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0044; lp_cleanup_deleted=2 lp_cleanup_bytes=1261212
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #45: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0045; lp_cleanup_deleted=2 lp_cleanup_bytes=1261172
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #46: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0046; lp_cleanup_deleted=2 lp_cleanup_bytes=1261252
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #47: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0047; lp_cleanup_deleted=2 lp_cleanup_bytes=1261244
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #48: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0048; lp_cleanup_deleted=2 lp_cleanup_bytes=1261252
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #49: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0049; lp_cleanup_deleted=2 lp_cleanup_bytes=1261228
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #50: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0050; lp_cleanup_deleted=2 lp_cleanup_bytes=1261236
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #51: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0051; lp_cleanup_deleted=2 lp_cleanup_bytes=1261204
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #52: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0052; lp_cleanup_deleted=2 lp_cleanup_bytes=1261212
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #53: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0053; lp_cleanup_deleted=2 lp_cleanup_bytes=1261236
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #54: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0054; lp_cleanup_deleted=2 lp_cleanup_bytes=1261228
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #55: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0055; lp_cleanup_deleted=2 lp_cleanup_bytes=1261156
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #56: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0056; lp_cleanup_deleted=2 lp_cleanup_bytes=1261164
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #57: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0057; lp_cleanup_deleted=2 lp_cleanup_bytes=1261132
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #58: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0058; lp_cleanup_deleted=2 lp_cleanup_bytes=1261172
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #59: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0059; lp_cleanup_deleted=2 lp_cleanup_bytes=1261140
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #60: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0060; lp_cleanup_deleted=2 lp_cleanup_bytes=1261180
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #61: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0061; lp_cleanup_deleted=2 lp_cleanup_bytes=1260860
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #62: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0062; lp_cleanup_deleted=2 lp_cleanup_bytes=1261196
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #63: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0063; lp_cleanup_deleted=2 lp_cleanup_bytes=1261276
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #64: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0064; lp_cleanup_deleted=2 lp_cleanup_bytes=1261148
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #65: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0065; lp_cleanup_deleted=2 lp_cleanup_bytes=1261188
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Raw truncated candidate #66: upper=OPTIMAL, lower=INFEASIBLE; not counted in results, add raw_truncated_nogood_0066; lp_cleanup_deleted=2 lp_cleanup_bytes=1261124
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+
+MILP-qualified truncated path timing
+qualified truncated id       : 1
+raw truncated candidates     : 67
+from solve start to qualified: 2003.407964 seconds
+upper RKDiff instantiation   : 0.112319 seconds
+lower RKDiff instantiation   : 0.492437 seconds
+
+Upper Related-Key Truncated Trail:
+
+Rounds  x                 y         l         rk        ak        z        
+----------------------------------------------------------------------------
+0       0000000001000000  00000000  00000000  00000000  00000000  00000000 
+1       0000000100000000  00000001  00001000  00001000  00000000  00000000 
+2       0000000000000001  00000000  00000000  00000000  00000000  00000000 
+3       0000010000000000  00000100  00000010  00000010  00000000  00000000 
+4       0000000000000100  00000000  00000000  00000100  00000100  00000100 
+5       0000000000000000  00000000  00000000  00000000  00000000  00000000 
+6       0000000000000000  00000000  00000000  00000000  00000000  00000000 
+7       0000000000000000  00000000  00000000  00000010  00000010  00000010 
+8       0000100000000000  00001000  00001101  00000100  00001101  00001101 
+9       0011010000001000  00110100  10110010  00001000  10111010  10111010 
+10      1110101000110100  none      none      none      none      none     
+Upper master-key activity: 00000010000001000000100000010000
+
+++++++++++++++++
+################
+Lower Related-Key Truncated Trail:
+
+Rounds  x                 y         l         rk        ak        z        
+----------------------------------------------------------------------------
+0       1000000011010100  10000000  11010000  01000000  11010000  11010000 
+1       0001000010000000  00010000  10000000  10000000  10000000  10000000 
+2       0000000000010000  00000000  00000000  00010000  00010000  00010000 
+3       0100000000000000  01000000  00100000  00100000  00000000  00000000 
+4       0000000001000000  00000000  00000000  01000000  01000000  01000000 
+5       0000000000000000  00000000  00000000  00000000  00000000  00000000 
+6       0000000000000000  00000000  00000000  00010000  00010000  00010000 
+7       0100000000000000  01000000  00100000  00100000  00000000  00000000 
+8       0000000001000000  00000000  00000000  00000000  00000000  00000000 
+9       0000000100000000  00000001  00001000  00000000  00001000  00001000 
+10      0010000000000001  none      none      none      none      none     
+Lower master-key activity: 00100010000001001000100000010001
+
+################
+################
+Middle Part:
+
+Round   state common                         key-schedule common
+--------------------------------------------------------------------
+0       0*0*0*0*0*0*0*0* 0*0*0*0*0*0*0*0*     0*0*
+1       0*0*0*1*0*0*0*0* 1*0*0*0*0*0*0*0*     0*0*
+
+Number of common active S-boxes: 2 (state=2, key=0)
+============================================================
+Upper exact-realizability refinement, truncated #1
+============================================================
+
+Candidate #1
+MILP status : OPTIMAL
+MILP weight : 8.0
+MILP time   : 0.054207 seconds
+SMT status  : SAT
+Z3 time     : 1.024339 seconds
+Replay      : PASS
+Accepted upper: truncated #1, candidate #1
+============================================================
+Lower exact-realizability refinement, truncated #1
+============================================================
+
+Candidate #1
+MILP status : OPTIMAL
+MILP weight : 18.0
+MILP time   : 0.413868 seconds
+SMT status  : SAT
+Z3 time     : 0.980987 seconds
+Replay      : PASS
+Accepted lower: truncated #1, candidate #1
+Instantiation LP cleanup: registered=134 deleted=132 deleted_bytes=83239776 retained=2 refused=0 failures=0
+
+============================================================
+Boomerang distinguisher for 8 + 2 + 8 
+############################################################
+Summary of the results:
+Upper trail:
+Rounds  x                 y         l         RK        ak        z         KS                                  pr      rw      kw     
+------------------------------------------------------------------------------------------------------------------------------------
+0       0000000002000000  00000000  00000000  00000000  00000000  00000000  00000000000020000002000000000020    -0      -0      -0     
+1       0000000200000000  00000002  00002000  00002000  00000000  00000000  00002000000200000000002000000000    -2      -2      -0     
+2       0000000000000002  00000000  00000000  00000000  00000000  00000000  00000000000000200000000000002000    -0      -0      -0     
+3       0000020000000000  00000200  00000020  00000020  00000000  00000000  00000020000000000000200000000000    -2      -2      -0     
+4       0000000000000200  00000000  00000000  00000200  00000200  00000200  00000200000020000000000000000020    -2      -2      -0     
+5       0000000000000000  00000000  00000000  00000000  00000000  00000000  00000000000000000000002000000200    -0      -0      -0     
+6       0000000000000000  00000000  00000000  00000000  00000000  00000000  00000000000000200000020000000000    -0      -0      -0     
+7       0000000000000000  00000000  00000000  00000020  00000020  00000020  00000020000002000000000000000000    -2      -2      -0     
+8       0000200000000000  none      none      none      none      none      none                                none    none    none   
+Master key diff: 00000020000002000000200000020000
+Weight: -8.00
+############################################################
+Sandwich 2 rounds in the middle with 2 active S-boxes
+############################################################
+Lower trail:
+Rounds  x                 y         l         RK        ak        z         KS                                  pr      rw      kw     
+------------------------------------------------------------------------------------------------------------------------------------
+0       0000000000020000  00000000  00000000  00020000  00020000  00080000  00020000000000000E00000080000000    -2      -2      -0     
+1       0A00000000000000  06000000  00600000  00600000  00000000  00000000  006000000E0000008000000000020000    -4      -2      -2     
+2       000000000A000000  00000000  00000000  08000000  08000000  0A000000  08000000800000000002000000600000    -2      -2      -0     
+3       0000000000000000  00000000  00000000  00000000  00000000  00000000  00000000000200000060000008000000    -0      -0      -0     
+4       0000000000000000  00000000  00000000  00020000  00020000  00020000  00020000006000000800000000000000    -2      -2      -0     
+5       0200000000000000  08000000  00800000  00800000  00000000  00000000  00800000080000000000000000020000    -4      -2      -2     
+6       0000000002000000  00000000  00000000  00000000  00000000  00000000  00000000000000000002000000800000    -0      -0      -0     
+7       0000000200000000  00000002  00002000  00000000  00002000  00002000  00000000000200000080000000000000    -4      -4      -0     
+8       0020000000000002  none      none      none      none      none      none                                none    none    none   
+Master key diff: 00C0004000000C004000800000020006
+Weight: -18.00
+---------------------------
+differential effect of the upper trail: 2^(-8.00)
+differential effect of the lower trail: 2^(-18.00)
+Total probability = p^2*q^2*r = 2^(-16.00) x 2^(-36.00) x r
+2^(-57.00) <= Total probability <= 2^(-56.00)
+To compute the accurate value of total probability, r should be evaluated experimentally or using the (F)BCT framework
+Total solving time: 2007.557701 seconds
+Results saved in results\8-2-8_636

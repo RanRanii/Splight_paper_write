@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "source": "results/result.json :: full_original_concrete_characteristic",
+  "masters": [
+    "BE728AD1346C1056A98E741E088F56A1",
+    "BE728AF1346C1256A98E541E088D56A1",
+    "BEB28A91346C1C56E98EF41E088D56A7",
+    "BEB28AB1346C1E56E98ED41E088F56A7"
+  ],
+  "upper_master_diff": "00000020000002000000200000020000",
+  "lower_master_diff": "00C0004000000C004000800000020006",
+  "checks": [
+    "master_xor",
+    "key_schedules",
+    "ks_global_diffs",
+    "rk_diffs",
+    "round_replay",
+    "state_diffs",
+    "layer_diffs"
+  ],
+  "middle_rk_differences": {
+    "7": [
+      "00000020",
+      "00000020",
+      "00000000",
+      "00000000"
+    ],
+    "8": [
+      "00000000",
+      "00000000",
+      "0E000000",
+      "0E000000"
+    ],
+    "9": [
+      "00000000",
+      "00000000",
+      "80000000",
+      "80000000"
+    ]
+  }
+}

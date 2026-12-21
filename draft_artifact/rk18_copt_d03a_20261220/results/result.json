@@ -1,0 +1,568 @@
+{
+  "task": "D-03-A-COPT",
+  "base_method": "D-03-A d03a_original18.py",
+  "source": {
+    "repo": "Splight_BD_search (COPT)",
+    "results_zip": "Splight_H_RK_COPT/results.zip",
+    "case": "8-2-8_636",
+    "frozen": "source_frozen/copt_8-2-8.json"
+  },
+  "rounds": 18,
+  "round_constants": "0..17",
+  "master_differences": {
+    "upper": "00000020000002000000200000020000",
+    "lower": "00C000B000000200000090000002000E"
+  },
+  "no_22_round_constraints": true,
+  "modes": {
+    "entry": "only core master XOR differences",
+    "outer_rk": "entry plus both upper/lower outer RK differences",
+    "recorded_ks": "outer_rk plus recorded upper KS0..8 and lower KS0..18 differences on both parallel edges"
+  },
+  "queries": [
+    {
+      "name": "core_entry_key_domain",
+      "key_mode": "entry",
+      "data_scope": null,
+      "status": "sat",
+      "seconds": 0.15958239999599755,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "241493DD2C6E41BF5E9DB3102FAB28F2",
+          "241493FD2C6E43BF5E9D93102FA928F2",
+          "24D4936D2C6E43BF5E9D23102FA928FC",
+          "24D4934D2C6E41BF5E9D03102FAB28FC"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "00A00030",
+            "00A00030"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "02000300",
+            "02000300"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "60003000",
+            "60003000"
+          ]
+        },
+        "replay": "PASS"
+      }
+    },
+    {
+      "name": "truncated_upper_rk8_active",
+      "key_mode": "entry",
+      "data_scope": null,
+      "status": "unsat",
+      "seconds": 0.2769847000017762,
+      "timeout_ms": 30000,
+      "original_truncated_required_active_rk": [
+        8,
+        5
+      ]
+    },
+    {
+      "name": "truncated_upper_rk9_active",
+      "key_mode": "entry",
+      "data_scope": null,
+      "status": "unsat",
+      "seconds": 0.30223369994200766,
+      "timeout_ms": 30000,
+      "original_truncated_required_active_rk": [
+        9,
+        4
+      ]
+    },
+    {
+      "name": "recorded_outer_rk_key_domain",
+      "key_mode": "outer_rk",
+      "data_scope": null,
+      "status": "sat",
+      "seconds": 0.34871129994280636,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "348EFAB643E5CB1E0083380C6F31EC91",
+          "348EFA9643E5C91E0083180C6F33EC91",
+          "344EFA0643E5C91E0083A80C6F33EC9F",
+          "344EFA2643E5CB1E0083880C6F31EC9F"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "00400000",
+            "00400000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "02000000",
+            "02000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "80000000",
+            "80000000"
+          ]
+        },
+        "replay": "PASS"
+      }
+    },
+    {
+      "name": "recorded_key_characteristics",
+      "key_mode": "recorded_ks",
+      "data_scope": null,
+      "status": "sat",
+      "seconds": 0.2494208998978138,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "DF2A223FE0A4683B6F531B0C4EBACDDC",
+          "DF2A221FE0A46A3B6F533B0C4EB8CDDC",
+          "DFEA228FE0A46A3B6F538B0C4EB8CDD2",
+          "DFEA22AFE0A4683B6F53AB0C4EBACDD2"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "00400000",
+            "00400000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "02000000",
+            "02000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "80000000",
+            "80000000"
+          ]
+        },
+        "replay": "PASS"
+      }
+    },
+    {
+      "name": "standalone_middle",
+      "key_mode": "entry",
+      "data_scope": "middle",
+      "status": "sat",
+      "seconds": 3.8273458001203835,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "91B8F7B05B607BFD84B03E00794B3414",
+          "91B8F7905B6079FD84B01E0079493414",
+          "9178F7005B6079FD84B0AE007949341A",
+          "9178F7205B607BFD84B08E00794B341A"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "005000A0",
+            "005000A0"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "07000000",
+            "07000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "9000A000",
+            "9000A000"
+          ]
+        },
+        "replay": "PASS",
+        "data_states": {
+          "8": [
+            "6104CF8AF7BA9E9F",
+            "6104EF8AF7BA9E9F",
+            "7104EF8AC6B90D94",
+            "7104CF8AC6B90D94"
+          ],
+          "9": [
+            "C2C450796104CF8A",
+            "C2595B796104EF8A",
+            "C2CA50797104EF8A",
+            "C2575B797104CF8A"
+          ],
+          "10": [
+            "FBF5B74DC2C45079",
+            "BFD547EDC2595B79",
+            "FBF5B74DC2CA5079",
+            "BFD547EDC2575B79"
+          ]
+        }
+      }
+    },
+    {
+      "name": "last_upper_middle_entry",
+      "key_mode": "entry",
+      "data_scope": "last_upper_middle",
+      "status": "sat",
+      "seconds": 1.7037384000141174,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "09689FC3F4C2DBC1A2A55086C05B51B0",
+          "09689FE3F4C2D9C1A2A57086C05951B0",
+          "09A89F73F4C2D9C1A2A5C086C05951BE",
+          "09A89F53F4C2DBC1A2A5E086C05B51BE"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "00400000",
+            "00400000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "02000000",
+            "02000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "80000000",
+            "80000000"
+          ]
+        },
+        "replay": "PASS",
+        "data_states": {
+          "7": [
+            "764239B47E1176D0",
+            "764239B47E1176D0",
+            "3A4C37B475C376F0",
+            "3A4C37B475C376F0"
+          ],
+          "8": [
+            "D9222E2B764239B4",
+            "D9220E2B764239B4",
+            "09222E2B3A4C37B4",
+            "09220E2B3A4C37B4"
+          ],
+          "9": [
+            "CB796763D9222E2B",
+            "CB546163D9220E2B",
+            "CB77676309222E2B",
+            "CB5A616309220E2B"
+          ],
+          "10": [
+            "885CDB2DCB796763",
+            "997C9BCDCB546163",
+            "885CDB2DCB776763",
+            "997C9BCDCB5A6163"
+          ]
+        }
+      }
+    },
+    {
+      "name": "last_upper_middle_outer_rk",
+      "key_mode": "outer_rk",
+      "data_scope": "last_upper_middle",
+      "status": "sat",
+      "seconds": 2.30037650000304,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "1444D500BA3438DB88C7350E85124C6E",
+          "1444D520BA343ADB88C7150E85104C6E",
+          "1484D5B0BA343ADB88C7A50E85104C60",
+          "1484D590BA3438DB88C7850E85124C60"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "00400000",
+            "00400000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "02000000",
+            "02000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "80000000",
+            "80000000"
+          ]
+        },
+        "replay": "PASS",
+        "data_states": {
+          "7": [
+            "05317381CA7DDE51",
+            "05317381CA7DDE51",
+            "DB3A7D81F689DEF1",
+            "DB3A7D81F689DEF1"
+          ],
+          "8": [
+            "FC9C811405317381",
+            "FC9CA11405317381",
+            "5C9C8114DB3A7D81",
+            "5C9CA114DB3A7D81"
+          ],
+          "9": [
+            "409C09DEFC9C8114",
+            "407E07DEFC9CA114",
+            "409209DE5C9C8114",
+            "407007DE5C9CA114"
+          ],
+          "10": [
+            "636D0C55409C09DE",
+            "414D8CA5407E07DE",
+            "636D0C55409209DE",
+            "414D8CA5407007DE"
+          ]
+        }
+      }
+    },
+    {
+      "name": "last_upper_middle_recorded_ks",
+      "key_mode": "recorded_ks",
+      "data_scope": "last_upper_middle",
+      "status": "sat",
+      "seconds": 2.0676073001232,
+      "timeout_ms": 30000,
+      "witness": {
+        "masters": [
+          "D5506C10DD55792368D525D63EA1963F",
+          "D5506C30DD557B2368D505D63EA3963F",
+          "D5906CA0DD557B2368D5B5D63EA39631",
+          "D5906C80DD55792368D595D63EA19631"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "00400000",
+            "00400000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "02000000",
+            "02000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "80000000",
+            "80000000"
+          ]
+        },
+        "replay": "PASS",
+        "data_states": {
+          "7": [
+            "060A2D8847559AE3",
+            "060A2D8847559AE3",
+            "C10B2388ED789A43",
+            "C10B2388ED789A43"
+          ],
+          "8": [
+            "0BE718D8060A2D88",
+            "0BE738D8060A2D88",
+            "BBE718D8C10B2388",
+            "BBE738D8C10B2388"
+          ],
+          "9": [
+            "004F8A9A0BE718D8",
+            "00A98C9A0BE738D8",
+            "00418A9ABBE718D8",
+            "00A78C9ABBE738D8"
+          ],
+          "10": [
+            "2D61F094004F8A9A",
+            "544150C400A98C9A",
+            "2D61F09400418A9A",
+            "544150C400A78C9A"
+          ]
+        }
+      }
+    },
+    {
+      "name": "full_original_concrete_characteristic",
+      "key_mode": "recorded_ks",
+      "data_scope": "full",
+      "status": "sat",
+      "seconds": 88.80203779996373,
+      "timeout_ms": 90000,
+      "witness": {
+        "masters": [
+          "8C22FA2F2B986A3C7F83A45D2BA2D59F",
+          "8C22FA0F2B98683C7F83845D2BA0D59F",
+          "8CE2FA9F2B98683C7F83345D2BA0D591",
+          "8CE2FABF2B986A3C7F83145D2BA2D591"
+        ],
+        "middle_rk_differences": {
+          "7": [
+            "00000020",
+            "00000020",
+            "00400000",
+            "00400000"
+          ],
+          "8": [
+            "00000000",
+            "00000000",
+            "02000000",
+            "02000000"
+          ],
+          "9": [
+            "00000000",
+            "00000000",
+            "80000000",
+            "80000000"
+          ]
+        },
+        "replay": "PASS",
+        "data_states": {
+          "8": [
+            "CBFB60E62564EDDF",
+            "CBFB40E62564EDDF",
+            "3BFB60E6B96FE3DF",
+            "3BFB40E6B96FE3DF"
+          ],
+          "7": [
+            "2564EDDFC9C7361F",
+            "2564EDDFC9C7361F",
+            "B96FE3DF42BE36BF",
+            "B96FE3DF42BE36BF"
+          ],
+          "6": [
+            "C9C7361FB1858FCA",
+            "C9C7361FB1858FCA",
+            "42BE36BF979E5441",
+            "42BE36BF979E5441"
+          ],
+          "5": [
+            "B1858FCAD241D2C9",
+            "B1858FCAD241D2C9",
+            "979E54410F41D14C",
+            "979E54410F41D14C"
+          ],
+          "4": [
+            "D241D2C90AEA1AE4",
+            "D241D2C90AEA18E4",
+            "0F41D14CF72B114D",
+            "0F41D14CF72B134D"
+          ],
+          "3": [
+            "0AEA1AE440CF6D2E",
+            "0AEA18E440CF6D2E",
+            "F72B114D0DB6DD7B",
+            "F72B134D0DB6DD7B"
+          ],
+          "2": [
+            "40CF6D2EB14F7D91",
+            "40CF6D2EB14F7D93",
+            "0DB6DD7B4F5483E1",
+            "0DB6DD7B4F5483E3"
+          ],
+          "1": [
+            "B14F7D91657CA717",
+            "B14F7D93657CA717",
+            "4F5483E144BA41A6",
+            "4F5483E344BA41A6"
+          ],
+          "0": [
+            "657CA717A6F0D96E",
+            "657CA717A4F0D96E",
+            "44BA41A6F23A8374",
+            "44BA41A6F03A8374"
+          ],
+          "9": [
+            "222EA680CBFB60E6",
+            "22B4AC80CBFB40E6",
+            "2220A6803BFB60E6",
+            "22BAAC803BFB40E6"
+          ],
+          "10": [
+            "65AD09A0222EA680",
+            "CD8DE9C022B4AC80",
+            "65AD09A02220A680",
+            "CD8DE9C022BAAC80"
+          ],
+          "11": [
+            "BC11024D65AD09A0",
+            "068EAB4FCD8DE9C0",
+            "B411024D65AD09A0",
+            "0E8EAB4FCD8DE9C0"
+          ],
+          "12": [
+            "0BAE922CBC11024D",
+            "FF39D1E8068EAB4F",
+            "0BAE922CB411024D",
+            "FF39D1E80E8EAB4F"
+          ],
+          "13": [
+            "921372FA0BAE922C",
+            "A771155EFF39D1E8",
+            "921372FA0BAE922C",
+            "A771155EFF39D1E8"
+          ],
+          "14": [
+            "F365F8D0921372FA",
+            "7D4F02DDA771155E",
+            "F365F8D0921372FA",
+            "7D4F02DDA771155E"
+          ],
+          "15": [
+            "467AEA0FF365F8D0",
+            "363330657D4F02DD",
+            "447AEA0FF365F8D0",
+            "343330657D4F02DD"
+          ],
+          "16": [
+            "CEB340A5467AEA0F",
+            "2FC71A5936333065",
+            "CEB340A5447AEA0F",
+            "2FC71A5934333065"
+          ],
+          "17": [
+            "ABDBFFB8CEB340A5",
+            "D8BC62A12FC71A59",
+            "ABDBFFBACEB340A5",
+            "D8BC62A32FC71A59"
+          ],
+          "18": [
+            "2C139B6EABDBFFB8",
+            "2B447FB6D8BC62A1",
+            "2C339B6EABDBFFBA",
+            "2B647FB6D8BC62A3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "endpoint_only_distinguisher",
+      "key_mode": "entry",
+      "data_scope": "endpoints",
+      "status": "unknown",
+      "seconds": 90.1008021000307,
+      "timeout_ms": 90000,
+      "reason_unknown": "timeout"
+    }
+  ],
+  "warning": "UNSAT fixed characteristic does not exclude other trails with same endpoints. SAT is existence only. Original truncated activity is checked separately; it is not assumed to be the exact middle trail."
+}

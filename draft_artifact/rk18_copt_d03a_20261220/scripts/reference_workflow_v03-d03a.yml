@@ -1,0 +1,37 @@
+name: D-03-A original standalone 18-round audit
+on:
+  push:
+    branches: [research/v03-d03a-original18-20261124]
+    paths: ['.github/workflows/v03-d03a-original18.yml', 'support/chapter04_rectangle_attack/scripts/d03a_original18.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install z3-solver
+      - name: Cipher known-answer self-test
+        run: python support/chapter04_rectangle_attack/vendor/enc.py
+      - name: D-03-A independent 18-round related-key audit
+        run: |
+          OUTDIR="support/chapter04_rectangle_attack/artifacts/rk/v03_d03a_20261124/run-${GITHUB_RUN_ID}"
+          python -B support/chapter04_rectangle_attack/scripts/d03a_original18.py --out "$OUTDIR/result.json" --timeout-ms 30000 --full-timeout-ms 90000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d03a-original18-${{ github.run_id }}
+          path: support/chapter04_rectangle_attack/artifacts/rk/v03_d03a_20261124/
+      - name: Archive evidence
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "support/chapter04_rectangle_attack/artifacts/rk/v03_d03a_20261124/run-${GITHUB_RUN_ID}/"
+          git commit -m "Archive D-03-A independent 18-round SAT audit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
