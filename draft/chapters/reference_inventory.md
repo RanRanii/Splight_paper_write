@@ -1,4 +1,4 @@
-# 论文参考文献清单与材料状态
+﻿# 论文参考文献清单与材料状态
 
 更新日期：2026-12-18（Asia/Shanghai）。本文件是文献管理清单，不作为论文章节，不纳入最终正文编号。
 
@@ -53,7 +53,7 @@
 | `HadipourNagelerEichlseder2022Feistel` | Throwing Boomerangs into Feistel Structures: Application to CLEFIA, WARP, LBlock, LBlock-s and TWINE（2022） | [P10][P10] | [P10 简读](../literature/notes/paper_introductions.md) | 2.1／3 Feistel 搜索 |
 | `LallemandMinierRouquette2022WARP` | Automatic Search of Rectangle Attacks on Feistel Ciphers: Application to WARP（2022） | [P11][P11] | [P11 简读](../literature/notes/paper_introductions.md) | 2.1／3 Feistel 搜索 |
 | `DerbezEtAl2022AES` | Revisiting Related-Key Boomerang Attacks on AES Using Computer-Aided Tool（2022） | [P13][P13] | [P13 简读](../literature/notes/paper_introductions.md) | 2.1／3 相关密钥建模 |
-| `BariantLeurent2023Truncated` | Truncated Boomerang Attacks and Application to AES-Based Ciphers（2023） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
+| `BariantLeurent2023Truncated` | Truncated Boomerang Attacks and Application to AES-Based Ciphers（2023） | [在线检索核实，未存本地 PDF] | [简读见下] | 2.1／3 截断搜索 |
 | `ZengTanXu2025Improved` | Improved Search of Boomerang Distinguishers for Generalized Feistel and Application to WARP（2025） | [P16][P16] | [P16 简读](../literature/notes/paper_introductions.md) | 2.1／3 搜索改进 |
 | `WuEtAl2026Lilliput` | Improved Search Models of Boomerang Distinguishers and Application to LILLIPUT（2026） | [P19][P19] | [P19 简读](../literature/notes/paper_introductions.md) | 2.1／3 搜索模型 |
 | `LiuSasaki2019Gift` | Related-Key Boomerang Attacks on GIFT with Automated Trail Search Including BCT Effect（2019） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
@@ -66,6 +66,8 @@
 | `Selcuk2008SuccessProbability` | On Probability of Success in Linear and Differential Cryptanalysis（2008） | 本轮未定位 | 未定位独立简读 | 2.1／4 恢复与成功率 |
 | `LiEtAl2026ESFRectangle` | 19 轮 ESF 算法的相关密钥 Rectangle 攻击（2026） | [本项目 PDF](../../other_docs/2026-19%20轮%20ESF%20算法的相关密钥%20Rectangle%20攻击.pdf) | 已有攻击材料引用，未定位独立简读 | 2.1／4 攻击流程案例 |
 | `BelliniRachidiTiwari2026CLAASPMp` | CLAASP-MP: An Automated MILP Framework for Monomial Prediction（2026，ePrint 2026/735） | [在线全文](https://opencryptology.org/2026/735.pdf)，未保存本地副本 | 见下方查阅记录 | 第 1 章 Splight 外部安全分析，已引用 |
+
+Bariant–Leurent 2023 截断飞去来器简读（2026-12-20，在线检索核实，未保存本地 PDF）：作者为 Augustin Bariant、Gaëtan Leurent，EUROCRYPT 2023。论文提出截断飞去来器（truncated boomerang）攻击，以截断差分集合取代精确差分，在明文端与密文端各构造明文结构、密文结构成批生成候选四元组，并以 MILP 统一建模截断差分传播与密钥恢复阶段；方法应用于 6 轮 AES，以及 Kiasu-BC 的 8 轮攻击，将后者的时间复杂度由既有结果约 $2^{103}$ 降至约 $2^{83}$。引言仅引用其截断搜索范式，不将其写成与本文 Splight 相同的算法结构或数值结果。
 
 CLAASP-MP 查阅记录（2026-12-18）：作者为 Emanuele Bellini、Mohamed Rachidi、Sharwan K. Tiwari；书目信息见 [ePrint 条目](https://eprint.iacr.org/2026/735)及[全文入口](https://opencryptology.org/2026/735)。全文第 4.1 节表 2 报告 Splight 的 10 轮和 11 轮积分区分器，输入立方体维数分别为 52 和 63。引言据此介绍外部积分分析，不将其写成飞去来器或密钥恢复结果，也不将不同密钥环境和攻击类型的轮数直接排序。当前按预印本引用，不推定已正式发表。
 
