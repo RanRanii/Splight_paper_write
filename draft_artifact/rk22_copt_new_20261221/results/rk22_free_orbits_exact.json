@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T12:28:17.538227+00:00",
+    "cipher": "Splight",
+    "attack_rounds": "2+18+2=22",
+    "setting": "RK (COPT-new path, free zero-difference orbits F_1, F_2, F_3)",
+    "cipher_source": "builtin_fallback (matching enc.py)",
+    "round_constant_convention": "c_i = i mod 32 (i=0..21)",
+    "seed": 20261222
+  },
+  "enc_test_vector": {
+    "status": "PASS",
+    "ciphertext": "1A6CC67730856F30"
+  },
+  "orbit_layout_and_simulators": {
+    "status": "PASS",
+    "orbit_invariant": "(r + b + j) mod 4 (round key RK_i lies at state i+1, b=0)",
+    "targets_by_orbit": {
+      "F_0": {
+        "b": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "f": [
+          [
+            20,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            21,
+            6
+          ]
+        ],
+        "all": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            21,
+            6
+          ]
+        ]
+      },
+      "F_1": {
+        "b": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "f": [
+          [
+            20,
+            0
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            21,
+            7
+          ]
+        ],
+        "all": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            21,
+            7
+          ]
+        ]
+      },
+      "F_2": {
+        "b": [],
+        "f": [
+          [
+            21,
+            0
+          ],
+          [
+            21,
+            4
+          ]
+        ],
+        "all": [
+          [
+            21,
+            0
+          ],
+          [
+            21,
+            4
+          ]
+        ]
+      },
+      "F_3": {
+        "b": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "f": [
+          [
+            20,
+            2
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "all": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            21,
+            1
+          ]
+        ]
+      }
+    },
+    "free_orbit_joint_bits_nominal": 44,
+    "free_orbit_ct_bits_nominal": 28
+  },
+  "F_1_exact": {
+    "status": "PASS",
+    "orbit": "F_1",
+    "state_bits": 32,
+    "joint_targets": [
+      "RK_0[0]",
+      "RK_0[4]",
+      "RK_20[0]",
+      "RK_21[3]",
+      "RK_21[7]"
+    ],
+    "ct_targets": [
+      "RK_20[0]",
+      "RK_21[3]",
+      "RK_21[7]"
+    ],
+    "joint_image_exact": 1048576,
+    "log2_joint_image": 20,
+    "joint_preimage_min": 4096,
+    "joint_preimage_max": 4096,
+    "ct_image_exact": 4096,
+    "log2_ct_image": 12,
+    "ct_preimage_min": 1048576,
+    "ct_preimage_max": 1048576,
+    "closed_form_proof": {
+      "RK_0[0]": "S(x0 ^ x3 ^ x5 ^ x7) ^ S(x0 ^ x5) ^ x4 ^ x6  (x3 unique in single S-box -> bijective)",
+      "RK_0[4]": "S(x1 ^ x2 ^ x4 ^ x6 ^ 0x9) ^ S(x1 ^ x4 ^ 0x4) ^ x5 ^ x7  (x2 unique in single S-box -> bijective)",
+      "ct_coordinates": "x0=RK_21[3], x1=RK_21[7], x6=RK_20[0] (independent coordinates of bijective st22)"
+    },
+    "closed_form_trials_vs_inv_step": 1000,
+    "bijection_slices_verified": 200
+  },
+  "F_2_exact": {
+    "status": "PASS",
+    "orbit": "F_2",
+    "state_bits": 32,
+    "joint_targets": [
+      "RK_21[0]",
+      "RK_21[4]"
+    ],
+    "ct_targets": [
+      "RK_21[0]",
+      "RK_21[4]"
+    ],
+    "joint_image_exact": 256,
+    "log2_joint_image": 8,
+    "joint_preimage_min": 16777216,
+    "joint_preimage_max": 16777216,
+    "ct_image_exact": 256,
+    "log2_ct_image": 8,
+    "ct_preimage_min": 16777216,
+    "ct_preimage_max": 16777216,
+    "closed_form_proof": "x0=RK_21[0], x1=RK_21[4] are independent coordinates of bijective st22; no RK_0/RK_1/RK_20 targets."
+  },
+  "F_3_exact": {
+    "status": "PASS",
+    "orbit": "F_3",
+    "state_bits": 32,
+    "joint_targets": [
+      "RK_0[2]",
+      "RK_0[6]",
+      "RK_20[2]",
+      "RK_21[1]"
+    ],
+    "ct_targets": [
+      "RK_20[2]",
+      "RK_21[1]"
+    ],
+    "total_states_counted": 4294967296,
+    "elapsed_seconds": 0.545,
+    "slice_2p16_bruteforce_vs_fwht_match": true,
+    "joint_image_exact": 65536,
+    "joint_image_full_capacity": 65536,
+    "joint_strictly_surjective": true,
+    "log2_joint_image": 16.0,
+    "joint_preimage_min": 63248,
+    "joint_preimage_max": 67776,
+    "joint_preimage_mean": 65536.0,
+    "joint_preimage_std": 481.61,
+    "joint_preimage_min_example": {
+      "RK_21[1]": "9",
+      "RK_20[2]": "C",
+      "RK_0[2]": "F",
+      "RK_0[6]": "3",
+      "preimages": 63248
+    },
+    "joint_preimage_max_example": {
+      "RK_21[1]": "9",
+      "RK_20[2]": "C",
+      "RK_0[2]": "9",
+      "RK_0[6]": "8",
+      "preimages": 67776
+    },
+    "ct_image_exact": 256,
+    "log2_ct_image": 8,
+    "ct_preimage_min": 16777216,
+    "ct_preimage_max": 16777216,
+    "non_uniform_preimage_note": "F_3 is strictly surjective (65,536/65,536), so N_G attains 2^58 exactly; its preimage counts are NOT uniform across targets, ranging in [63248, 67776] around mean 65536.0 (std=481.61)."
+  },
+  "combined_with_F0": {
+    "status": "PASS",
+    "f0_json_path": "E:\\Codex_project\\Splight_研究辅助\\Splight_paper_write\\draft_artifact\\rk22_copt_new_20261221\\results\\f0_exact_count.json",
+    "old_summary_best_pair_by_domain_size": {
+      "delta_k_f0_hex": "02002202",
+      "nabla_k_f0_hex": "48A2E10C",
+      "omega_k_f0": 16384,
+      "log2_omega_k_f0": 14.0,
+      "log2_omega_k_full": 110.0,
+      "n_g_f0": 16384,
+      "log2_n_g_upper_bound_full": 58.0,
+      "n_gamma_f_f0": 1536,
+      "log2_n_gamma_f_upper_bound_full": 38.584963
+    },
+    "old_summary_caveat": "Original f0_exact_count.json summary picked the first pair tied on omega_k_f0=16384 (N_Gamma_f(F_0)=1536), NOT the minimum N_Gamma_f(F_0).",
+    "corrected_best_pair_by_ciphertext_projection": {
+      "delta_k_f0_hex": "02008202",
+      "nabla_k_f0_hex": "48A2410C",
+      "tied_optimal_pairs_count": 8,
+      "omega_k_f0": 16384,
+      "n_g_f0": 16384,
+      "n_gamma_f_f0": 768,
+      "omega_k_full_exact": "2^110",
+      "n_g_full_exact": "2^58",
+      "n_gamma_f_full_exact": "768 * 2^28 = 3 * 2^36",
+      "log2_n_gamma_f_full_exact": 37.584963
+    },
+    "free_orbit_exact_multipliers": {
+      "joint_multiplier_exact": "2^20 * 2^8 * 2^16 = 2^44 (17592186044416)",
+      "ct_multiplier_exact": "2^12 * 2^8 * 2^8 = 2^28 (268435456)"
+    },
+    "full_master_key_preimage_size_K_g": {
+      "min_exact": 4346369464598528,
+      "max_exact": 4657531255259136,
+      "mean_exact": 4503599627370496,
+      "log2_min": 51.948732,
+      "log2_max": 52.048487,
+      "log2_mean": 52.0,
+      "strictly_uniform": false,
+      "implication": "Proves non-uniformity of |K(g)| across G (originating from F_3); all values stay tightly within [2^51.9487, 2^52.0485] around mean 2^52."
+    }
+  }
+}

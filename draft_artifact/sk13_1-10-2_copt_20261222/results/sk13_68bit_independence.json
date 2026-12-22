@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T11:58:30.813510+00:00",
+    "cipher": "Splight",
+    "attack_rounds": "1+10+2=13",
+    "setting": "SK (68-bit subkey: Q_0[0,1,2,3,6], Q_11[0,2,3,6], Q_12[0..7])",
+    "cipher_source": "builtin_fallback (matching enc.py)",
+    "round_constant_convention": "c_i = i mod 32 (i=0..12)",
+    "seed": 20261222
+  },
+  "variable_partition": {
+    "status": "PASS",
+    "free_eq_nibbles": [
+      "Q11[1]",
+      "Q10[2]",
+      "Q10[3]",
+      "Q10[4]",
+      "Q11[7]",
+      "Q10[0]",
+      "Q11[4]",
+      "Q10[5]"
+    ],
+    "solved_nibbles": [
+      "Q9[3]",
+      "Q9[4]",
+      "Q9[5]",
+      "Q9[1]",
+      "Q9[6]"
+    ],
+    "unused_nibbles": [
+      "Q11[5]",
+      "Q10[6]",
+      "Q9[7]",
+      "Q10[7]",
+      "Q9[0]",
+      "Q10[1]",
+      "Q9[2]"
+    ],
+    "bit_accounting": {
+      "target_subkey_bits": 68,
+      "free_eq_bits": 32,
+      "solved_bits": 20,
+      "unused_bits": 28,
+      "total_preimage_bits_per_candidate": 60
+    }
+  },
+  "closed_form_proof_and_checks": {
+    "status": "PASS",
+    "constants_in_eq3": {
+      "c12[6]": "0",
+      "c11[7]": "B",
+      "c8[6]": "0",
+      "c7[7]": "7",
+      "c4[6]": "0",
+      "c11[7]^c7[7]": "C",
+      "c12[6]^c8[6]^c4[6]": "0"
+    },
+    "support_independence_random_trials": 50,
+    "forward_closed_form_trials": 5000,
+    "direct_inversion_trials": 2000,
+    "exhaustive_factor_counts": {
+      "eq0_Q0[0]_preimages_per_(Q12[0],Q0[0])": 256,
+      "eq1_Q0[1]_preimages_per_(Q12[1],Q11[2],Q0[1])": 16,
+      "eq2_Q0[2]_preimages_per_(Q12[2],Q11[3],Q0[2])": 16,
+      "eq3_Q0[6]_preimages_per_(Q12[6],Q0[6])": 256,
+      "eq4_Q0[3]_preimages_per_(Q12[3],Q0[3])": 256,
+      "unused_7_nibbles_multiplier": 268435456,
+      "exact_product_preimages_per_68bit_g": "2^8 * 2^4 * 2^4 * 2^8 * 2^8 * 2^28 = 2^60"
+    },
+    "closed_form_equations": {
+      "Q0[0]": "Q12[0] ^ Q11[1] ^ Q10[2] ^ S(Q9[3])",
+      "Q0[1]": "Q12[1] ^ Q11[2] ^ S(Q10[3] ^ Q9[4])",
+      "Q0[2]": "Q12[2] ^ S(Q11[3]) ^ S(Q11[3] ^ Q10[4]) ^ S(Q11[3] ^ Q9[5])",
+      "Q0[6]": "Q12[6] ^ S(Q11[7]) ^ S(Q11[7] ^ Q10[0] ^ B) ^ S(Q11[7] ^ Q9[1] ^ C) ^ 0",
+      "Q0[3]": "Q12[3] ^ Q11[4] ^ Q10[5] ^ Q9[6]"
+    },
+    "recovery_complexity_implication": {
+      "realizable_key_space_N_G": "2^68 (exact, zero algebraic bridges)",
+      "preimage_size_every_g": "2^60 (exact uniform for ALL g in {0,1}^68)",
+      "naive_ciphertext_grouping_enumeration": "F_keep * 2^80 (requires h > 20 to stay below 2^128)",
+      "optimized_direct_inversion_enumeration": "R_h * 2^60 = 2^(128-h) (strictly < 2^128 for any h >= 1)"
+    }
+  },
+  "slice_equivalence_check": {
+    "status": "PASS",
+    "bruteforce_space": 4096,
+    "matched_solutions_bruteforce": 256,
+    "matched_solutions_direct": 256,
+    "exact_set_equality": true,
+    "recovered_master_key_forward_check": "PASS"
+  }
+}

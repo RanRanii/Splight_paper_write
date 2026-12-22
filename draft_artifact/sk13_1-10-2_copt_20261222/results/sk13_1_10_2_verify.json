@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T11:53:15.985060+00:00",
+    "cipher": "Splight",
+    "attack_rounds": "1+10+2=13",
+    "setting": "SK (single-key, preguess m_b=20 bits)",
+    "cipher_source": "builtin_fallback (matching enc.py)",
+    "round_constant_convention": "c_i = i mod 32 (i=0..12)",
+    "seed": 20261222
+  },
+  "enc_test_vector": {
+    "status": "PASS",
+    "ciphertext": "1A6CC67730856F30"
+  },
+  "distinguisher_json_check": {
+    "status": "SKIPPED",
+    "reason": "3-4-3_636.json not provided or not found"
+  },
+  "mask_and_positions": {
+    "status": "PASS",
+    "alpha": "2000000022020200",
+    "delta": "0020020000002000",
+    "dXl0": "22020200",
+    "dXr0_mask": "****00*0",
+    "dXl13_mask": "********",
+    "dXr13_mask": "**20*0*0",
+    "r_b_bits": 20,
+    "r_f_bits": 48,
+    "I_0": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "I_11": [
+      0,
+      2,
+      3,
+      6
+    ],
+    "I_12": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "m_b_bits": 20,
+    "m_f_bits": 48,
+    "total_subkey_bits": 68,
+    "tau0_target_hex": "00200",
+    "pi_f_target_hex": "2000",
+    "auto_zero_round_0": [
+      4,
+      5,
+      7
+    ],
+    "auto_zero_round_11": [
+      1,
+      4,
+      5,
+      7
+    ],
+    "round_0_sbox_per_record": 5
+  },
+  "tau0_bijection_check": {
+    "status": "PASS",
+    "structure_size": 1048576,
+    "true_g0_unique_tags": 1048576,
+    "wrong_g0_unique_tags": 1048576,
+    "exact_alpha_pairs_verified": 2000,
+    "mismatched_pairs_rejected": 500,
+    "sample_master_key": "F626F4C35A5F721D37535FA832001033",
+    "sample_g0_true": "3840E"
+  },
+  "extension_replay_and_key_recovery": {
+    "status": "PASS",
+    "scope_note": "Boundary-exact quartet replay covers extension rounds 0 and 11-12 under a real 13-round master key schedule; it does NOT constitute a full 10-round core return witness.",
+    "trials_passed": 10,
+    "sample_trial": {
+      "master_key": "045BD7DE9A4C4F018B4FC286D6AFEB5D",
+      "g0_true_hex": "DF01B",
+      "g11_true_hex": "2F95",
+      "g12_true_hex": "107C2C69",
+      "P_a": "E5B62A60F524011E",
+      "P_b": "C7B42860FFCE01FE",
+      "P_c": "63C67BD9B2348457",
+      "P_d": "41C479D9B89F84F7",
+      "X13_a": "E641AE5CEAAC2645",
+      "X13_b": "7416425992793A08",
+      "X13_c": "A4778223518C46C5",
+      "X13_d": "E74FA92310598A68",
+      "surviving_g12_count": 4,
+      "surviving_g11_g12_count": 16,
+      "recovered_master_key_match": true
+    }
+  },
+  "empirical_filter_sanity": {
+    "samples": 20000,
+    "single_edge_r12_ddt_pass_count": 13,
+    "single_edge_r12_ddt_pass_rate": 0.00065,
+    "dual_edge_r12_g12_survive_count": 0,
+    "dual_edge_r12_r11_survive_count": 0,
+    "reference_note": "Splight S-box DDT nonzero fractions: (96/240)^8 = 0.4^8 ≈ 0.000655 (dx != 0), (97/256)^8 ≈ 0.000425 (uniform dx, dy). Dual-edge expected surviving (g11, g12) per masked quartet is 2^(48-96) = 2^-48."
+  }
+}

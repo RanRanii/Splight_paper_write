@@ -1,0 +1,340 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T12:32:32.043233+00:00",
+    "cipher": "Splight",
+    "attack": "RK 22-round (2+18+2) Rectangle (COPT-new) + RK 20-round (2+18+0) orbit check",
+    "alpha_hex": "0000000002000000",
+    "delta_hex": "0020000000000002",
+    "delta_kappa_hex": "00000020000002000000200000020000",
+    "nabla_kappa_hex": "00C0004000000C004000800000020006",
+    "delta_k_opt_hex": "00002000000000000080002000000200",
+    "nabla_k_opt_hex": "40008000000A00020040001000000C00",
+    "seed": 20261222,
+    "round_constant_convention": "c_i = i mod 32 (rc_start=0)",
+    "elapsed_seconds": 8.728
+  },
+  "orbit_and_128bit_key_diff_witness": {
+    "orbit_step_inv_equivalence": "PASS",
+    "phi2_optimal_pair_witness": {
+      "K_a": "6FCA0D563434386415B34B041BB1D17C",
+      "K_b": "6FCA2D563434386415334B241BB1D37C",
+      "K_c": "2FCA8D56343E386615F34B141BB1DD7C",
+      "K_d": "2FCAAD56343E386615734B341BB1DF7C",
+      "dRK0_ab": "00020000",
+      "dRK1_ab": "00000020",
+      "Phi2_ab": "00000020000002000000200000020000",
+      "Phi2_ac": "00C0004000000C004000800000020006",
+      "note": "Witness satisfies Phi_2 -> (Delta kappa, Nabla kappa) and RK_0/RK_1 diffs; full 18r core key-schedule conditions on rounds 2..19 are checked by count_f0_copt_rk22.py with copt_new_8-2-8.json."
+    },
+    "valid_k0_r1_pos3_values": [
+      4,
+      6,
+      12,
+      14
+    ],
+    "valid_k0_r1_pos7_values": [
+      2,
+      4
+    ],
+    "ddt_dx2_xor_8_eta2_candidates": [
+      "A",
+      "E",
+      "0",
+      "6"
+    ],
+    "status": "PASS"
+  },
+  "free_orbits_and_rk20_assignment": {
+    "rk22_orbit_assignment": {
+      "F0": {
+        "b": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "f": [
+          [
+            20,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            21,
+            6
+          ]
+        ],
+        "all_bits": 28,
+        "f_bits": 12
+      },
+      "F1": {
+        "b": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "f": [
+          [
+            20,
+            0
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            21,
+            7
+          ]
+        ],
+        "all_bits": 20,
+        "f_bits": 12
+      },
+      "F2": {
+        "b": [],
+        "f": [
+          [
+            21,
+            0
+          ],
+          [
+            21,
+            4
+          ]
+        ],
+        "all_bits": 8,
+        "f_bits": 8
+      },
+      "F3": {
+        "b": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "f": [
+          [
+            20,
+            2
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "all_bits": 16,
+        "f_bits": 8
+      }
+    },
+    "rk20_2_18_0_orbit_assignment": {
+      "F0": {
+        "b": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "b_bits": 16
+      },
+      "F1": {
+        "b": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "b_bits": 8
+      },
+      "F2": {
+        "b": [],
+        "b_bits": 0
+      },
+      "F3": {
+        "b": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "b_bits": 8
+      }
+    },
+    "rk20_correction_note": "In RK20 (2+18+0), (0,2) and (0,6) belong to F3 (not F2); F2 has no plaintext-side positions. Total upper bound remains 2^14 * 2^8 * 2^8 = 2^30.",
+    "exact_ciphertext_side_images": {
+      "F1_f": 4096,
+      "F2_f": 256,
+      "F3_f": 256,
+      "free_orbit_product_exact": 268435456,
+      "optimal_pair_exact_N_Gamma_f": 206158430208,
+      "log2_optimal_pair_exact_N_Gamma_f": 37.584963
+    },
+    "exact_joint_F2_image": 256,
+    "exact_joint_F3_pairs_hit_256_of_256": 256,
+    "empirical_joint_F1_slices": [
+      {
+        "rk0_0_4": "00",
+        "hit": 4096,
+        "total": 4096
+      },
+      {
+        "rk0_0_4": "12",
+        "hit": 4096,
+        "total": 4096
+      },
+      {
+        "rk0_0_4": "5A",
+        "hit": 4096,
+        "total": 4096
+      },
+      {
+        "rk0_0_4": "FF",
+        "hit": 4096,
+        "total": 4096
+      },
+      {
+        "rk0_0_4": "39",
+        "hit": 4096,
+        "total": 4096
+      },
+      {
+        "rk0_0_4": "84",
+        "hit": 4096,
+        "total": 4096
+      },
+      {
+        "rk0_0_4": "C7",
+        "hit": 4096,
+        "total": 4096
+      },
+      {
+        "rk0_0_4": "2E",
+        "hit": 4096,
+        "total": 4096
+      }
+    ],
+    "joint_F1_scope_note": "Empirical sampling over 8 fixed RK_0 slices (not an exhaustive 256-slice proof).",
+    "status": "PASS"
+  },
+  "round_checks_sboxes_and_sig64": {
+    "sbox_counts": {
+      "round21_4track": 60,
+      "round20_4track": 28,
+      "round0_4track": 56,
+      "round1_4track": 24,
+      "single_record_sig64": 22,
+      "inner_positions": {
+        "I21": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "I20": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "I0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "I1": [
+          1,
+          2,
+          5,
+          6
+        ]
+      }
+    },
+    "sig64_bijection_trials": 5004,
+    "sig64_iff_trials_with_eta2": 400,
+    "count_equivalence_quartets": 52,
+    "count_equivalence_keys": 6,
+    "count_opt_equals_count_base": true,
+    "count_opt_base_scope_note": "Extension-layer equivalence test: rounds 0..1 come from real Phi_2 witnesses under (DK_OPT, NK_OPT); rounds 20..21 enforce NRK20=00020000 and independent eta_2_ac, eta_2_bd in {0,6,A,E} (rounds 2..19 core compatibility is verified separately with copt_new_8-2-8.json in count_f0_copt_rk22.py).",
+    "status": "PASS"
+  },
+  "f0_json_tiebreak_check": {
+    "checked": true,
+    "total_pairs": 32,
+    "original_summary_best_pair": {
+      "delta_k_f0_hex": "02002202",
+      "nabla_k_f0_hex": "48A2E10C",
+      "omega_k_f0": 16384,
+      "log2_omega_k_f0": 14.0,
+      "log2_omega_k_full": 110.0,
+      "n_g_f0": 16384,
+      "log2_n_g_upper_bound_full": 58.0,
+      "n_gamma_f_f0": 1536,
+      "log2_n_gamma_f_upper_bound_full": 38.584963
+    },
+    "tiebreak_by_domain_only": {
+      "delta_k_f0_hex": "02002202",
+      "nabla_k_f0_hex": "48A2E10C",
+      "n_gamma_f_f0": 1536
+    },
+    "optimal_by_domain_then_ct_projection": {
+      "delta_k_f0_hex": "02008202",
+      "nabla_k_f0_hex": "48A2410C",
+      "omega_k_f0": 16384,
+      "n_gamma_f_f0": 768,
+      "log2_n_gamma_f_upper_bound_full": 37.584963
+    },
+    "note": "Original summary picked first tied pair (1536); optimal ciphertext-side projection pair has N_Gamma_f(F0)=768 (log2 N_Gamma_f = 37.584963)."
+  }
+}

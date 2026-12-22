@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T12:07:30.992473+00:00",
+    "cipher": "Splight",
+    "attack_rounds": "2+18+2=22",
+    "setting": "RK (COPT-new path, optimal F_0 pair 02008202 / 48A2410C)",
+    "cipher_source": "builtin_fallback (matching enc.py)",
+    "round_constant_convention": "c_i = i mod 32 (i=0..21)",
+    "seed": 20261222
+  },
+  "enc_test_vector": {
+    "status": "PASS",
+    "ciphertext": "1A6CC67730856F30"
+  },
+  "rk_json_check": {
+    "status": "SKIPPED",
+    "reason": "copt_new_8-2-8.json not provided"
+  },
+  "orbit_diff_alignment": {
+    "status": "PASS",
+    "delta_k_hex": "00002000000000000080002000000200",
+    "nabla_k_hex": "40008000000A00020040001000000C00",
+    "delta_k_f0_hex": "02008202",
+    "nabla_k_f0_hex": "48A2410C",
+    "delta_kappa_hex": "00000020000002000000200000020000",
+    "nabla_kappa_hex": "00C0004000000C004000800000020006",
+    "f0_positions_round_0": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "f0_positions_round_2": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "drk0_from_opt_diff": "00020000",
+    "eta2_allowed_hex": [
+      "0",
+      "6",
+      "A",
+      "E"
+    ],
+    "rk_json_diff_note": "Interior core round RK diffs (rounds 2..16) are not parsed or asserted here."
+  },
+  "four_key_witness_summary": {
+    "status": "PASS",
+    "witnesses_found": 8,
+    "eta2_values_observed_hex": [
+      "0",
+      "6",
+      "A",
+      "E"
+    ],
+    "distinct_eta2_ac_vs_bd_observed": false,
+    "scope_note": "Witnesses satisfy full 128-bit Phi_2 -> (Delta kappa, Nabla kappa), dRK_0/1, nRK_17[2,6]=(8,0), nRK_20, and nRK_21=(0,0,eta_2,0..0) under DK_OPT/NK_OPT. Interior core round RK diffs (rounds 2..16) are not asserted against copt_new_8-2-8.json."
+  },
+  "sample_witnesses": [
+    {
+      "K_a": "F5558F26ACB635FBE0DF08605D50A6D8",
+      "K_b": "F555AF26ACB635FBE05F08405D50A4D8",
+      "K_c": "B5550F26ACBC35F9E09F08705D50AAD8",
+      "K_d": "B5552F26ACBC35F9E01F08505D50A8D8",
+      "eta2_ac": "6",
+      "eta2_bd": "6",
+      "rks_a_ab_diffs": [
+        "00020000",
+        "00000020",
+        "0000000E",
+        "00E000D0"
+      ],
+      "rks_ac_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00600000"
+      ],
+      "rks_bd_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00600000"
+      ]
+    },
+    {
+      "K_a": "38334BDE043A8EB108B3597BC1A056D9",
+      "K_b": "38336BDE043A8EB10833595BC1A054D9",
+      "K_c": "7833CBDE04308EB308F3596BC1A05AD9",
+      "K_d": "7833EBDE04308EB30873594BC1A058D9",
+      "eta2_ac": "6",
+      "eta2_bd": "6",
+      "rks_a_ab_diffs": [
+        "00020000",
+        "00000020",
+        "0000000E",
+        "00E000D0"
+      ],
+      "rks_ac_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00600000"
+      ],
+      "rks_bd_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00600000"
+      ]
+    },
+    {
+      "K_a": "5D1B775988BB51A1C658A8C849CD03F4",
+      "K_b": "5D1B575988BB51A1C6D8A8E849CD01F4",
+      "K_c": "1D1BF75988B151A3C618A8D849CD0FF4",
+      "K_d": "1D1BD75988B151A3C698A8F849CD0DF4",
+      "eta2_ac": "0",
+      "eta2_bd": "0",
+      "rks_a_ab_diffs": [
+        "00020000",
+        "00000020",
+        "0000000E",
+        "00E000E0"
+      ],
+      "rks_ac_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00000000"
+      ],
+      "rks_bd_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00000000"
+      ]
+    },
+    {
+      "K_a": "FFCB14D1FF15C72BB61FB756B3A34CF4",
+      "K_b": "FFCB34D1FF15C72BB69FB776B3A34EF4",
+      "K_c": "BFCB94D1FF1FC729B65FB746B3A340F4",
+      "K_d": "BFCBB4D1FF1FC729B6DFB766B3A342F4",
+      "eta2_ac": "0",
+      "eta2_bd": "0",
+      "rks_a_ab_diffs": [
+        "00020000",
+        "00000020",
+        "0000000E",
+        "00E000E0"
+      ],
+      "rks_ac_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00000000"
+      ],
+      "rks_bd_diffs": [
+        "00020006",
+        "00C00040",
+        "00020000",
+        "00000000"
+      ]
+    }
+  ],
+  "masks_and_sbox_counts": {
+    "status": "PASS",
+    "dXl0_mask": "00*000*0",
+    "dXr0_mask": "*0***0**",
+    "nXl22_mask": "***0****",
+    "nXr22_mask": "**0002*0",
+    "r_b_bits": 32,
+    "r_f_bits": 40,
+    "pi_f_target_hex": "000020",
+    "I_0": [
+      0,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "I_1": [
+      2,
+      6
+    ],
+    "I_20": [
+      0,
+      2,
+      3
+    ],
+    "I_21": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "nibbles_per_track": 18,
+    "explicit_4track_bits": 288,
+    "sbox_counts_4track_full": {
+      "r21": 60,
+      "r20": 28,
+      "r0": 56,
+      "r1": 24
+    },
+    "sbox_count_per_record_signature": 22,
+    "xr21_nibbles_needed_by_r20": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "signature_bijection_and_equivalence": {
+    "status": "PASS",
+    "beta_hex": "0000200020000000",
+    "bijection_encode_decode_trials": 5000,
+    "bijection_decode_encode_trials": 5000,
+    "positive_delta_pairs_verified": 1000,
+    "negative_pif_masked_pairs_verified": 1000,
+    "adversarial_r21_matched_pairs_verified": 500,
+    "adversarial_r21_matched_rejected_at_r20": 500
+  },
+  "count_opt_eq_base_mini_test": {
+    "status": "PASS",
+    "pool_size": 12,
+    "gamma_f_groups": 8,
+    "dataset_quartets": 52,
+    "exact_count_equality": true,
+    "nonzero_candidates": 4,
+    "total_accepted_pairs": 12
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T12:32:29.301458+00:00",
+    "cipher": "Splight",
+    "attack": "SK 13-round (1+10+2) Rectangle with 20-bit plaintext pre-guessing",
+    "alpha_hex": "2000000022020200",
+    "delta_hex": "0020020000002000",
+    "seed": 20261222,
+    "round_constant_convention": "c_i = i mod 32 (rc_start=0)",
+    "elapsed_seconds": 2.528
+  },
+  "primitives_and_witnesses": {
+    "enc_py_selftest": "PASS",
+    "enc_dec_13r_roundtrip_50": "PASS",
+    "copt_343_upper_witness": "PASS",
+    "copt_343_lower_witness": "PASS",
+    "sbox_counts": {
+      "round0_tag_outer_per_record": 5,
+      "round0_inner_deps_for_I0": {
+        "count": 6,
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "round12_per_track": 16,
+      "round12_4track_full_eval": 64,
+      "round11_inner_deps_for_I11": {
+        "count": 6,
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "round11_per_track": 10,
+      "round11_4track_full_eval": 40
+    }
+  },
+  "round0_mask_and_full_tag_bijection": {
+    "full_structure_size": 1048576,
+    "full_structure_tag_bijection_unique": 1048576,
+    "exact_partner_and_iff_trials": 2000,
+    "status": "PASS"
+  },
+  "extension_boundaries_and_recovery": {
+    "boundary_planted_trials": 300,
+    "upper_pair_accept_rate": "300/300",
+    "lower_pair_true_key_hit_rate": "300/300",
+    "lower_pair_candidates_per_valid_quartet": {
+      "min": 1,
+      "max": 1120,
+      "mean": 51.74
+    },
+    "backward_key_recovery_match": "300/300",
+    "single_nibble_wrong_g0_pass_out_of_15": 1,
+    "random_mask_passing_quartet_trials": 3000,
+    "random_quartet_survivors": 0,
+    "expected_survivors_per_random_quartet": "2^-48",
+    "scope_note": "Tests extension layers separately under real 13r key schedules; does not brute-force the 2^-58 10-round core return event.",
+    "status": "PASS"
+  },
+  "key_68bit_independence": {
+    "total_target_nibbles": 17,
+    "total_target_bits": 68,
+    "orbit_decomposition": {
+      "F0": {
+        "nibble_count": 4,
+        "bits": 16,
+        "positions": [
+          [
+            0,
+            3
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            7
+          ]
+        ]
+      },
+      "F1": {
+        "nibble_count": 3,
+        "bits": 12,
+        "positions": [
+          [
+            0,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      "F2": {
+        "nibble_count": 5,
+        "bits": 20,
+        "positions": [
+          [
+            0,
+            1
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            12,
+            5
+          ]
+        ]
+      },
+      "F3": {
+        "nibble_count": 5,
+        "bits": 20,
+        "positions": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            6
+          ]
+        ]
+      }
+    },
+    "fixed_ciphertext_key_sampling_checks": [
+      {
+        "fixed_rk12": "7AD19B4C",
+        "fixed_rk11_I11": {
+          "0": "C",
+          "2": "2",
+          "3": "A",
+          "6": "F"
+        },
+        "rk0_I0_per_nibble_hit_counts": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "rk0_0_1_pair_hit_count": 256
+      },
+      {
+        "fixed_rk12": "B70D1774",
+        "fixed_rk11_I11": {
+          "0": "F",
+          "2": "B",
+          "3": "4",
+          "6": "4"
+        },
+        "rk0_I0_per_nibble_hit_counts": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "rk0_0_1_pair_hit_count": 256
+      },
+      {
+        "fixed_rk12": "5EFCD024",
+        "fixed_rk11_I11": {
+          "0": "0",
+          "2": "4",
+          "3": "A",
+          "6": "2"
+        },
+        "rk0_I0_per_nibble_hit_counts": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "rk0_0_1_pair_hit_count": 256
+      }
+    ],
+    "scope_note": "Each mod-4 orbit holds 32 master-key bits and at most 20 target bits; all tested fixed (RK_11[I_11], RK_12) slices achieve full per-nibble and pair coverage on RK_0[I_0]. Provides structural and empirical evidence against a deterministic bridge (formal SMT UNSAT check optional).",
+    "status": "PASS"
+  }
+}
