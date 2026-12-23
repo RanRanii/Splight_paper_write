@@ -1,17 +1,17 @@
 ﻿# 论文参考文献清单与材料状态
 
-更新日期：2026-12-18（Asia/Shanghai）。本文件是文献管理清单，不作为论文章节，不纳入最终正文编号。
+更新日期：2026-12-23（Asia/Shanghai）。本文件是文献管理清单，不作为论文章节，不纳入最终正文编号。
 
 ## 1. 范围与当前状态
 
-- 统一书目：[references.bib](../literature/references.bib)，当前 32 条，引用键唯一；尚未确定最终数字序号。
+- 统一书目：[references.bib](../literature/references.bib)，当前共 **32 条**，引用键唯一；其中 **23 条** 已在正文 `00`–`05` 章实际引用（暂定首次出现顺序 `[01]–[23]`），另 **9 条** 为库内未引用候选（待第 3 章搜索框架补引与终稿核对后决定保留或裁剪）。
 - 组成：旧稿 27 条，加当前项目已登记的 Rectangle 框架、成功率及 ESF 攻击 4 条，以及引言新增的 CLAASP-MP 1 条。旧条目的历史核验状态与本轮查阅记录分别保留，不将全部书目视为重新核验完成。
-- 32 篇中，17 篇 PDF 已在本项目可用：13 篇已复制到 `draft/literature/papers/`，另 4 篇保留在 `other_docs/`（Yang 2024、LILLIPUT、HALFLOOP、ESF）。CLAASP-MP 已在线查阅全文，尚未保存本地 PDF。
-- 原清单另 14 篇在已检查目录中未定位 PDF；这不等于整个计算机中没有，也不等于必须全部下载或全部引用。
+- 32 篇中，17 篇 PDF 已在本项目可用：13 篇已复制到 `draft/literature/papers/`，另 4 篇保留在 `other_docs/`（Yang 2024、LILLIPUT、HALFLOOP、ESF）。CLAASP-MP 与 Bariant–Leurent 2023 均已在线查阅核实，尚未保存本地 PDF。
+- 原清单另 13 篇在已检查目录中未定位本地 PDF（含已在线核实的 Bariant–Leurent 2023 共 14 篇无本地副本）；这不等于整个计算机中没有，也不等于必须全部下载或全部引用。
 - 外部研究资料库另有 5 篇未纳入上述 32 条的扩展候选，见第 4 节。候选是否采用、书目补全及复制均待确认。
-- 经作者确认，已复制 13 篇 PDF、整份逐篇简读及两份历史来源记录；未下载文献，未修改第 3、4 章或 LaTeX 模板。复制校验见 [copy_manifest.json](../literature/copy_manifest.json)。
-- [第二章初稿](02_preliminaries.md)与[第一章初稿](01_introduction.md)已完成。第二章现为“2.1 Splight 算法简介、2.2 飞去来器与矩形攻击”；下表原有章节用途保留作历史建议，实际采用情况以正文引用键为准。
-- 引用键沿用旧库；新增键见表。全文完成后按首次引用顺序编号，不沿用旧笔记中的 [11]、[14]、[24]。
+- 经作者确认，已复制 13 篇 PDF、整份逐篇简读及两份历史来源记录；复制校验见 [copy_manifest.json](../literature/copy_manifest.json)。
+- **当前稿件进度（2026-12-23）**：正文 6 份章节文件（`00_abstract.md` 至 `05_conclusion.md`）均已完成纯选择明文（CP）主线统稿；两份备选章节（弱密钥 19/23 轮稿与 ACPC 飞去来器稿）已归档移出 `draft/chapters/`。第二章现为三节：“2.1 Splight 算法及其密钥编排轨道结构、2.2 飞去来器与相关密钥区分器框架、2.3 纯选择明文矩形攻击与成功率模型”；第一章表 1 已定稿写入正文。第 3 章已按“3.1 节首集中溯源 + 正文聚焦自身路线”完成引用（仅引 `HadipourNagelerEichlseder2022Feistel` 与 `ShiRenChen2026HALFLOOP`），正式保留参考文献章节已建立为 [06_references.md](06_references.md)（锁定 23 条，库内其余 9 条归档备选、不纳入正文）。
+- 引用键沿用旧库；新增键见下表。全稿定稿后按首次引用顺序统一生成最终数字序号，不沿用旧笔记中的 [11]、[14]、[24]；**后续正文中任何引用的增删或顺序变动，均须同步更新 [06_references.md](06_references.md) 与本文件**；最终转 LaTeX 时仅导出正文实际引用的条目。
 - 外部简读中的“对 Splight 的意义”属于原笔记的迁移分析，不直接当作被引论文的结论。
 
 ## 2. 来源与版本
@@ -28,44 +28,44 @@
 
 旧稿 27 条 BibTeX 的来源 SHA-256：`135459E1129EA6ABDE8E8411651959BA25F850362173F70ACEA3761649236215`。当前合并文件增加条目和来源注释，哈希自然不同。
 
-## 3. 32 篇候选文献及正文用途
+## 3. 32 篇库内文献及正文实际引用状态
 
-以下 P 编号仅是外部资料库编号，不是论文参考文献序号。完整作者、出版项及已登记 DOI 见 BibTeX；下表题名和年份沿用本地记录。没有全文位置的条目先作为书目候选。
+以下 P 编号仅是外部资料库编号，不是论文参考文献序号；“实际引用与状态”列中的 `[01]–[23]` 为当前 `01→02→03→04→05` 首次出现暂定顺序（待第 3 章补引及终稿审校后锁定）。完整作者、出版项及已登记 DOI 见 BibTeX；下表题名和年份沿用本地记录。
 
-| 固定引用键 | 题名／年份 | 已定位 PDF | 已有简读／说明 | 建议用途 |
+| 固定引用键 | 题名／年份 | 已定位 PDF | 已有简读／说明 | 实际引用与状态 |
 |---|---|---|---|---|
-| `ZhouEtAl2026Splight` | Splight: A Lightweight Block Cipher for Resource-Constrained Embedded Devices（2026） | [P01][P01] | [P01 简读](../literature/notes/paper_introductions.md) | 2.2 算法定义 |
-| `Wagner1999Boomerang` | The Boomerang Attack（1999） | [P02][P02] | [P02 简读](../literature/notes/paper_introductions.md) | 2.1 基本构造 |
-| `KelseyKohnoSchneier2000Amplified` | Amplified Boomerang Attacks Against Reduced-Round MARS and Serpent（2000） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `BihamDunkelmanKeller2001Rectangle` | The Rectangle Attack—Rectangling the Serpent（2001） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `DunkelmanKellerShamir2010Kasumi` | A Practical-Time Related-Key Attack on the KASUMI Cryptosystem Used in GSM and 3G Telephony（2010） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `KimEtAl2012RelatedKey` | Related-Key Boomerang and Rectangle Attacks: Theory and Experimental Analysis（2012） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `Murphy2011Return` | The Return of the Cryptographic Boomerang（2011） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `KidmoseTiessen2022Formal` | A Formal Analysis of Boomerang Probabilities（2022） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `CidEtAl2018BCT` | Boomerang Connectivity Table: A New Cryptanalysis Tool（2018） | [P03][P03] | [P03 简读](../literature/notes/paper_introductions.md) | 2.1 连接概率背景 |
-| `SongQinHu2019BCTRevisited` | Boomerang Connectivity Table Revisited. Application to SKINNY and AES（2019） | [P04][P04] | [P04 简读](../literature/notes/paper_introductions.md) | 2.1 多轮连接背景 |
-| `BoukerrouEtAl2020FBCT` | On the Feistel Counterpart of the Boomerang Connectivity Table: Introduction and Analysis of the FBCT（2020） | [P06][P06] | [P06 简读](../literature/notes/paper_introductions.md) | 2.1 Feistel 概率背景 |
-| `MouhaEtAl2012MILP` | Differential and Linear Cryptanalysis Using Mixed-Integer Linear Programming（2012） | 本轮未定位 | 未定位独立简读 | 2.1／3 建模背景 |
-| `SunEtAl2014Automatic` | Automatic Security Evaluation and (Related-Key) Differential Characteristic Search: Application to SIMON, PRESENT, LBlock, DES(L) and Other Bit-Oriented Block Ciphers（2014） | 本轮未定位 | 未定位独立简读 | 2.1／3 建模背景 |
-| `DelauneDerbezVavrille2020Fastest` | Catching the Fastest Boomerangs—Application to SKINNY（2020） | [P07][P07] | [P07 简读](../literature/notes/paper_introductions.md) | 2.1／3 搜索框架 |
-| `HadipourBagheriSong2021Rectangle` | Improved Rectangle Attacks on SKINNY and CRAFT（2021） | [P08][P08] | [P08 简读](../literature/notes/paper_introductions.md) | 2.1／4 攻击案例 |
-| `QinEtAl2021KeyRecovery` | Automated Search Oriented to Key Recovery on Ciphers with Linear Key Schedule: Applications to Boomerangs in SKINNY and ForkSkinny（2021） | [P09][P09] | [P09 简读](../literature/notes/paper_introductions.md) | 2.1／4 恢复导向搜索 |
-| `HadipourNagelerEichlseder2022Feistel` | Throwing Boomerangs into Feistel Structures: Application to CLEFIA, WARP, LBlock, LBlock-s and TWINE（2022） | [P10][P10] | [P10 简读](../literature/notes/paper_introductions.md) | 2.1／3 Feistel 搜索 |
-| `LallemandMinierRouquette2022WARP` | Automatic Search of Rectangle Attacks on Feistel Ciphers: Application to WARP（2022） | [P11][P11] | [P11 简读](../literature/notes/paper_introductions.md) | 2.1／3 Feistel 搜索 |
-| `DerbezEtAl2022AES` | Revisiting Related-Key Boomerang Attacks on AES Using Computer-Aided Tool（2022） | [P13][P13] | [P13 简读](../literature/notes/paper_introductions.md) | 2.1／3 相关密钥建模 |
-| `BariantLeurent2023Truncated` | Truncated Boomerang Attacks and Application to AES-Based Ciphers（2023） | [在线检索核实，未存本地 PDF] | [简读见下] | 2.1／3 截断搜索 |
-| `ZengTanXu2025Improved` | Improved Search of Boomerang Distinguishers for Generalized Feistel and Application to WARP（2025） | [P16][P16] | [P16 简读](../literature/notes/paper_introductions.md) | 2.1／3 搜索改进 |
-| `WuEtAl2026Lilliput` | Improved Search Models of Boomerang Distinguishers and Application to LILLIPUT（2026） | [P19][P19] | [P19 简读](../literature/notes/paper_introductions.md) | 2.1／3 搜索模型 |
-| `LiuSasaki2019Gift` | Related-Key Boomerang Attacks on GIFT with Automated Trail Search Including BCT Effect（2019） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `SadeghiRijmenBagheri2021Verification` | Proposing an MILP-Based Method for the Experimental Verification of Difference-Based Trails: Application to SPECK, SIMECK（2021） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `NagelerEtAl2025AutoDiVer` | AutoDiVer: Automatically Verifying Differential Characteristics and Learning Key Conditions（2025） | [P18][P18] | [P18 简读](../literature/notes/paper_introductions.md) | 2.1／3 路径验证 |
-| `BihamDunkelmanKeller2005Kasumi` | A Related-Key Rectangle Attack on the Full KASUMI（2005） | 本轮未定位 | 未定位独立简读 | 2.1 背景候选 |
-| `ShiRenChen2026HALFLOOP` | Related-Key Boomerang Attacks on Two Larger Variants of HALFLOOP（2026） | [P20][P20] | [P20 简读](../literature/notes/paper_introductions.md) | 2.1／4 相关密钥案例 |
-| `SongEtAl2022OptimizingRectangle` | Optimizing Rectangle Attacks: A Unified and Generic Framework for Key Recovery（2022） | 本轮未定位 | 未定位独立简读 | 2.1／4 恢复与成功率 |
-| `YangEtAl2024OptimizingRectangleBoomerang` | Optimizing Rectangle and Boomerang Attacks: A Unified and Generic Framework for Key Recovery（2024） | [P15][P15] | [P15 简读](../literature/notes/paper_introductions.md) | 2.1／4 通用恢复框架 |
-| `Selcuk2008SuccessProbability` | On Probability of Success in Linear and Differential Cryptanalysis（2008） | 本轮未定位 | 未定位独立简读 | 2.1／4 恢复与成功率 |
-| `LiEtAl2026ESFRectangle` | 19 轮 ESF 算法的相关密钥 Rectangle 攻击（2026） | [本项目 PDF](../../other_docs/2026-19%20轮%20ESF%20算法的相关密钥%20Rectangle%20攻击.pdf) | 已有攻击材料引用，未定位独立简读 | 2.1／4 攻击流程案例 |
-| `BelliniRachidiTiwari2026CLAASPMp` | CLAASP-MP: An Automated MILP Framework for Monomial Prediction（2026，ePrint 2026/735） | [在线全文](https://opencryptology.org/2026/735.pdf)，未保存本地副本 | 见下方查阅记录 | 第 1 章 Splight 外部安全分析，已引用 |
+| `ZhouEtAl2026Splight` | Splight: A Lightweight Block Cipher for Resource-Constrained Embedded Devices（2026） | [P01][P01] | [P01 简读](../literature/notes/paper_introductions.md) | **已引用 `[22]`**（第 1、2.1 节：算法规范与表 1） |
+| `Wagner1999Boomerang` | The Boomerang Attack（1999） | [P02][P02] | [P02 简读](../literature/notes/paper_introductions.md) | **已引用 `[01]`**（第 1、2.2 节：飞去来器基础） |
+| `KelseyKohnoSchneier2000Amplified` | Amplified Boomerang Attacks Against Reduced-Round MARS and Serpent（2000） | 本轮未定位 | 未定位独立简读 | **已引用 `[02]`**（第 1 章：放大飞去来器） |
+| `BihamDunkelmanKeller2001Rectangle` | The Rectangle Attack—Rectangling the Serpent（2001） | 本轮未定位 | 未定位独立简读 | **已引用 `[03]`**（第 1、2.3 节：矩形攻击基础） |
+| `DunkelmanKellerShamir2010Kasumi` | A Practical-Time Related-Key Attack on the KASUMI Cryptosystem Used in GSM and 3G Telephony（2010） | 本轮未定位 | 未定位独立简读 | **已引用 `[07]`**（第 1、2.2 节：三明治框架） |
+| `KimEtAl2012RelatedKey` | Related-Key Boomerang and Rectangle Attacks: Theory and Experimental Analysis（2012） | 本轮未定位 | 未定位独立简读 | **已引用 `[05]`**（第 1、2.2 节：相关密钥飞去来器/矩形理论） |
+| `Murphy2011Return` | The Return of the Cryptographic Boomerang（2011） | 本轮未定位 | 未定位独立简读 | **已引用 `[06]`**（第 1 章：上下路径不兼容问题） |
+| `KidmoseTiessen2022Formal` | A Formal Analysis of Boomerang Probabilities（2022） | 本轮未定位 | 未定位独立简读 | 库内未引用（概率理论候选） |
+| `CidEtAl2018BCT` | Boomerang Connectivity Table: A New Cryptanalysis Tool（2018） | [P03][P03] | [P03 简读](../literature/notes/paper_introductions.md) | **已引用 `[08]`**（第 1 章：BCT） |
+| `SongQinHu2019BCTRevisited` | Boomerang Connectivity Table Revisited. Application to SKINNY and AES（2019） | [P04][P04] | [P04 简读](../literature/notes/paper_introductions.md) | 库内未引用（备选归档，不纳入正文） |
+| `BoukerrouEtAl2020FBCT` | On the Feistel Counterpart of the Boomerang Connectivity Table: Introduction and Analysis of the FBCT（2020） | [P06][P06] | [P06 简读](../literature/notes/paper_introductions.md) | **已引用 `[09]`**（第 1 章：FBCT） |
+| `MouhaEtAl2012MILP` | Differential and Linear Cryptanalysis Using Mixed-Integer Linear Programming（2012） | 本轮未定位 | 未定位独立简读 | **已引用 `[10]`**（第 1 章；第 3.1 节 MILP 建模候选） |
+| `SunEtAl2014Automatic` | Automatic Security Evaluation and (Related-Key) Differential Characteristic Search: Application to SIMON, PRESENT, LBlock, DES(L) and Other Bit-Oriented Block Ciphers（2014） | 本轮未定位 | 未定位独立简读 | **已引用 `[11]`**（第 1 章；第 3.1 节 DDT/相关密钥 MILP 候选） |
+| `DelauneDerbezVavrille2020Fastest` | Catching the Fastest Boomerangs—Application to SKINNY（2020） | [P07][P07] | [P07 简读](../literature/notes/paper_introductions.md) | 库内未引用（备选归档，不纳入正文） |
+| `HadipourBagheriSong2021Rectangle` | Improved Rectangle Attacks on SKINNY and CRAFT（2021） | [P08][P08] | [P08 简读](../literature/notes/paper_introductions.md) | **已引用 `[12]`**（第 1 章；第 3.1 节截断搜索参考） |
+| `QinEtAl2021KeyRecovery` | Automated Search Oriented to Key Recovery on Ciphers with Linear Key Schedule: Applications to Boomerangs in SKINNY and ForkSkinny（2021） | [P09][P09] | [P09 简读](../literature/notes/paper_introductions.md) | 库内未引用（线性密钥编排密钥恢复导向搜索候选） |
+| `HadipourNagelerEichlseder2022Feistel` | Throwing Boomerangs into Feistel Structures: Application to CLEFIA, WARP, LBlock, LBlock-s and TWINE（2022） | [P10][P10] | [P10 简读](../literature/notes/paper_introductions.md) | **已引用 `[13]`**（第 1、3.1 节：Feistel 两阶段三明治搜索主框架） |
+| `LallemandMinierRouquette2022WARP` | Automatic Search of Rectangle Attacks on Feistel Ciphers: Application to WARP（2022） | [P11][P11] | [P11 简读](../literature/notes/paper_introductions.md) | 库内未引用（Feistel 矩形搜索候选） |
+| `DerbezEtAl2022AES` | Revisiting Related-Key Boomerang Attacks on AES Using Computer-Aided Tool（2022） | [P13][P13] | [P13 简读](../literature/notes/paper_introductions.md) | **已引用 `[17]`**（第 1 章：相关密钥自动化搜索） |
+| `BariantLeurent2023Truncated` | Truncated Boomerang Attacks and Application to AES-Based Ciphers（2023） | [在线检索核实，未存本地 PDF] | [简读见下] | **已引用 `[14]`**（第 1 章：截断飞去来器） |
+| `ZengTanXu2025Improved` | Improved Search of Boomerang Distinguishers for Generalized Feistel and Application to WARP（2025） | [P16][P16] | [P16 简读](../literature/notes/paper_introductions.md) | **已引用 `[15]`**（第 1 章；第 3.1 节广义 Feistel 建模参考） |
+| `WuEtAl2026Lilliput` | Improved Search Models of Boomerang Distinguishers and Application to LILLIPUT（2026） | [P19][P19] | [P19 简读](../literature/notes/paper_introductions.md) | **已引用 `[16]`**（第 1 章；第 3.1 节两阶段相关密钥搜索参考） |
+| `LiuSasaki2019Gift` | Related-Key Boomerang Attacks on GIFT with Automated Trail Search Including BCT Effect（2019） | 本轮未定位 | 未定位独立简读 | 库内未引用（背景候选） |
+| `SadeghiRijmenBagheri2021Verification` | Proposing an MILP-Based Method for the Experimental Verification of Difference-Based Trails: Application to SPECK, SIMECK（2021） | 本轮未定位 | 未定位独立简读 | 库内未引用（路径验证候选） |
+| `NagelerEtAl2025AutoDiVer` | AutoDiVer: Automatically Verifying Differential Characteristics and Learning Key Conditions（2025） | [P18][P18] | [P18 简读](../literature/notes/paper_introductions.md) | 库内未引用（备选归档，不纳入正文） |
+| `BihamDunkelmanKeller2005Kasumi` | A Related-Key Rectangle Attack on the Full KASUMI（2005） | 本轮未定位 | 未定位独立简读 | **已引用 `[04]`**（第 1 章：相关密钥矩形攻击） |
+| `ShiRenChen2026HALFLOOP` | Related-Key Boomerang Attacks on Two Larger Variants of HALFLOOP（2026） | [P20][P20] | [P20 简读](../literature/notes/paper_introductions.md) | **已引用 `[18]`**（第 1、3.1 节：非线性密钥编排中间段互斥约束） |
+| `SongEtAl2022OptimizingRectangle` | Optimizing Rectangle Attacks: A Unified and Generic Framework for Key Recovery（2022） | 本轮未定位 | 未定位独立简读 | **已引用 `[19]`**（第 1、2.3、4 章：通用矩形密钥恢复框架） |
+| `YangEtAl2024OptimizingRectangleBoomerang` | Optimizing Rectangle and Boomerang Attacks: A Unified and Generic Framework for Key Recovery（2024） | [P15][P15] | [P15 简读](../literature/notes/paper_introductions.md) | **已引用 `[20]`**（第 1、2.3、4 章：统一矩形/飞去来器恢复框架） |
+| `Selcuk2008SuccessProbability` | On Probability of Success in Linear and Differential Cryptanalysis（2008） | 本轮未定位 | 未定位独立简读 | **已引用 `[21]`**（第 1、2.3、4 章：排序统计成功率公式） |
+| `LiEtAl2026ESFRectangle` | 19 轮 ESF 算法的相关密钥 Rectangle 攻击（2026） | [本项目 PDF](../../other_docs/2026-19%20轮%20ESF%20算法的相关密钥%20Rectangle%20攻击.pdf) | 已有攻击材料引用，未定位独立简读 | 库内未引用（中文同类攻击案例参考） |
+| `BelliniRachidiTiwari2026CLAASPMp` | CLAASP-MP: An Automated MILP Framework for Monomial Prediction（2026，ePrint 2026/735） | [在线全文](https://opencryptology.org/2026/735.pdf)，未保存本地副本 | 见下方查阅记录 | **已引用 `[23]`**（第 1 章及表 1：Splight 10/11 轮积分分析） |
 
 Bariant–Leurent 2023 截断飞去来器简读（2026-12-20，在线检索核实，未保存本地 PDF）：作者为 Augustin Bariant、Gaëtan Leurent，EUROCRYPT 2023。论文提出截断飞去来器（truncated boomerang）攻击，以截断差分集合取代精确差分，在明文端与密文端各构造明文结构、密文结构成批生成候选四元组，并以 MILP 统一建模截断差分传播与密钥恢复阶段；方法应用于 6 轮 AES，以及 Kiasu-BC 的 8 轮攻击，将后者的时间复杂度由既有结果约 $2^{103}$ 降至约 $2^{83}$。引言仅引用其截断搜索范式，不将其写成与本文 Splight 相同的算法结构或数值结果。
 
@@ -79,7 +79,7 @@ CLAASP-MP 查阅记录（2026-12-18）：作者为 Emanuele Bellini、Mohamed Ra
 | P12 | Key Guessing Strategies for Linear Key-Schedule Algorithms in Rectangle Attacks | [PDF][P12]；简读 P12 | 第四章相关工作候选 |
 | P14 | Probabilistic Extensions: A One-Step Framework for Differential and Boomerang Attacks | [PDF][P14]；简读 P14 | 攻击扩展方法候选 |
 | P17 | Improved Method of Searching for Boomerang Distinguishers on Feistel Structures | [PDF][P17]；简读 P17 | 第二、三章搜索相关工作候选 |
-| P21 | Practical weak-key attack against full-round Loong | [PDF][P21]；简读 P21 | 弱密钥候选章节的可选参考，暂不自动加入正式五章 |
+| P21 | Practical weak-key attack against full-round Loong | [PDF][P21]；简读 P21 | 弱密钥候选稿已归档出正文，本条暂不纳入 |
 
 上述题名按简读登记，正式出版题名、作者、年份等尚未在此次合并中提取。五篇均有 PDF 和对应简读，不需要因未入 BibTeX 就重新下载。
 
@@ -108,7 +108,7 @@ CLAASP-MP 查阅记录（2026-12-18）：作者为 Emanuele Bellini、Mohamed Ra
 - `KidmoseTiessen2022Formal`：A Formal Analysis of Boomerang Probabilities（2022）。
 - `MouhaEtAl2012MILP`：Differential and Linear Cryptanalysis Using Mixed-Integer Linear Programming（2012）。
 - `SunEtAl2014Automatic`：Automatic Security Evaluation and (Related-Key) Differential Characteristic Search: Application to SIMON, PRESENT, LBlock, DES(L) and Other Bit-Oriented Block Ciphers（2014）。
-- `BariantLeurent2023Truncated`：Truncated Boomerang Attacks and Application to AES-Based Ciphers（2023）。
+- `BariantLeurent2023Truncated`：Truncated Boomerang Attacks and Application to AES-Based Ciphers（2023，已于 2026-12-20 在线检索核实，无本地 PDF）。
 - `LiuSasaki2019Gift`：Related-Key Boomerang Attacks on GIFT with Automated Trail Search Including BCT Effect（2019）。
 - `SadeghiRijmenBagheri2021Verification`：Proposing an MILP-Based Method for the Experimental Verification of Difference-Based Trails: Application to SPECK, SIMECK（2021）。
 - `BihamDunkelmanKeller2005Kasumi`：A Related-Key Rectangle Attack on the Full KASUMI（2005）。
@@ -121,11 +121,11 @@ CLAASP-MP 查阅记录（2026-12-18）：作者为 Emanuele Bellini、Mohamed Ra
 
 ## 7. 下一步与验收
 
-- 当前交付：32 条 BibTeX 与清单映射、13 篇已复制 PDF、3 份阅读／来源文档、复制哈希清单，以及 5 篇未复制扩展候选登记；CLAASP-MP 另有在线全文与上述查阅记录。
-- 第一、二章初稿已完成，后续按作者意见审阅；Splight 结果概览表继续保持可选，五篇扩展候选继续待选择。
-- 正文继续使用稳定引用键；全文完成后统一数字序号。
-- 旧书目中卷期、年份、文章号等字段暂按原记录保留；关键文献正式采用前再核对，不能以本次结构检查替代书目或内容核验。
-- 当前 BibTeX 保留两篇框架论文的独立条目。Yang 2024 的 `pages={19}` 沿用文章号记录，最终排版应按 Article 19 处理。
+- 当前交付：32 条 BibTeX 与清单映射（其中 23 条已在 `01/02/03/04` 章引用并正式汇总于 [06_references.md](06_references.md)，9 条为库内未引用备选归档）、13 篇已复制 PDF、3 份阅读／来源文档、复制哈希清单，以及 5 篇未复制扩展候选登记；CLAASP-MP 与 Bariant–Leurent 2023 另有在线查阅记录。
+- 正文 6 份章节文件（`00_abstract.md` 至 `05_conclusion.md`）均已完成本轮主线统稿，表 1 已写入第 1 章，第 3 章已按“3.1 节首集中溯源 + 正文聚焦自身路线”完成引用，正式保留参考文献章节 [06_references.md](06_references.md) 已建立并锁定 23 条。
+- 正文继续使用稳定引用键；**后续任何引用的增删或顺序变动须同步更新 [06_references.md](06_references.md) 与本文件**；全稿定稿并转入 `iie-word/draft_latex/` 时按首次引用顺序自动编号，且仅保留正文实际引用的书目条目（不夹带未引用文献）。
+- 旧书目中卷期、年份、文章号等字段暂按原记录保留；关键文献正式投稿前须逐条核对 DOI、卷期与页码，不能以结构检查替代书目核验。
+- 当前 BibTeX 保留 Song 2022 与 Yang 2024 两篇框架论文的独立条目。Yang 2024 的 `pages={19}` 沿用文章号记录，最终排版应按 Article 19 处理。
 - 清单为工作资料，最终 LaTeX 组稿须显式选择正文章节，不自动遍历 `draft/chapters/*.md` 将本文件纳入正文。
 
 ## 8. PDF 链接索引（优先本项目；五篇待选择仍为外部路径）
