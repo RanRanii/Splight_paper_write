@@ -1,0 +1,281 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T20:12:26.593953+00:00",
+    "cipher": "Splight",
+    "engine": "C99 gcc -O3 (verified against official 32-round test vector 1A6CC67730856F30)",
+    "total_elapsed_seconds": 4.562
+  },
+  "rk_omega_k18_key_sampling": {
+    "n_keys": 64,
+    "sampling_attempts": 960,
+    "all_verified_full_18r_4track_ks": true,
+    "theta_RK8_a_5_histogram": {
+      "4": 5,
+      "5": 15,
+      "6": 9,
+      "7": 7,
+      "C": 7,
+      "D": 3,
+      "E": 6,
+      "F": 12
+    }
+  },
+  "experiments": {
+    "SK_R1_6r_1_4_1": {
+      "name": "SK-R1: 6-round (1+4+1) [rounds 2..7]",
+      "rounds_inclusive": [
+        2,
+        7
+      ],
+      "nrounds": 6,
+      "split": [
+        1,
+        4,
+        1
+      ],
+      "alpha_hex": "0000000000020000",
+      "delta_hex": "0000020000000000",
+      "fixed_middle_boundaries": {
+        "mid_u_round": 3,
+        "mid_u_hex": "0200000000000000",
+        "mid_l_round": 7,
+        "mid_l_hex": "0000000000000002"
+      },
+      "num_keys": 64,
+      "pairs_per_key": 32768,
+      "total_quartets": 2097152,
+      "total_quartets_log2": 21.0,
+      "fixed_mid_theory_exact": "45518455/68719476736",
+      "fixed_mid_theory_minus_log2": 10.560051745667382,
+      "end_to_end_unrestricted": {
+        "total_hits": 1492,
+        "expected_hits_fixed_mid_theory": 1389.11,
+        "observed_probability": 0.0007114410400390625,
+        "observed_minus_log2": 10.456968179744763,
+        "wilson_95_ci_minus_log2": [
+          10.383798848130597,
+          10.53014015401359
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": 2.7614,
+        "delta_bits_obs_minus_theory": 0.1031,
+        "per_key_min": 14,
+        "per_key_median": 22.0,
+        "per_key_max": 39,
+        "per_key_mean": 23.312,
+        "per_key_stdev": 5.814
+      },
+      "fixed_middle_boundary_only": {
+        "total_hits": 1492,
+        "expected_hits_fixed_mid_theory": 1389.11,
+        "observed_probability": 0.0007114410400390625,
+        "observed_minus_log2": 10.456968179744763,
+        "wilson_95_ci_minus_log2": [
+          10.383798848130597,
+          10.53014015401359
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": 2.7614,
+        "delta_bits_obs_minus_theory": 0.1031,
+        "per_key_min": 14,
+        "per_key_median": 22.0,
+        "per_key_max": 39,
+        "per_key_mean": 23.312,
+        "per_key_stdev": 5.814
+      },
+      "elapsed_seconds": 0.328
+    },
+    "RK_R1_7r_4_2_1": {
+      "name": "RK-R1: 7-round (4+2+1) [rounds 4..10, non-zero endpoints]",
+      "rounds_inclusive": [
+        4,
+        10
+      ],
+      "nrounds": 7,
+      "split": [
+        4,
+        2,
+        1
+      ],
+      "alpha_hex": "0000000000000200",
+      "delta_hex": "0A00000000000000",
+      "fixed_middle_boundaries": {
+        "mid_u_round": 8,
+        "mid_u_hex": "0000200000000000",
+        "mid_l_round": 10,
+        "mid_l_hex": "0000000000020000"
+      },
+      "num_keys": 64,
+      "pairs_per_key": 131072,
+      "total_quartets": 8388608,
+      "total_quartets_log2": 23.0,
+      "fixed_mid_theory_exact": "3347/67108864",
+      "fixed_mid_theory_minus_log2": 14.29134716431347,
+      "end_to_end_unrestricted": {
+        "total_hits": 3955,
+        "expected_hits_fixed_mid_theory": 418.38,
+        "observed_probability": 0.00047147274017333984,
+        "observed_minus_log2": 11.050538020639847,
+        "wilson_95_ci_minus_log2": [
+          11.00558838503644,
+          11.095488316907371
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": 172.9088,
+        "delta_bits_obs_minus_theory": 3.2408,
+        "per_key_min": 36,
+        "per_key_median": 61.0,
+        "per_key_max": 89,
+        "per_key_mean": 61.797,
+        "per_key_stdev": 10.429
+      },
+      "fixed_middle_boundary_only": {
+        "total_hits": 374,
+        "expected_hits_fixed_mid_theory": 418.38,
+        "observed_probability": 4.458427429199219e-05,
+        "observed_minus_log2": 14.453105540112363,
+        "wilson_95_ci_minus_log2": [
+          14.306958362056681,
+          14.599253378832165
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": -2.1695,
+        "delta_bits_obs_minus_theory": -0.1618,
+        "per_key_min": 1,
+        "per_key_median": 6.0,
+        "per_key_max": 13,
+        "per_key_mean": 5.844,
+        "per_key_stdev": 2.444
+      },
+      "elapsed_seconds": 1.047
+    },
+    "RK_R2_7r_3_2_2": {
+      "name": "RK-R2: 7-round (3+2+2) [rounds 5..11, crosses W_K=2]",
+      "rounds_inclusive": [
+        5,
+        11
+      ],
+      "nrounds": 7,
+      "split": [
+        3,
+        2,
+        2
+      ],
+      "alpha_hex": "0000000000000000",
+      "delta_hex": "000000000A000000",
+      "fixed_middle_boundaries": {
+        "mid_u_round": 8,
+        "mid_u_hex": "0000200000000000",
+        "mid_l_round": 10,
+        "mid_l_hex": "0000000000020000"
+      },
+      "num_keys": 64,
+      "pairs_per_key": 131072,
+      "total_quartets": 8388608,
+      "total_quartets_log2": 23.0,
+      "fixed_mid_theory_exact": "3347/67108864",
+      "fixed_mid_theory_minus_log2": 14.29134716431347,
+      "end_to_end_unrestricted": {
+        "total_hits": 17606,
+        "expected_hits_fixed_mid_theory": 418.38,
+        "observed_probability": 0.0020987987518310547,
+        "observed_minus_log2": 8.896220447548375,
+        "wilson_95_ci_minus_log2": [
+          8.874932914991847,
+          8.917508640769022
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": 840.3183,
+        "delta_bits_obs_minus_theory": 5.3951,
+        "per_key_min": 156,
+        "per_key_median": 280.0,
+        "per_key_max": 403,
+        "per_key_mean": 275.094,
+        "per_key_stdev": 69.839
+      },
+      "fixed_middle_boundary_only": {
+        "total_hits": 3917,
+        "expected_hits_fixed_mid_theory": 418.38,
+        "observed_probability": 0.00046694278717041016,
+        "observed_minus_log2": 11.064466587049253,
+        "wilson_95_ci_minus_log2": [
+          11.019299356487307,
+          11.10963447827532
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": 171.0509,
+        "delta_bits_obs_minus_theory": 3.2269,
+        "per_key_min": 35,
+        "per_key_median": 62.0,
+        "per_key_max": 79,
+        "per_key_mean": 61.203,
+        "per_key_stdev": 8.426
+      },
+      "elapsed_seconds": 0.906
+    },
+    "RK_R3_8r_4_2_2": {
+      "name": "RK-R3: 8-round (4+2+2) [rounds 4..11, non-zero endpoints + W_K=2]",
+      "rounds_inclusive": [
+        4,
+        11
+      ],
+      "nrounds": 8,
+      "split": [
+        4,
+        2,
+        2
+      ],
+      "alpha_hex": "0000000000000200",
+      "delta_hex": "000000000A000000",
+      "fixed_middle_boundaries": {
+        "mid_u_round": 8,
+        "mid_u_hex": "0000200000000000",
+        "mid_l_round": 10,
+        "mid_l_hex": "0000000000020000"
+      },
+      "num_keys": 64,
+      "pairs_per_key": 262144,
+      "total_quartets": 16777216,
+      "total_quartets_log2": 24.0,
+      "fixed_mid_theory_exact": "3347/1073741824",
+      "fixed_mid_theory_minus_log2": 18.29134716431347,
+      "end_to_end_unrestricted": {
+        "total_hits": 2230,
+        "expected_hits_fixed_mid_theory": 52.3,
+        "observed_probability": 0.0001329183578491211,
+        "observed_minus_log2": 12.877172005192334,
+        "wilson_95_ci_minus_log2": [
+          12.817302047975335,
+          12.937042292741427
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": 301.1352,
+        "delta_bits_obs_minus_theory": 5.4142,
+        "per_key_min": 14,
+        "per_key_median": 36.0,
+        "per_key_max": 52,
+        "per_key_mean": 34.844,
+        "per_key_stdev": 9.637
+      },
+      "fixed_middle_boundary_only": {
+        "total_hits": 525,
+        "expected_hits_fixed_mid_theory": 52.3,
+        "observed_probability": 3.129243850708008e-05,
+        "observed_minus_log2": 14.963826387446515,
+        "wilson_95_ci_minus_log2": [
+          14.840458177572113,
+          15.087194927653014
+        ],
+        "theory_inside_95_ci": false,
+        "z_score_vs_fixed_mid_theory": 65.3659,
+        "delta_bits_obs_minus_theory": 3.3275,
+        "per_key_min": 2,
+        "per_key_median": 7.5,
+        "per_key_max": 15,
+        "per_key_mean": 8.203,
+        "per_key_stdev": 2.896
+      },
+      "elapsed_seconds": 2.187
+    }
+  }
+}

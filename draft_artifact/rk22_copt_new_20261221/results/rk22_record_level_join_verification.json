@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-23T03:55:37.931133+00:00",
+    "cipher_test_vector": "1A6CC67730856F30"
+  },
+  "real_22r_three_way_equivalence": {
+    "y_structures": 8,
+    "records_per_structure_B": 24,
+    "records_per_track_D": 192,
+    "planted_cross_structure": 6,
+    "planted_same_structure": 3,
+    "adversarial_mismatched_struct_collisions": 4,
+    "by_gamma_f": {
+      "true_gamma_f": {
+        "Q_base_size": 9,
+        "Q_pair_size": 9,
+        "Q_rec_size": 9,
+        "exact_set_equality_A_B_C": true,
+        "cross_structure_quartets_found": 6,
+        "same_structure_quartets_found": 3,
+        "explicit_pair_table_size_S_ab": 4608,
+        "record_level_stats": {
+          "record_table_entries_a": 192,
+          "record_table_entries_b": 192,
+          "L_ac_matches": 13,
+          "L_bd_matches": 13
+        }
+      },
+      "wrong_gamma_f": {
+        "Q_base_size": 0,
+        "Q_pair_size": 0,
+        "Q_rec_size": 0,
+        "exact_set_equality_A_B_C": true,
+        "cross_structure_quartets_found": 0,
+        "same_structure_quartets_found": 0,
+        "explicit_pair_table_size_S_ab": 4608,
+        "record_level_stats": {
+          "record_table_entries_a": 192,
+          "record_table_entries_b": 192,
+          "L_ac_matches": 0,
+          "L_bd_matches": 13
+        }
+      }
+    },
+    "full_count_equality": true,
+    "counts_true_and_perturbed": {
+      "0": 9,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "scaling_benchmark": {
+    "y": 64,
+    "B": 64,
+    "D": 4096,
+    "signature_bits_k": 16,
+    "explicit_pair_table_size": 262144,
+    "record_table_size": 4096,
+    "table_reduction_factor": 64,
+    "L_ac_observed": 258,
+    "L_bd_observed": 265,
+    "L_expected_D2_2_minus_k": 256.0,
+    "Q_observed": 12,
+    "Q_expected": 16.0,
+    "exact_set_equality": true,
+    "time_explicit_pair_sec": 0.428,
+    "time_record_level_sec": 0.0032,
+    "wall_clock_speedup": 134.44
+  }
+}

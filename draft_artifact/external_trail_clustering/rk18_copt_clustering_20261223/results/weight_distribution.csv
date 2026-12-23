@@ -1,0 +1,9 @@
+mode,side,data_weight,key_weight,total_weight,trail_count,total_contribution_exact
+fixed,upper,8,0,8,1,1/256
+fixed,lower,14,4,18,1,1/262144
+fixed,lower,15,4,19,2,1/262144
+segment_fixed_ks18,upper,8,0,8,1,1/256
+segment_fixed_ks18,lower,14,4,18,1,1/262144
+segment_fixed_ks18,lower,15,4,19,2,1/262144
+segment_free_ks18,lower,14,4,18,1,1/262144
+segment_free_ks18,lower,15,4,19,2,1/262144

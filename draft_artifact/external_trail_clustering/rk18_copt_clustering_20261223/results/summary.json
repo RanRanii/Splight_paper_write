@@ -1,0 +1,466 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T17:46:29.047707+00:00",
+    "cipher": "Splight",
+    "case": "RK 18-round (8,2,8) COPT-new (copt_new_8-2-8.json)",
+    "solver": "z3 4.16.0",
+    "total_elapsed_seconds": 54.859
+  },
+  "models": {
+    "fixed": {
+      "upper": {
+        "mode": "fixed",
+        "side": "upper",
+        "rounds": 8,
+        "input_diff": "0000000002000000",
+        "output_diff": "0000200000000000",
+        "base_query_weight": 8,
+        "lower_bound_check": {
+          "query": "W <= 7",
+          "status": "UNSAT",
+          "elapsed_seconds": 0.375
+        },
+        "upper_bound_probe_log": [
+          {
+            "bound": 9,
+            "status": "UNSAT",
+            "elapsed_seconds": 0.0
+          }
+        ],
+        "exact_unsat_upper_bound": 9,
+        "enumerated_window": [
+          8,
+          8
+        ],
+        "completeness_kind": "GLOBAL_COMPLETE_UNSAT_UPPER_BOUND",
+        "all_enumerated_weights_complete": true,
+        "total_trails": 1,
+        "accepted_trail_included": true,
+        "projection_hash_unique": true,
+        "probability_exact": "1/256",
+        "probability_decimal": 0.00390625,
+        "minus_log2_probability": 8.0,
+        "pair_breakdown": [
+          {
+            "data_weight": 8,
+            "key_weight": 0,
+            "total_weight": 8,
+            "count": 1,
+            "data_contribution_exact": "1/256",
+            "total_contribution_exact": "1/256"
+          }
+        ],
+        "per_weight": [
+          {
+            "query_weight": 8,
+            "count": 1,
+            "contribution_exact": "1/256",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.094
+          }
+        ],
+        "elapsed_seconds": 0.469
+      },
+      "lower": {
+        "mode": "fixed",
+        "side": "lower",
+        "rounds": 8,
+        "input_diff": "0000000000020000",
+        "output_diff": "0020000000000002",
+        "base_query_weight": 14,
+        "lower_bound_check": {
+          "query": "W <= 13",
+          "status": "UNSAT",
+          "elapsed_seconds": 0.391
+        },
+        "upper_bound_probe_log": [
+          {
+            "bound": 15,
+            "status": "SAT",
+            "elapsed_seconds": 0.0
+          },
+          {
+            "bound": 16,
+            "status": "UNSAT",
+            "elapsed_seconds": 0.015
+          }
+        ],
+        "exact_unsat_upper_bound": 16,
+        "enumerated_window": [
+          14,
+          15
+        ],
+        "completeness_kind": "GLOBAL_COMPLETE_UNSAT_UPPER_BOUND",
+        "all_enumerated_weights_complete": true,
+        "total_trails": 3,
+        "accepted_trail_included": true,
+        "projection_hash_unique": true,
+        "probability_exact": "1/8192",
+        "probability_decimal": 0.0001220703125,
+        "minus_log2_probability": 13.0,
+        "pair_breakdown": [
+          {
+            "data_weight": 14,
+            "key_weight": 4,
+            "total_weight": 18,
+            "count": 1,
+            "data_contribution_exact": "1/16384",
+            "total_contribution_exact": "1/262144"
+          },
+          {
+            "data_weight": 15,
+            "key_weight": 4,
+            "total_weight": 19,
+            "count": 2,
+            "data_contribution_exact": "1/16384",
+            "total_contribution_exact": "1/262144"
+          }
+        ],
+        "per_weight": [
+          {
+            "query_weight": 14,
+            "count": 1,
+            "contribution_exact": "1/16384",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.063
+          },
+          {
+            "query_weight": 15,
+            "count": 2,
+            "contribution_exact": "1/16384",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.141
+          }
+        ],
+        "elapsed_seconds": 0.61,
+        "fixed_key_schedule_weight": 4,
+        "probability_including_fixed_kw_exact": "1/131072",
+        "minus_log2_including_fixed_kw": 17.0
+      }
+    },
+    "segment_fixed_ks18": {
+      "upper": {
+        "mode": "segment_fixed_ks18",
+        "side": "upper",
+        "rounds": 8,
+        "input_diff": "0000000002000000",
+        "output_diff": "0000200000000000",
+        "base_query_weight": 8,
+        "lower_bound_check": {
+          "query": "W <= 7",
+          "status": "UNSAT",
+          "elapsed_seconds": 0.328
+        },
+        "upper_bound_probe_log": [
+          {
+            "bound": 9,
+            "status": "UNSAT",
+            "elapsed_seconds": 0.0
+          }
+        ],
+        "exact_unsat_upper_bound": 9,
+        "enumerated_window": [
+          8,
+          8
+        ],
+        "completeness_kind": "GLOBAL_COMPLETE_UNSAT_UPPER_BOUND",
+        "all_enumerated_weights_complete": true,
+        "total_trails": 1,
+        "accepted_trail_included": true,
+        "projection_hash_unique": true,
+        "probability_exact": "1/256",
+        "probability_decimal": 0.00390625,
+        "minus_log2_probability": 8.0,
+        "pair_breakdown": [
+          {
+            "data_weight": 8,
+            "key_weight": 0,
+            "total_weight": 8,
+            "count": 1,
+            "data_contribution_exact": "1/256",
+            "total_contribution_exact": "1/256"
+          }
+        ],
+        "per_weight": [
+          {
+            "query_weight": 8,
+            "count": 1,
+            "contribution_exact": "1/256",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.125
+          }
+        ],
+        "elapsed_seconds": 0.453,
+        "distinct_ks_paths": 1,
+        "distinct_ks_final_count": 1,
+        "distinct_ks_final": [
+          "00000020000002000000000000000000"
+        ]
+      },
+      "lower": {
+        "mode": "segment_fixed_ks18",
+        "side": "lower",
+        "rounds": 8,
+        "input_diff": "0000000000020000",
+        "output_diff": "0020000000000002",
+        "base_query_weight": 18,
+        "lower_bound_check": {
+          "query": "W <= 17",
+          "status": "UNSAT",
+          "elapsed_seconds": 0.297
+        },
+        "upper_bound_probe_log": [
+          {
+            "bound": 19,
+            "status": "SAT",
+            "elapsed_seconds": 0.0
+          },
+          {
+            "bound": 20,
+            "status": "UNSAT",
+            "elapsed_seconds": 0.016
+          }
+        ],
+        "exact_unsat_upper_bound": 20,
+        "enumerated_window": [
+          18,
+          19
+        ],
+        "completeness_kind": "GLOBAL_COMPLETE_UNSAT_UPPER_BOUND",
+        "all_enumerated_weights_complete": true,
+        "total_trails": 3,
+        "accepted_trail_included": true,
+        "projection_hash_unique": true,
+        "probability_exact": "1/131072",
+        "probability_decimal": 7.62939453125e-06,
+        "minus_log2_probability": 17.0,
+        "pair_breakdown": [
+          {
+            "data_weight": 14,
+            "key_weight": 4,
+            "total_weight": 18,
+            "count": 1,
+            "data_contribution_exact": "1/16384",
+            "total_contribution_exact": "1/262144"
+          },
+          {
+            "data_weight": 15,
+            "key_weight": 4,
+            "total_weight": 19,
+            "count": 2,
+            "data_contribution_exact": "1/16384",
+            "total_contribution_exact": "1/262144"
+          }
+        ],
+        "per_weight": [
+          {
+            "query_weight": 18,
+            "count": 1,
+            "contribution_exact": "1/262144",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.125
+          },
+          {
+            "query_weight": 19,
+            "count": 2,
+            "contribution_exact": "1/262144",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.234
+          }
+        ],
+        "elapsed_seconds": 0.672,
+        "distinct_ks_paths": 1,
+        "distinct_ks_final_count": 1,
+        "distinct_ks_final": [
+          "00000000000200000080000000000000"
+        ]
+      }
+    },
+    "segment_free_ks18": {
+      "upper": {
+        "mode": "segment_fixed_ks18",
+        "side": "upper",
+        "rounds": 8,
+        "input_diff": "0000000002000000",
+        "output_diff": "0000200000000000",
+        "base_query_weight": 8,
+        "lower_bound_check": {
+          "query": "W <= 7",
+          "status": "UNSAT",
+          "elapsed_seconds": 0.328
+        },
+        "upper_bound_probe_log": [
+          {
+            "bound": 9,
+            "status": "UNSAT",
+            "elapsed_seconds": 0.0
+          }
+        ],
+        "exact_unsat_upper_bound": 9,
+        "enumerated_window": [
+          8,
+          8
+        ],
+        "completeness_kind": "GLOBAL_COMPLETE_UNSAT_UPPER_BOUND",
+        "all_enumerated_weights_complete": true,
+        "total_trails": 1,
+        "accepted_trail_included": true,
+        "projection_hash_unique": true,
+        "probability_exact": "1/256",
+        "probability_decimal": 0.00390625,
+        "minus_log2_probability": 8.0,
+        "pair_breakdown": [
+          {
+            "data_weight": 8,
+            "key_weight": 0,
+            "total_weight": 8,
+            "count": 1,
+            "data_contribution_exact": "1/256",
+            "total_contribution_exact": "1/256"
+          }
+        ],
+        "per_weight": [
+          {
+            "query_weight": 8,
+            "count": 1,
+            "contribution_exact": "1/256",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.125
+          }
+        ],
+        "elapsed_seconds": 0.453,
+        "distinct_ks_paths": 1,
+        "distinct_ks_final_count": 1,
+        "distinct_ks_final": [
+          "00000020000002000000000000000000"
+        ]
+      },
+      "lower": {
+        "mode": "segment_free_ks18",
+        "side": "lower",
+        "rounds": 8,
+        "input_diff": "0000000000020000",
+        "output_diff": "0020000000000002",
+        "base_query_weight": 18,
+        "lower_bound_check": {
+          "query": "W <= 17",
+          "status": "UNSAT",
+          "elapsed_seconds": 0.312
+        },
+        "upper_bound_probe_log": [
+          {
+            "bound": 19,
+            "status": "SAT",
+            "elapsed_seconds": 0.0
+          },
+          {
+            "bound": 20,
+            "status": "UNSAT",
+            "elapsed_seconds": 0.016
+          }
+        ],
+        "exact_unsat_upper_bound": 20,
+        "enumerated_window": [
+          18,
+          19
+        ],
+        "completeness_kind": "GLOBAL_COMPLETE_UNSAT_UPPER_BOUND",
+        "all_enumerated_weights_complete": true,
+        "total_trails": 3,
+        "accepted_trail_included": true,
+        "projection_hash_unique": true,
+        "probability_exact": "1/131072",
+        "probability_decimal": 7.62939453125e-06,
+        "minus_log2_probability": 17.0,
+        "pair_breakdown": [
+          {
+            "data_weight": 14,
+            "key_weight": 4,
+            "total_weight": 18,
+            "count": 1,
+            "data_contribution_exact": "1/16384",
+            "total_contribution_exact": "1/262144"
+          },
+          {
+            "data_weight": 15,
+            "key_weight": 4,
+            "total_weight": 19,
+            "count": 2,
+            "data_contribution_exact": "1/16384",
+            "total_contribution_exact": "1/262144"
+          }
+        ],
+        "per_weight": [
+          {
+            "query_weight": 18,
+            "count": 1,
+            "contribution_exact": "1/262144",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.125
+          },
+          {
+            "query_weight": 19,
+            "count": 2,
+            "contribution_exact": "1/262144",
+            "status": "COMPLETE",
+            "elapsed_seconds": 0.25
+          }
+        ],
+        "elapsed_seconds": 0.703,
+        "distinct_ks_paths": 1,
+        "distinct_ks_final_count": 1,
+        "distinct_ks_final": [
+          "00000000000200000080000000000000"
+        ]
+      }
+    }
+  },
+  "combined": {
+    "em_r_Omega_K_exact": "3347/16384",
+    "em_r_uniform_16_exact": "1361/8192",
+    "fixed_mode_conservative_with_Wl_key4": {
+      "P_U": "1/256",
+      "P_L_with_kw4": "1/131072",
+      "with_r_Omega_K": {
+        "exact": "3347/18446744073709551616",
+        "minus_log2": 52.29134716431347
+      },
+      "with_r_uniform_16": {
+        "exact": "1361/9223372036854775808",
+        "minus_log2": 52.589548648496006
+      }
+    },
+    "fixed_mode_Omega_K_data_only": {
+      "P_U_data": "1/256",
+      "P_L_data": "1/8192",
+      "with_r_Omega_K": {
+        "exact": "3347/72057594037927936",
+        "minus_log2": 44.29134716431347
+      }
+    },
+    "segment_fixed_ks18_joint": {
+      "P_U": "1/256",
+      "P_L": "1/131072",
+      "with_r_Omega_K": {
+        "exact": "3347/18446744073709551616",
+        "minus_log2": 52.29134716431347
+      },
+      "with_r_uniform_16": {
+        "exact": "1361/9223372036854775808",
+        "minus_log2": 52.589548648496006
+      }
+    },
+    "segment_free_ks18_joint": {
+      "P_U": "1/256",
+      "P_L": "1/131072",
+      "with_r_Omega_K": {
+        "exact": "3347/18446744073709551616",
+        "minus_log2": 52.29134716431347
+      },
+      "with_r_uniform_16": {
+        "exact": "1361/9223372036854775808",
+        "minus_log2": 52.589548648496006
+      }
+    }
+  }
+}

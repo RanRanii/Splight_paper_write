@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T18:08:03.052745+00:00",
+    "status": "ARCHIVED_NOT_ADOPTED",
+    "cipher": "Splight",
+    "case": "SK 10-round (3,4,3) COPT Version B (2026-12-22 19:xx) vs Adopted Version A (1020)",
+    "solver": "z3 4.16.0",
+    "total_elapsed_seconds": 7.86
+  },
+  "clustering_vB": {
+    "upper": {
+      "input_diff": "0000A00002002202",
+      "output_diff": "0000020000000000",
+      "exhausted_unconstrained": true,
+      "total_trails": 9,
+      "weight_counts": {
+        "12": 1,
+        "13": 2,
+        "15": 1,
+        "16": 3,
+        "17": 2
+      },
+      "probability_exact": "19/32768",
+      "probability_decimal": 0.000579833984375,
+      "minus_log2_probability": 10.752072486556415,
+      "accepted_trail_included": true,
+      "elapsed_seconds": 3.813
+    },
+    "lower": {
+      "input_diff": "0000000000020000",
+      "output_diff": "0200008020000000",
+      "exhausted_unconstrained": true,
+      "total_trails": 3,
+      "weight_counts": {
+        "12": 1,
+        "13": 2
+      },
+      "probability_exact": "1/2048",
+      "probability_decimal": 0.00048828125,
+      "minus_log2_probability": 11.0,
+      "accepted_trail_included": true,
+      "elapsed_seconds": 3.828
+    },
+    "r_A_exact": "45518455/68719476736",
+    "P_B_SK_vB_exact": "16432162255/309485009821345068724781056",
+    "minus_log2_P_B_SK_vB": 54.06419671878021,
+    "P_B_SK_vA_adopted_exact": "28449034375/309485009821345068724781056",
+    "minus_log2_P_B_SK_vA_adopted": 53.27233936611793,
+    "delta_bits_vA_minus_vB": 0.7918573526622765
+  },
+  "extension_1_10_2_vB": {
+    "dXl0": "02002202",
+    "dXr0": "00*0****",
+    "dXl12": "*0*0**20",
+    "dXr12": "02000080",
+    "dXl13": "********",
+    "dXr13": "*0*0**20",
+    "r_b_bits": 20,
+    "r_f_bits": 48,
+    "I_0": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "I_11": [
+      2,
+      4,
+      6,
+      7
+    ],
+    "I_12": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "m_b_bits": 20,
+    "m_f_bits": 48,
+    "total_subkey_bits": 68,
+    "tau0_target_hex": "000A0",
+    "pi_f_positions_Xr13": [
+      1,
+      3,
+      6,
+      7
+    ],
+    "pi_f_target_hex": "0020",
+    "auto_zero_r0": [
+      0,
+      1,
+      3
+    ],
+    "auto_zero_r11": [
+      0,
+      1,
+      3,
+      5
+    ]
+  },
+  "subkey_68bit_independence_vB": {
+    "status": "PASS",
+    "forward_random_trials": 2000,
+    "disjoint_block_uniform_preimages": {
+      "Q0[2]": 256,
+      "Q0[4]": 256,
+      "Q0[5]": 16,
+      "Q0[6]": 16,
+      "Q0[7]": 256
+    },
+    "unused_nibbles_multiplier": 268435456,
+    "realizable_key_space_N_c": "2^68",
+    "uniform_preimage_size": "2^60"
+  }
+}

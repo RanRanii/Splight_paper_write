@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-22T17:44:20.456403+00:00",
+    "cipher": "Splight",
+    "case": "SK 10-round (3,4,3) 3-4-3_636 (frozen from 3-4-3_636-1020)",
+    "solver": "z3 4.16.0",
+    "total_elapsed_seconds": 10.797
+  },
+  "sides": {
+    "upper": {
+      "rounds": 3,
+      "input_diff": "2000000022020200",
+      "output_diff": "0200000000000000",
+      "base_weight": 12,
+      "lower_bound_check": {
+        "query": "W <= 11",
+        "status": "UNSAT"
+      },
+      "upper_bound_check": {
+        "query": "W >= 17",
+        "status": "UNSAT"
+      },
+      "complete_window": [
+        12,
+        16
+      ],
+      "total_trails": 9,
+      "accepted_trail_included": true,
+      "projection_hash_unique": true,
+      "probability_exact": "5/8192",
+      "probability_decimal": 0.0006103515625,
+      "minus_log2_probability": 10.678071905112638,
+      "elapsed_seconds": 5.907,
+      "per_weight": [
+        {
+          "weight": 12,
+          "count": 1,
+          "contribution_exact": "1/4096",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.125
+        },
+        {
+          "weight": 13,
+          "count": 2,
+          "contribution_exact": "1/4096",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.11
+        },
+        {
+          "weight": 14,
+          "count": 0,
+          "contribution_exact": "0/1",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.078
+        },
+        {
+          "weight": 15,
+          "count": 2,
+          "contribution_exact": "1/16384",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.109
+        },
+        {
+          "weight": 16,
+          "count": 4,
+          "contribution_exact": "1/16384",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.157
+        }
+      ]
+    },
+    "lower": {
+      "rounds": 3,
+      "input_diff": "0000000000000002",
+      "output_diff": "0020020000002000",
+      "base_weight": 12,
+      "lower_bound_check": {
+        "query": "W <= 11",
+        "status": "UNSAT"
+      },
+      "upper_bound_check": {
+        "query": "W >= 17",
+        "status": "UNSAT"
+      },
+      "complete_window": [
+        12,
+        16
+      ],
+      "total_trails": 9,
+      "accepted_trail_included": true,
+      "projection_hash_unique": true,
+      "probability_exact": "5/8192",
+      "probability_decimal": 0.0006103515625,
+      "minus_log2_probability": 10.678071905112638,
+      "elapsed_seconds": 4.89,
+      "per_weight": [
+        {
+          "weight": 12,
+          "count": 1,
+          "contribution_exact": "1/4096",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.188
+        },
+        {
+          "weight": 13,
+          "count": 2,
+          "contribution_exact": "1/4096",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.14
+        },
+        {
+          "weight": 14,
+          "count": 0,
+          "contribution_exact": "0/1",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.094
+        },
+        {
+          "weight": 15,
+          "count": 2,
+          "contribution_exact": "1/16384",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.125
+        },
+        {
+          "weight": 16,
+          "count": 4,
+          "contribution_exact": "1/16384",
+          "status": "COMPLETE",
+          "elapsed_seconds": 0.125
+        }
+      ]
+    }
+  },
+  "combined": {
+    "p2q2_exact": "625/4503599627370496",
+    "minus_log2_p2q2": 42.71228762045055,
+    "em_r_A_reference": "45518455/68719476736",
+    "P_B_SK_heuristic_exact": "28449034375/309485009821345068724781056",
+    "minus_log2_P_B_SK": 53.27233936611793,
+    "matches_original_pysat_clustering_20261028": true
+  }
+}

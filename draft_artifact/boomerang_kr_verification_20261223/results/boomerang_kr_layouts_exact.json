@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-23T03:09:45.608718+00:00",
+    "test_vector_32r": "1A6CC67730856F30",
+    "P_B_SK_minus_log2": 53.2723,
+    "P_B_RK_dom_minus_log2": 44.2913,
+    "mu_main": 4,
+    "total_elapsed_seconds": 124.066
+  },
+  "sk_12r": {
+    "P_B_SK_minus_log2": 53.2723,
+    "SK_12r_0_10_2": {
+      "layout": "0+10+2 (12r, E_f only)",
+      "r_f": 48,
+      "I_10": [
+        0,
+        2,
+        3,
+        6
+      ],
+      "I_11": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "subkey_bits": 48,
+      "N_c_exact": "2^48 (strict bijection via KS^(12))",
+      "preimage_per_cand_exact": "2^80 (strictly uniform)",
+      "filter_bits_per_quartet": 96,
+      "avg_survivors_per_wrong_quartet": "2^-48",
+      "mu_4": {
+        "A_exact_pairs_log2": 55.2723,
+        "D_ACPC_log2": 57.2723,
+        "num_structure_pairs_y": 154.59,
+        "expected_quartets_log2": 87.2723,
+        "counter_updates_log2": 39.2723,
+        "peak_memory_bytes_log2": 53.0,
+        "preimage_verify_h20_log2": 108.0,
+        "preimage_verify_h24_log2": 104.0
+      }
+    },
+    "SK_12r_2_10_0": {
+      "layout": "2+10+0 (12r, E_b only)",
+      "r_b": 48,
+      "subkey_bits": 52,
+      "N_c_exact": "2^52 (strict bijection via KS^(2))",
+      "preimage_per_cand_exact": "2^76 (strictly uniform)",
+      "filter_bits_per_quartet": 96,
+      "avg_survivors_per_wrong_quartet": "2^-44",
+      "mu_4": {
+        "D_ACPC_log2": 57.2723,
+        "expected_quartets_log2": 87.2723,
+        "counter_updates_log2": 43.2723,
+        "peak_memory_bytes_log2": 53.0,
+        "preimage_verify_h20_log2": 108.0,
+        "preimage_verify_h24_log2": 104.0
+      }
+    },
+    "verified": true
+  },
+  "rk_free_orbit_assignments": {
+    "RK_20r_0_18_2": {
+      "core_orbit": "F_2",
+      "by_orbit": {
+        "F_0": [
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            4
+          ]
+        ],
+        "F_1": [
+          [
+            18,
+            2
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "F_2": [
+          [
+            18,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            19,
+            6
+          ]
+        ],
+        "F_3": [
+          [
+            18,
+            0
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            19,
+            7
+          ]
+        ]
+      },
+      "free_orbit_nibble_count": 7
+    },
+    "RK_20r_2_18_0": {
+      "core_orbit": "F_0",
+      "by_orbit": {
+        "F_0": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "F_1": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "F_2": [],
+        "F_3": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "free_orbit_nibble_count": 4
+    },
+    "RK_21r_1_18_2": {
+      "core_orbit": "F_3",
+      "by_orbit": {
+        "F_0": [
+          [
+            19,
+            0
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            20,
+            7
+          ]
+        ],
+        "F_1": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            4
+          ]
+        ],
+        "F_2": [
+          [
+            19,
+            2
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "F_3": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      "free_orbit_nibble_count": 7
+    },
+    "RK_21r_2_18_1": {
+      "core_orbit": "F_0",
+      "by_orbit": {
+        "F_0": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            20,
+            3
+          ]
+        ],
+        "F_1": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "F_2": [],
+        "F_3": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            20,
+            2
+          ]
+        ]
+      },
+      "free_orbit_nibble_count": 6
+    }
+  },
+  "rk_core_orbit_exact": {
+    "shift_s0": {
+      "shift_s": 0,
+      "core_orbit": "F_2",
+      "num_realizable_pairs": 1,
+      "total_union_core_states": 524288,
+      "total_union_128bit_log2": 115.0,
+      "per_pair_core_domain_sizes": [
+        524288
+      ],
+      "best_pair_core_domain": 524288,
+      "best_pair_128bit_domain_log2": 115.0,
+      "best_pair_delta_K_hex": "00000020000002000000200000020000",
+      "best_pair_nabla_K_hex": "00C0004000000C004000800000020006",
+      "all_pairs_theta_strictly_uniform_on_8_high_vals": true,
+      "full_128bit_4track_witness_verified": true,
+      "core_orbit_projections_best_pair": {
+        "back_1r_only": {
+          "num_projections": 16,
+          "log2_num_projections": 4.0,
+          "preimage_min": 32768,
+          "preimage_max": 32768,
+          "preimage_uniform": true
+        },
+        "back_2r_only": {
+          "num_projections": 4096,
+          "log2_num_projections": 12.0,
+          "preimage_min": 128,
+          "preimage_max": 128,
+          "preimage_uniform": true
+        }
+      },
+      "elapsed_seconds": 38.997
+    },
+    "shift_s1": {
+      "shift_s": 1,
+      "core_orbit": "F_3",
+      "num_realizable_pairs": 32,
+      "total_union_core_states": 524288,
+      "total_union_128bit_log2": 115.0,
+      "per_pair_core_domain_sizes": [
+        16384
+      ],
+      "best_pair_core_domain": 16384,
+      "best_pair_128bit_domain_log2": 110.0,
+      "best_pair_delta_K_hex": "00020000008000200000020000002000",
+      "best_pair_nabla_K_hex": "000200060040001000000C0040008000",
+      "all_pairs_theta_strictly_uniform_on_8_high_vals": true,
+      "full_128bit_4track_witness_verified": true,
+      "core_orbit_projections_best_pair": {
+        "back_1r_only": {
+          "num_projections": 12,
+          "log2_num_projections": 3.585,
+          "preimage_min": 1024,
+          "preimage_max": 2048,
+          "preimage_uniform": false
+        },
+        "back_2r_only": {
+          "num_projections": 768,
+          "log2_num_projections": 9.585,
+          "preimage_min": 16,
+          "preimage_max": 32,
+          "preimage_uniform": false
+        },
+        "front_1r_only": {
+          "num_projections": 128,
+          "log2_num_projections": 7.0,
+          "preimage_min": 128,
+          "preimage_max": 128,
+          "preimage_uniform": true
+        },
+        "joint_1_18_1": {
+          "num_projections": 1536,
+          "log2_num_projections": 10.585,
+          "preimage_min": 8,
+          "preimage_max": 16,
+          "preimage_uniform": false
+        },
+        "joint_1_18_2": {
+          "num_projections": 12288,
+          "log2_num_projections": 13.585,
+          "preimage_min": 1,
+          "preimage_max": 2,
+          "preimage_uniform": false
+        }
+      },
+      "elapsed_seconds": 40.663,
+      "min_back2_pair_stats": {
+        "core_domain": 16384,
+        "back_2r_only": {
+          "num_projections": 768,
+          "log2_num_projections": 9.585,
+          "preimage_min": 16,
+          "preimage_max": 32,
+          "preimage_uniform": false
+        },
+        "joint_1_18_2": {
+          "num_projections": 12288,
+          "log2_num_projections": 13.585,
+          "preimage_min": 1,
+          "preimage_max": 2,
+          "preimage_uniform": false
+        }
+      }
+    },
+    "shift_s2": {
+      "shift_s": 2,
+      "core_orbit": "F_0",
+      "num_realizable_pairs": 32,
+      "total_union_core_states": 524288,
+      "total_union_128bit_log2": 115.0,
+      "per_pair_core_domain_sizes": [
+        16384
+      ],
+      "best_pair_core_domain": 16384,
+      "best_pair_128bit_domain_log2": 110.0,
+      "best_pair_delta_K_hex": "00002000000000000080002000000200",
+      "best_pair_nabla_K_hex": "40008000000A00020040001000000C00",
+      "all_pairs_theta_strictly_uniform_on_8_high_vals": true,
+      "full_128bit_4track_witness_verified": true,
+      "core_orbit_projections_best_pair": {
+        "back_1r_only": {
+          "num_projections": 12,
+          "log2_num_projections": 3.585,
+          "preimage_min": 1024,
+          "preimage_max": 2048,
+          "preimage_uniform": false
+        },
+        "back_2r_only": {
+          "num_projections": 768,
+          "log2_num_projections": 9.585,
+          "preimage_min": 16,
+          "preimage_max": 32,
+          "preimage_uniform": false
+        },
+        "front_2r_only": {
+          "num_projections": 1024,
+          "log2_num_projections": 10.0,
+          "preimage_min": 16,
+          "preimage_max": 16,
+          "preimage_uniform": true
+        },
+        "joint_2_18_1": {
+          "num_projections": 12288,
+          "log2_num_projections": 13.585,
+          "preimage_min": 1,
+          "preimage_max": 2,
+          "preimage_uniform": false
+        },
+        "joint_2_18_2": {
+          "num_projections": 16384,
+          "log2_num_projections": 14.0,
+          "preimage_min": 1,
+          "preimage_max": 1,
+          "preimage_uniform": true
+        }
+      },
+      "elapsed_seconds": 44.071,
+      "across_all_pairs_core_proj_counts": {
+        "front_2r": [
+          1024,
+          2048
+        ],
+        "joint_2_18_1": [
+          8192,
+          9216,
+          10240,
+          10752,
+          12288,
+          13312
+        ],
+        "joint_2_18_2": [
+          16384
+        ],
+        "back_2r": [
+          768,
+          1280,
+          1536,
+          1792,
+          2304
+        ]
+      }
+    }
+  }
+}
