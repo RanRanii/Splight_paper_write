@@ -1,21 +1,12 @@
-\section{Splight 的 Rectangle 攻击}
+\section{Splight 的矩形攻击}
 
-% <!--
-% 中文首版，2026-10-27（Asia/Shanghai）。
-% 结构与写作要求：../planning/paper_structure.md；../../docs/user_requirements.md。
-% SK 主依据：../../other_docs/Splight_SK10_Basic_Rectangle_Key_Recovery.md 第 15–19 节；桥接依据同目录 Splight_SK10_Key_Bridging_Derivation.md。
-% RK 主依据：../../other_docs/Splight_RK18_Basic_Rectangle_Key_Recovery.md；优化依据同目录 Splight_RK18_Rectangle_Optimization.md。
-% 编写说明及未定输入：../planning/chapter04_draft_notes.md。条件性数值不表示完整攻击实验结果。
-% -->
+本章以第 3 章的单密钥 10 轮 $(3,4,3)$ 与相关密钥 18 轮 $(8,2,8)$ 飞去来器区分器为基础（分别采用第 3 章确定的主概率 $P_{B,\mathrm{SK}}\approx2^{-53.27}$ 与 $\Omega_K$ 域内条件数据主概率 $P_{B,\mathrm{RK}}^{\Omega_K\text{-data}}\approx2^{-44.29}$，两节主算例统一取信号期望 $\mu=4$），在选择明文（CP）模型下依据统一矩形密钥恢复框架\textsuperscript{[19,20]}，分别构造 13 轮单密钥（$1+10+2$）与 22 轮相关密钥（$2+18+2$）Splight 的矩形密钥恢复流程。两节均围绕明/密文端截断差分结构化数据收集、候选四元组构造、扩展轮逐位置差分检查与主密钥恢复展开。单密钥环境在明文端扩展 1 轮、密文端扩展 2 轮，采用明文侧 20 比特子密钥预先猜测策略直接定位配对明文并压缩候选四元组规模。相关密钥环境在两端各扩展 2 轮，结合模 4 轨道不变量对核心受约束轨道与三个自由轨道完成全空间枚举计数，并采用密文侧预先猜测、基于 64 比特部分解密边界状态的密文侧单记录哈希碰撞与明文结构编号匹配，在保持计数等价的前提下显著降低四元组构造的时间与存储开销。
 
-本章以第 3 章的单密钥 10 轮和相关密钥 18 轮飞去来器区分器为基础，在明文端和密文端各扩展两轮，分别构造 14 轮和 22 轮 Splight 的 Rectangle 密钥恢复流程。攻击采用选择明文查询，通过外部差分条件构造候选四元组，再利用扩展轮的子密钥信息检查核心边界，并根据四元组计数筛选候选密钥。以下结合 Splight 的轮函数与非线性密钥编排，推导两种环境下的数据组织、差分检查、主密钥恢复及资源开销。
+沿用分段记法 $E_K=E_f\circ E_d\circ E_b$，其中 $E_b,E_d,E_f$ 分别为明文端扩展、核心区分器和密文端扩展。内部状态记为 $X_i^{(u)}=Xl_i^{(u)}\parallel Xr_i^{(u)}$，$i$ 为从零开始的轮号，$u\in\{a,b,c,d\}$ 为数据标签，上方向配对为 $(a,b)$、$(c,d)$，下方向配对为 $(a,c)$、$(b,d)$。所有密文侧操作均按内部状态左右分支顺序书写。明/密文端截断差分中的星号表示任意半字节（允许取零），$r_b,r_f$ 分别表示两端未知位置的自由变化空间维数（比特），固定位置的取值另外参与差分检查。
 
-记约化加密为 $E_K=E_f\circ E_d\circ E_b$，其中 $E_b,E_d,E_f$ 分别为明文端扩展、核心区分器和密文端扩展。状态采用 $X_i^{(u)}=Xl_i^{(u)}\parallel Xr_i^{(u)}$，$i$ 为从零开始的轮号，$u\in\{a,b,c,d\}$ 为数据标签。上方向配对为 $(a,b)$、$(c,d)$，下方向配对为 $(a,c)$、$(b,d)$。所有密文侧操作均采用内部状态的左右分支顺序。外部差分掩码中的星号表示任意半字节，允许取零；$r_b,r_f$ 表示两端未知位置的自由变化空间维数，固定位置的取值另外参与差分检查。
+\subsection{单密钥环境下的矩形攻击}\par
 
-\subsection{单密钥环境下的 Rectangle 攻击}\par
-
-单密钥构造的前扩展为第 0、1 轮，核心为第 2–11 轮，后扩展为第 12、13 轮，最终状态为 $X_{14}$。四条数据由同一未知的 128 比特主密钥 $K$ 加密。核心边界为
-
+单密钥构造以第 3 章的 10 轮 $(3,4,3)$ 飞去来器区分器为核心，在明文端扩展 1 轮、密文端扩展 2 轮，形成总轮数为 13 的 $1+10+2$ 布局：前扩展为第 0 轮，核心为第 1--10 轮，后扩展为第 11、12 轮，最终内部状态为 $X_{13}$。四条数据由同一未知的 128 比特主密钥 $K$ 加密。核心边界为
 \begin{equation}
 \begin{aligned}
 \alpha&=\mathtt{2000000022020200},\\
@@ -23,32 +14,38 @@
 \end{aligned}
 \end{equation}
 
-将其拆分为左右分支，得 $\alpha_L=\mathtt{20000000}$、$\alpha_R=\mathtt{22020200}$、$\delta_L=\mathtt{00200200}$、$\delta_R=\mathtt{00002000}$。以下按指定核心概率 $P_B=2^{-58}$ 进行条件性分析；该概率在所选数据结构上的适用性仍需与第 3 章的概率材料衔接。
+将其拆分为左右分支，得 $\alpha_L=\mathtt{20000000}$、$\alpha_R=\mathtt{22020200}$、$\delta_L=\mathtt{00200200}$、$\delta_R=\mathtt{00002000}$。以下以第 3 章确定的外部段聚类主概率 $P_{B,\mathrm{SK}}=28\,449\,034\,375/2^{88}\approx2^{-53.27}$、统一信号期望 $\mu_{\mathrm{SK}}=4$ 为主算例展开复杂度分析，并附 $\mu_{\mathrm{SK}}=1$ 及单条差分路径未聚类基线（$2^{-58.56}$）的参考对比。
 
-\textbf{两轮扩展与子密钥依赖。} 两端外部差分满足
-
+\textbf{扩展轮掩码与子密钥依赖。} 在明文侧，由第 0 轮 Feistel 更新 $Xr_1=Xl_0$ 直接固定左分支输入差分 $\Delta Xl_0=\alpha_R=\mathtt{22020200}$。经第一层 S 盒与线性层 $\mathcal L$ 传播后，活跃位置仅集中于 $\{0,1,2,3,6\}$，再结合 $\operatorname{SHI}^{-2}(\alpha_L)=\mathtt{00200000}$ 得右分支输入差分 $\Delta Xr_0=\mathtt{****00*0}$。在密文侧，由 $\delta$ 正向传播两轮得到与两轮扩展一致的密文端截断差分。两端的外部差分满足
 \begin{equation}
 \begin{aligned}
-\Delta Xl_0&=\mathtt{****00*0},&
-\Delta Xr_0&=\mathtt{*****2**},\\
-\nabla Xl_{14}&=\mathtt{********},&
-\nabla Xr_{14}&=\mathtt{**20*0*0}.
+\Delta Xl_0&=\mathtt{22020200},&
+\Delta Xr_0&=\mathtt{****00*0},\\
+\nabla Xl_{13}&=\mathtt{********},&
+\nabla Xr_{13}&=\mathtt{**20*0*0}.
 \end{aligned}
 \end{equation}
 
-每端均有 12 个未知半字节，因此 $r_b=r_f=48$。这些掩码用于组织候选数据；能否到达精确的 $\alpha,\delta$，还需计算两轮扩展中的差分。当前直接计算方案使用的轮密钥位置为
-
+明文端有 5 个未知半字节、44 比特固定条件，密文端有 12 个未知半字节、16 比特固定条件，因此 $r_b=20,r_f=48$。攻击所需猜测的全部轮密钥位置为
 \begin{equation}
 \begin{aligned}
-I_0&=\{0,1,2,3,4,5,6,7\},&I_1&=\{0,1,2,3,6\},\\
-I_{12}&=\{0,2,3,6\},&I_{13}&=\{0,1,2,3,4,5,6,7\}.
+I_0&=\{0,1,2,3,6\},\\
+I_{11}&=\{0,2,3,6\},&
+I_{12}&=\{0,1,2,3,4,5,6,7\}.
 \end{aligned}
 \end{equation}
 
-相应前、后侧位置数为 $m_b=52,m_f=48$ 比特。本方案在候选四元组形成后执行子密钥猜测，预先猜测集合为 $k'_b=k'_f=\varnothing$。
+相应前、后侧子密钥位宽分别为 $m_b=20$ 比特与 $m_f=48$ 比特，合计 17 个半字节（68 比特）。由于明文侧仅涉及 20 比特子密钥，本方案采用\textbf{明文侧预先猜测}策略，即预先猜测集合为 $k'_b=RK_0[I_0]$（20 比特）、$k'_f=\varnothing$，从而在四元组连接之前直接定位满足核心入口差分 $\alpha$ 的明文对。该扩展结构如图 4 所示。
 
-为描述逐位置检查，局部记 $Y_i=S(Xl_i)$、$L_i=\mathcal L(Y_i)$、$Z_i=S(L_i\oplus RK_i)$。线性层对每个四半字节块作用为
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth,keepaspectratio]{figures/ch04_sk_13r_1_10_2.pdf}\par
+  \vspace{3bp}
+  \iieCaptionZh{图4\quad Splight 单密钥 13 轮（$1+10+2$）矩形密钥恢复扩展图。明/密文端未知差分比特数 $r_b=20,r_f=48$，所需猜测轮密钥位置为 $I_0=\{0,1,2,3,6\}$、$I_{11}=\{0,2,3,6\}$ 与 $I_{12}=\{0,\ldots,7\}$，星号 \texttt{*} 表示允许为零的未知差分，图中 $\lll 2$ 等价于 $\operatorname{SHI}^2$}
+  \iieCaptionEn{Figure 4\quad Key-recovery extension for the single-key 13-round ($1+10+2$) rectangle attack on Splight ($r_b=20$, $r_f=48$, where \texttt{*} denotes an unknown difference that may be zero and $\lll 2$ is equivalent to $\operatorname{SHI}^2$)}
+\end{figure*}
 
+局部记 $Y_i=S(Xl_i)$、$L_i=\mathcal L(Y_i)$、$Z_i=S(L_i\oplus RK_i)$。线性层对每个四半字节块作用为
 \begin{equation}
 \begin{aligned}
 &(L_i[0],L_i[1],L_i[2],L_i[3])\\
@@ -56,22 +53,25 @@ I_{12}&=\{0,2,3,6\},&I_{13}&=\{0,1,2,3,4,5,6,7\}.
 &\quad Y_i[1]\oplus Y_i[2],\ Y_i[0]\oplus Y_i[2]),
 \end{aligned}
 \end{equation}
-
-第二块采用相同规则。由 $Xl_{i+1}=\operatorname{SHI}^{2}(Z_i\oplus Xr_i)$ 和 $Xr_{i+1}=Xl_i$，四个扩展轮所需的外层 S 盒输出差分可写为
-
+第二块采用相同规则。在明文侧第 0 轮，由于 $Xl_0$ 与 $L_0$ 均公开已知，固定一组 20 比特猜测 $g_0=RK_0[I_0]$ 后，对任意明文 $P=Xl_0\parallel Xr_0$ 定义 20 比特部分加密入口状态
 \begin{equation}
-\begin{aligned}
-b_0&=\mathtt{00220202}\oplus\Delta Xr_0,\\
-b_1&=\mathtt{00200000}\oplus\Delta Xl_0,\\
-b_{13}&=\operatorname{SHI}^{-2}(\nabla Xl_{14})\oplus\delta_L,\\
-b_{12}&=\operatorname{SHI}^{-2}(\nabla Xl_{13})\oplus\delta_R.
-\end{aligned}
+\tau_0(P;g_0)=\bigl(S(L_0[j]\oplus RK_0[j])\oplus Xr_0[j]\bigr)_{j\in I_0}.
 \end{equation}
 
-上侧对分别采用 $b_0,b_1$，下侧对分别采用 $b_{13},b_{12}$。其中 $Xl_{13}=Xr_{14}$ 直接由密文给出；计算 $L_1$ 和 $L_{12}$ 所需的实际中间状态分别依赖 $RK_0$ 和 $RK_{13}$。
+由 $Xl_1=\operatorname{SHI}^2(Z_0\oplus Xr_0)$ 以及未计入位置 $j\in\{4,5,7\}$ 自动满足 $0\to0$，一对满足明文端截断差分的明文 $(P^{(a)},P^{(b)})$ 经第 0 轮到达核心入口差分 $\alpha$，当且仅当
+\begin{equation}
+\tau_0(P^{(a)};g_0)\oplus\tau_0(P^{(b)};g_0)=\mathtt{00200},
+\end{equation}
+其中非零差分 $\mathtt{2}$ 位于 $j=2$。
 
-对数据对 $(u,v)$，第 $i$ 轮位置 $j$ 的兼容密钥集合为
-
+在密文侧，两轮扩展所需的外层 S 盒输出差分为
+\begin{equation}
+\begin{aligned}
+b_{12}&=\operatorname{SHI}^{-2}(\nabla Xl_{13})\oplus\delta_L,\\
+b_{11}&=\operatorname{SHI}^{-2}(\nabla Xl_{12})\oplus\delta_R,
+\end{aligned}
+\end{equation}
+其中 $Xl_{12}=Xr_{13}$ 直接由密文给出，计算 $L_{11}$ 所需的 $Xl_{11}=Xr_{12}$ 依赖第 12 轮子密钥赋值 $g_{12}=RK_{12}$。对下方向数据对 $(u,v)$，第 $i\in\{11,12\}$ 轮位置 $j$ 的子密钥集合为
 \begin{equation}
 \begin{aligned}
 H_{i,j}^{(u,v)}=\{&k:S(L_i^{(u)}[j]\oplus k)\\
@@ -79,150 +79,101 @@ H_{i,j}^{(u,v)}=\{&k:S(L_i^{(u)}[j]\oplus k)\\
 \end{aligned}
 \end{equation}
 
-其大小等于相应 DDT 表项。四元组在同一位置必须使用共同子密钥，因此取两条对应边的兼容集合交集 $H_{i,j}$。第 1、12 轮的集合分别依赖已经确定的外层赋值 $g_0,g_{13}$，必须保持这一依赖关系。外部掩码与上一轮检查成立后，第 0 轮位置 5、第 1 轮位置 $\{4,5,7\}$ 和第 12 轮位置 $\{1,4,5,7\}$ 的差分方程自动成为 $0\to0$；其余位置逐一验证。
+四元组在两条下边 $(a,c),(b,d)$ 上共享同一子密钥，故取交集 $H_{i,j}=H_{i,j}^{(a,c)}\cap H_{i,j}^{(b,d)}$。明/密文端截断差分与第 12 轮检查成立后，第 11 轮位置 $\{1,4,5,7\}$ 自动成为 $0\to0$，完成 $I_{12},I_{11}$ 全部位置检查后两条下边均回到 $\delta$。
 
-虽然 $RK_0[5]$ 不提供第 0 轮差分过滤，它仍影响 $Xl_1[3]$，进而影响 $L_1[0]=S(Xl_1[0])\oplus S(Xl_1[2])\oplus S(Xl_1[3])$。因此直接计算第二轮输入时需要该值。完成四轮检查后，两条上边均到达 $\alpha$，两条下边均回到 $\delta$。
+\textbf{密钥恢复步骤。} 攻击按以下五个阶段依次执行：
 
-\textbf{数据收集与四元组构造。} 令 $\pi_b(P)$ 依次提取 $Xl_0[4],Xl_0[5],Xl_0[7],Xr_0[5]$，输入掩码要求 $\pi_b(P)\oplus\pi_b(P')=t_b=\mathtt{0002}$。每个固定标签集合 $\pi_b^{-1}(z)$ 含 $B=2^{48}$ 个明文。将全部标签按 $\{z,z\oplus t_b\}$ 分为 $2^{15}$ 对，无放回均匀选取其中 $y$ 对，并查询每对标签对应的两个完整明文集合。于是同一主密钥下的总数据量为
+\begin{enumerate}
+  \item \textbf{数据收集与预计算。} 令 $\pi_b(P)=Xl_0\parallel Xr_0[4,5,7]$（44 比特），明文端截断差分要求 $\pi_b(P)\oplus\pi_b(P')=t_b=\mathtt{22020200\ 000}$。每个固定标签集合 $\pi_b^{-1}(z)$ 含 $B=2^{20}$ 个明文。将全部标签按 $\{z,z\oplus t_b\}$ 分为 $2^{43}$ 对，无放回均匀选取 $y$ 对并查询所选明文结构，总数据量为
+  \begin{equation}
+  D=2yB=y2^{21},\qquad 1\le y\le2^{43}.
+  \end{equation}
+  对每条明密文记录预先计算 $L_0[I_0]$ 与 $L_{12}$，以避免后续循环中的重复计算。
 
+  \item \textbf{明文侧 20 比特预先猜测与明文配对。} 顺序遍历全部 $2^{20}$ 个猜测 $g_0=RK_0[I_0]$。在每个固定 $g_0$ 下，对已查询的每条明文计算 20 比特部分加密入口状态 $\tau_0(P;g_0)$（每条记录仅需 5 次外层 S 盒）。由于 $Xr_0[I_0]$ 在每个明文结构内遍历全部 $2^{20}$ 个取值，$\tau_0(\cdot;g_0)$ 在每个结构上均为双射。因此在每对结构 $\{\pi_b^{-1}(z),\pi_b^{-1}(z\oplus t_b)\}$ 内，通过 20 比特直接寻址或哈希表查找，每条明文恰有一个满足 $\tau_0(P^{(a)};g_0)\oplus\tau_0(P^{(b)};g_0)=\mathtt{00200}$ 的唯一匹配明文。由此在 $O(D)$ 时间内直接生成全部 $A=D/2$ 个互不相交的无序配对明文集合 $\mathcal P(g_0)$，避免了 $O(DB)$ 的冗余明文对构造。
+
+  \item \textbf{密文侧 32 比特哈希表碰撞匹配。} 令 $\pi_f(C)=Xr_{13}[2,3,5,7]$（16 比特），其交叉目标差分为 $t_f=\mathtt{2000}$。对当前 $g_0$ 下的每个配对明文 $e=(a,b)\in\mathcal P(g_0)$ 建立 32 比特哈希表索引 $(\pi_f(C^{(a)}),\pi_f(C^{(b)}))$，将另一明文对 $e'=(c,d)$（按字典序限制 $e<e'$）分别与原索引异或 $(t_f,t_f)$ 及交换两字段后异或 $(t_f,t_f)$ 碰撞匹配，得到候选四元组集合 $\mathcal Q(g_0)$。由于 $\mathcal P(g_0)$ 中任意两明文对均不共享明文，筛选前有序配对组合数为 $N_{\mathrm{pre}}(g_0)=2\binom{D/2}{2}$。在随机置换参考模型下，通过 32 比特密文端截断差分的期望四元组数为
+  \begin{equation}
+  \mathbb E Q(g_0)=2\binom{D/2}{2}p_f\approx D^22^{-34},
+  \end{equation}
+  其中 $p_f\approx2^{-32}$。
+
+  \item \textbf{密文侧两轮筛选与局部计数。} 对每个 $q\in\mathcal Q(g_0)$，先执行第 12 轮各位置 DDT 支持检查并按 $I_{12}$ 升序求取满足条件的赋值 $g_{12}$。对每个存活的 $g_{12}$，计算四条密文对应的 $Xl_{11},L_{11}$，再按 $I_{11}$ 升序检查两条下边得到满足条件的 $g_{11}$。每通过一对 $(g_{11},g_{12})$，对当前 $g_0$ 对应的 48 比特密文侧计数器加 1（同一四元组对同一候选仅计一次）。完成当前 $g_0$ 的全部四元组后，仅保留高计分候选，随后复用明文对表与局部计数空间处理下一个 $g_0$。
+
+  \item \textbf{候选排名与主密钥恢复。} 汇总全部 $2^{20}$ 个 $g_0$ 的计分结果，对 68 比特扩展轮子密钥候选空间（$N_c=2^{68}$）按计数值降序排列（计分相同时按固定字典序排列），保留前 $R_h=\lceil2^{68-h}\rceil$ 个子密钥候选（优势度 $h\in\{0,\ldots,68\}$）。
+\end{enumerate}
+
+\textbf{轮密钥对应主密钥的信息量与主密钥反推。} 第 0 轮与第 11、12 轮之间相隔 10 轮且中间轮密钥完全未猜。利用 Splight 密钥编排的逆向递推关系
 \begin{equation}
-D=2yB=y2^{49},\qquad 1\le y\le2^{15}.
+Q_{i-4}=Q_i\oplus G(Q_{i-1})\oplus\gamma_i,\qquad i=12,11,\ldots,4,
 \end{equation}
+其中 $Q_i=RK_i$，展开前侧 5 个目标半字节 $Q_0[I_0]$ 关于 $(Q_9,Q_{10},Q_{11},Q_{12})$ 的闭式表达，它们恰好落在 $(Q_{12},Q_{11},Q_{10},Q_9)$ 的 5 个互不相交的四变量块上，对剩余 80 比特中的 5 个 $Q_9$ 半字节逐一可逆单解，其余 7 个半字节（28 比特）完全自由。穷举表明：68 比特子密钥 $(Q_0[I_0],Q_{11}[I_{11}],Q_{12})$ 之间不存在任何确定性代数依赖关系，扩展轮子密钥候选空间满射且为 $N_c=2^{68}$，对 128 比特主密钥提供 68 比特独立约束信息，且\textbf{每一个} 68 比特候选对应 $2^{128-68}=2^{60}$ 个主密钥候选。
 
-在每对集合之间作交叉配对，每个无序消息对按消息编号升序表示。候选上方向消息对总数精确为 $N_P=yB^2=D2^{47}$。
-
-这一结构完整覆盖精确入口伙伴。对任意已查询明文 $P$，定义
-
-\begin{equation}
-\psi_K(P)=E_b^{-1}(E_b(P)\oplus\alpha).
-\end{equation}
-
-由于 $\alpha\ne0$，$\psi_K$ 是无固定点的对合。由两轮逆向传播可得 $\pi_b(\psi_K(P))=\pi_b(P)\oplus t_b$，故 $\psi_K(P)$ 必在同时查询的另一集合内。每条明文恰有一个精确入口伙伴，因此满足 $\alpha$ 的无序消息对共有 $A=D/2$ 个。
-
-从 $N_P$ 个候选上方向对中选择两个不共享消息的无序对，并考虑两种交叉配对方向。每条消息参与 $B$ 个上方向对，因此筛选前的带方向组合数为
-
-\begin{equation}
-N_{\mathrm{pre}}=2\left[\binom{N_P}{2}-D\binom B2\right].
-\end{equation}
-
-令 $\pi_f(C)$ 提取内部密文 $Xr_{14}[2,3,5,7]$，其交叉差分应为 $t_f=\mathtt{2000}$。对上方向消息对 $e=(a,b)$ 建立 32 比特签名 $(\pi_f(C^{(a)}),\pi_f(C^{(b)}))$。另一个消息对 $e'=(c,d)$ 分别查询两个目标签名：原签名异或 $(t_f,t_f)$，以及交换两字段后再异或 $(t_f,t_f)$。连接允许跨不同明文结构；按消息对的字典序只保留 $e<e'$，并排除共享消息的组合。两种交叉方向表示不同的配对事件，即使签名相同也分别保留，同一方向则只计一次。
-
-记实际输出集合为 $\mathcal Q$，$Q=|\mathcal Q|$。在四个密文为随机置换不同输出的参考模型下，设 $N=2^{64}$，两条交叉边同时满足掩码的概率为
-
-\begin{equation}
-\begin{aligned}
-p_f&=\frac{B[(N-2)B-2(B-1)]}{(N-1)(N-2)(N-3)}\approx2^{-32},\\
-\mathbb E Q&=N_{\mathrm{pre}}p_f.
-\end{aligned}
-\end{equation}
-
-这里每个 16 比特密文标签对应的输出数也为 $B=2^{48}$。分子扣除了已使用密文对后续选择的影响；实际 Splight 数据的 $Q$ 仍由连接结果确定。
-
-\textbf{子密钥筛选、计数与主密钥恢复。} 对每个输出四元组，首先计算公开的 $L_0,L_{13}$ 和目标差分，执行第 0、13 轮各数据对的 DDT 支持检查。随后按 $RK_0[0,1,2,3,4,6,7,5]$ 的顺序逐位置尝试 16 个取值，并检查两条上边；位置 5 保留全部 16 个取值。对每个存活的完整 $g_0$，计算四条消息的 $Xl_1,L_1$，再按 $I_1$ 的位置升序枚举和检查，得到前侧候选列表，长度记为 $B_q$。
-
-若前侧列表非空，则按 $I_{13}$ 升序枚举后侧外层密钥，检查两条交叉边；对每个存活的 $g_{13}$ 计算所需 $Xl_{12},L_{12}$，再枚举 $I_{12}$，得到长度为 $F_q$ 的后侧列表。任一检查失败只终止当前四元组下的候选分支。特别是第 1、12 轮的失败不能删除依赖不同外层赋值的其他分支。
-
-前、后侧候选通过既有的非线性密钥桥接关系连接。记 $Q_i=RK_i$、$\gamma_i=0^{27}\parallel c_i$，其中 $c_i=i\bmod32$；$G$ 先对半字节位置 3、7 施加 S 盒，再循环左移一个半字节。密钥编排满足 $Q_i=G(Q_{i-1})\oplus Q_{i-4}\oplus\gamma_i$（$i\ge4$）。对相关坐标逐步消元，得到
-
-\begin{equation}
-\begin{aligned}
-Q_{13}[3]&=S(Q_9[7])\oplus Q_0[4]\oplus Q_1[3],\\
-Q_{13}[7]&=Q_{12}[0]\oplus Q_9[7]\oplus\mathtt D.
-\end{aligned}
-\end{equation}
-
-因此
-
-\begin{equation}
-Q_{13}[7]=Q_{12}[0]\oplus
-S^{-1}(Q_{13}[3]\oplus Q_0[4]\oplus Q_1[3])\oplus\mathtt D.
-\end{equation}
-
-本基线逐个检查前、后侧列表的 $B_qF_q$ 个组合，保留满足该关系的 $J_q$ 个联合投影。同一四元组对同一投影只增加一次计数。25 个半字节位置中有一个由桥接确定，故满足该等式的名义编码总体恰有 $N_c=2^{96}$ 个；真实主密钥的投影是其中的子集。
-
-完成全部四元组后，对完整名义总体按计数降序、编码升序排名，保留前 $R_h=\lceil2^{96-h}\rceil$ 个编码，$h\in\{0,\ldots,96\}$。未出现的编码记零分，可隐式保存；保留名额需要零分候选时，按相同编码顺序补足。由此，正确密钥的保留事件明确为其投影排名不大于 $R_h$。
-
-将保留编码按相同前侧投影 $(Q_0,Q_1[I_1])$ 分组，记组数为 $B_{\mathrm{keep}}\le\min(2^{52},R_h)$，每组存放允许的后侧投影。对一组枚举 $Q_1[4,5,7]$ 的 12 比特及完整 $Q_2,Q_3$ 的 64 比特。由连续四个完整轮密钥反解初始密钥状态：
-
+因此，恢复阶段既可采用按密文侧 48 比特子密钥 $(Q_{11}[I_{11}],Q_{12})$ 分组（组数 $F_{\mathrm{keep}}\le\min(2^{48},R_h)$）、每组枚举剩余 80 比特并逆向回推检查 $Q_0[I_0]$ 的通用方式（逆向密钥编排推算次数为 $F_{\mathrm{keep}}2^{80}$，当 $h>20$ 时满足 $F_{\mathrm{keep}}2^{80}<2^{128}$），也可直接利用上述 5 条闭式方程对每个保留的 68 比特候选在 $O(1)$ 内由 60 比特自由变量反解对应 $Q_9$ 分量，再由 $(Q_9,Q_{10},Q_{11},Q_{12})$ 逆推至 $(Q_0,Q_1,Q_2,Q_3)$ 并反解主密钥的四个 32 比特分支：
 \begin{equation}
 \begin{aligned}
 U_0&=Q_3\oplus G(Q_2)\oplus\gamma_3,&
 V_0&=Q_0\oplus G(U_0)\oplus\gamma_0,\\
 W_0&=Q_1\oplus G(Q_0)\oplus\gamma_1,&
-T_0&=Q_2\oplus G(Q_1)\oplus\gamma_2.
+T_0&=Q_2\oplus G(Q_1)\oplus\gamma_2,
+\end{aligned}
+\end{equation}
+最后以未参与计数的明密文记录验证完整 13 轮加密。采用直接闭式反演时，整个主密钥恢复阶段的枚举与验证量为 $V_{\mathrm{keep}}=R_h2^{60}=2^{128-h}$（对任意 $h\ge1$ 均低于 $2^{128}$）。
+
+\textbf{数据、时间、存储复杂度与成功概率。} 在所选明文结构下，正确四元组期望与信噪比分别为
+\begin{equation}
+\begin{aligned}
+\mu_{\mathrm{SK}}&=2\binom{D/2}{2}2^{-64}P_{B,\mathrm{SK}}\approx D^22^{-66}P_{B,\mathrm{SK}},\\
+S_N&=2^{64}P_{B,\mathrm{SK}}\approx2^{10.73}\ (\approx1695.69).
 \end{aligned}
 \end{equation}
 
-这里 $U_0,V_0,W_0,T_0$ 是主密钥的四个 32 比特分支。生成该主密钥的 $Q_{12},Q_{13}$，检查其后侧投影是否属于当前组，最后以未参与计数的明密文记录验证完整 14 轮加密。不同前侧组对应互不相交的主密钥集合，故穷尽恢复的调度尝试数为 $B_{\mathrm{keep}}2^{76}\le2^{128}$；后侧表限制完整加密验证次数，但不减少这套枚举方法的调度尝试数。
-
-\textbf{数据、时间、存储复杂度与成功概率。} 在所选结构上采用平均 Rectangle 信号模型时，每个精确入口消息对组合的信号概率为 $2^{-64}P_B$。以 $\mu_{\mathrm{SK}}$ 表示正确信号四元组期望，得
-
+在主概率 $P_{B,\mathrm{SK}}\approx2^{-53.27}$ 下，取统一信号期望 $\mu_{\mathrm{SK}}=4$，需选择 $y\approx2^{39.64}$ 对明文结构，总数据量为
 \begin{equation}
-\mu_{\mathrm{SK}}=2\binom{D/2}{2}\,2^{-64}P_B
-\approx D^22^{-124}.
+D=y2^{21}\approx2^{60.64}
 \end{equation}
+（若取 $\mu_{\mathrm{SK}}=1$ 则仅需 $D\approx2^{59.64}$。对照未聚类单条差分路径基线 $2^{-58.56}$，相同 $\mu_{\mathrm{SK}}=4$ 需 $D\approx2^{63.28}$）。
 
-例如 $y=2^{13}$ 时，$D=2^{62}$、$\mu_{\mathrm{SK}}\approx1$。在数据上限 $D\le2^{64}$ 内，该模型给出 $\mu_{\mathrm{SK}}\lesssim16$。入口伙伴覆盖是结构性质；上述期望还要求指定核心概率适用于所选结构及配对分布。
-
-局部枚举成本按实际存活前缀计数。固定某层外侧赋值后，令 $n_{i,t}$ 为依次通过前 $t$ 个位置检查的前缀数，$n_{i,0}=1$。若该层枚举 $\ell_i$ 个位置，则逐位尝试次数为 $16\sum_{t=0}^{\ell_i-1}n_{i,t}$，其中包含最终失败的尝试。第 1、12 轮再对存活的外层赋值求和。令 $C_b(q),C_f(q)$ 包含两侧的 DDT 支持检查、逐位尝试及实际中间状态计算；前侧为空时不执行后侧枚举。离线总时间为
-
+离线总时间的主导项由数据查询、$2^{20}$ 次明文侧预先猜测循环及主密钥恢复构成：
 \begin{equation}
 \begin{aligned}
-T_{\mathrm{off}}={}&C_{\mathrm{public}}+C_{\mathrm{pairs}}+C_{\mathrm{index}}+C_{\mathrm{collisions}}\\
-&+\sum_{q\in\mathcal Q}\left[C_b(q)+C_f(q)+B_qF_qc_{\mathrm{bridge}}+J_qc_{\mathrm{ctr}}\right]\\
-&+C_{\mathrm{rank}}+C_{\mathrm{group}}
-+B_{\mathrm{keep}}2^{76}c_{\mathrm{schedule}}+V_{\mathrm{keep}}c_{\mathrm{verify}}.
+T_{\mathrm{SK}}\approx{}&D+2^{20}\!\left(D\,\varepsilon_0+\mathbb E Q(g_0)\,\varepsilon_f\right)\\
+&+R_h2^{60},
 \end{aligned}
 \end{equation}
+其中 $\varepsilon_0$ 为单条记录第 0 轮 5 次外层 S 盒与配对成本，$\varepsilon_f$ 为单个四元组的密文侧两轮局部筛选平均成本（含提前终止），$R_h2^{60}=2^{128-h}$ 为直接闭式反演的主密钥恢复与验证成本；明密文预计算、哈希表构建、计数更新（约 $2^{59.27}$ 次）与排名均为低阶项。在主算例 $P_{B,\mathrm{SK}}\approx2^{-53.27}$、$\mu_{\mathrm{SK}}=4$（$D\approx2^{60.64}$）下：
+\begin{itemize}
+  \item 部分加密与配对总量为 $2^{20}\cdot D\approx2^{80.64}$ 次 1 轮局部操作。
+  \item 每个 $g_0$ 输出四元组期望为 $D^22^{-34}\approx2^{87.27}$，全部 $2^{20}$ 个预先猜测的累计四元组总输出量为 $2^{20}\cdot2^{87.27}\approx\mathbf{2^{107.27}}$（$\mu_{\mathrm{SK}}=1$ 时为 $2^{105.27}$），且每个四元组在第 12 轮的逐半字节交集检查中平均于前若干位置即快速终止，全过程计数更新总量仅约 $2^{107.27-48}=2^{59.27}$。
+  \item 取优势度 $h=24$（$R_h=2^{44}$），采用直接闭式反演的主密钥恢复验证量为 $V_{\mathrm{keep}}=2^{104}$（即使采用未优化的密文分组回推亦不超过 $2^{124}$）。离线各阶段操作量均显著低于 $2^{128}$。
+\end{itemize}
 
-其中 $C_{\mathrm{public}}$ 为公开量缓存成本，$C_{\mathrm{pairs}},C_{\mathrm{index}},C_{\mathrm{collisions}}$ 分别为消息对生成、建索引和碰撞扫描成本，后者包括共享消息排除、双方向处理及四元组输出。$c_{\mathrm{bridge}},c_{\mathrm{ctr}}$ 分别为一次桥接检查和计数更新成本；$C_{\mathrm{rank}},C_{\mathrm{group}}$ 包含排序、零分补足、前侧分组与后侧表构造。$c_{\mathrm{schedule}}$ 包含主密钥反解、轮密钥生成和后侧查询，$V_{\mathrm{keep}}$ 为实际进入完整加密验证的主密钥数。总成本还需加入 $D+v$ 次查询的费用，$v$ 为额外验证记录数；若接近全码本，应从可用数据中预留验证记录，并调整完整结构数。
-
-所有单位成本应在同一运算模型下换算。采用排序索引时，建索引可按 $O(N_P\log N_P)$ 比较操作核算；采用期望常数时间哈希时，也必须保留碰撞扫描与输出开销。在 $D=2^{62}$ 的算例中，$N_P=2^{109}$，随机置换参考模型给出 $\mathbb E Q\approx2^{186}$。因此，显式输出四元组本身已构成这一基线的主要成本，不能从 $2^{96}$ 个名义编码推断完整攻击的时间优势。
-
-存储以字节计。每条明密文记录占 16 字节，缓存两个公开的 32 比特量另占 8 字节；每条消息对记录含两个 64 比特消息编号及一个 32 比特签名，原始负载为 20 字节。令 $Z$ 为获得非零计数的不同投影数，$w=\max\{1,\lceil\log_2(Q+1)/8\rceil\}$ 为计数器字节数。投影省略桥接确定的半字节后占 12 字节。一个保守的同时驻留负载为
-
+由于各 $g_0$ 依次独立处理，其明文对表与局部计数器可复用存储空间，无需同时保存。存储开销由原始明密文与预计算量（$24D$ 字节）、当前 $g_0$ 的 $D/2$ 个配对明文（每条 20 字节，共 $10D$ 字节）以及局部计数器（不超过 $2^{48}$ 字节）组成：
 \begin{equation}
-\begin{aligned}
-M_{\mathrm{raw}}={}&24D+20N_P+Z(12+w)\\
-&+\max_{q\in\mathcal Q}(7B_q+6F_q)\\
-&+M_{\mathrm{rank/recover}}.
-\end{aligned}
+M_{\mathrm{SK}}\approx34D+2^{48}\ \text{字节},
+\end{equation}
+在主算例 $D\approx2^{60.64}$ 时约为 \textbf{$2^{65.72}$ 字节}（$\mu_{\mathrm{SK}}=1$ 时约为 $2^{64.72}$ 字节），消除了无预先猜测基线中 $O(DB)$ 级别的明文对存储瓶颈。
+
+在候选枚举与主密钥反推无遗漏的条件下，成功概率由真实 68 比特子密钥候选进入保留集合的事件决定：
+\begin{equation}
+P_{S,\mathrm{SK}}=\Pr\{\operatorname{rank}(\operatorname{Proj}(K))\le R_h\}.
 \end{equation}
 
-前、后侧局部投影分别按 7、6 字节存放；另需索引、排序缓冲和容器开销。分阶段释放内存时按实际峰值计算，分块或外存处理则需同时计入重复扫描与 I/O。上述算例中，仅消息对表原始负载即为 $20\cdot2^{109}$ 字节。
+采用 Selçuk 候选排名的正态近似\textsuperscript{[21]}，在 $\mu_{\mathrm{SK}}=4$、$S_N\approx2^{10.73}$ 与 $h=24$（$\rho=2^{-24}$）下，成功概率约为 \textbf{$96.93\%$}（取 $h=20$ 时约为 $97.02\%$，对应的泊松信号至少出现 1 次的概率为 $98.17\%$）。
 
-若候选枚举、主密钥恢复和最终验证均完备，成功概率由真实投影的排名保留事件决定：
+上述推导表明，基于第 3 章聚类概率 $P_{B,\mathrm{SK}}\approx2^{-53.27}$ 构造单密钥 13 轮 $(1+10+2)$ 矩形攻击并结合明文侧 20 比特预先猜测，在统一信号期望 $\mu_{\mathrm{SK}}=4$ 下仅需数据量 $D\approx2^{60.64}$、峰值存储约 $2^{65.72}$ 字节、累计四元组输出量 $2^{107.27}$ 与主密钥验证量 $2^{104}$，即可以约 $96.93\%$ 的估计成功率完成 13 轮全密钥恢复。相比无预先猜测枚举避免了 $O(DB)$ 级明文对存储瓶颈，离线各阶段开销均显著低于 $2^{128}$ 穷举基准。
 
-\begin{equation}
-P_{S,\mathrm{SK}}=Pr\{\operatorname{rank}(\operatorname{Proj}(K))\le R_h\}.
-\end{equation}
+\subsection{相关密钥环境下的矩形攻击}\par
 
-该概率还依赖正确与错误投影的计数分布、并列处理及数据结构抽样；名义总体中的不可实现投影也参与排名。现有材料尚未确定这一分布，因此 $\mu_{\mathrm{SK}}\approx1$ 的算例不附加数值恢复成功率。本节形成了无预先猜测条件下的完整恢复与成本表达，当前显式四元组基线尚不能给出优于主密钥穷举的结论。
-
-% === 图位（待嵌入）：单密钥 14 轮 Rectangle 攻击扩展图 ===
-% 插图文件：figures/ch04_sk_14r_2_10_2.pdf（$2+10+2=14$ 轮，两端扩展为第 0、1、12、13 轮）。
-% 图注草稿：Splight 单密钥 14 轮 Rectangle 攻击的扩展轮结构与活动分布。
-% 图中灰色星号应解释为未知差分、允许为零；旧符号与图例待按现行正文统一，暂以注释保留。
-% \begin{figure}[H]
-%   \centering
-%   % \includegraphics[width=\columnwidth]{figures/ch04_sk_14r_2_10_2.pdf}
-%   \iieCaptionZh{图4\quad Splight 单密钥 14 轮 Rectangle 攻击扩展结构}
-%   \iieCaptionEn{Figure 4\quad Extended structure of the 14-round single-key Rectangle attack on Splight}
-% \end{figure}
-
-\subsection{相关密钥环境下的 Rectangle 攻击}\par
-
-相关密钥构造在 18 轮核心两端各扩展两轮，总轮数为 22。前扩展为第 0、1 轮，核心为第 2–19 轮，后扩展为第 20、21 轮。核心边界为
-
+相关密钥构造在 18 轮核心两端各扩展两轮，总轮数为 22。前扩展为第 0、1 轮，核心为第 2--19 轮，后扩展为第 20、21 轮。核心边界为
 \begin{equation}
 \begin{aligned}
-\alpha&=\mathtt{0000000000000200},\\
-\delta&=\mathtt{00A0000000000000}.
+\alpha&=\mathtt{0000000002000000},\\
+\delta&=\mathtt{0020000000000002}.
 \end{aligned}
 \end{equation}
 
 攻击者使用四个具有固定异或关系的加密预言机：
-
 \begin{equation}
 \begin{aligned}
 K^{(a)}&=K,\quad K^{(b)}=K\oplus\Delta K,\\
@@ -231,17 +182,15 @@ K^{(d)}&=K\oplus\Delta K\oplus\nabla K.
 \end{aligned}
 \end{equation}
 
-这里 $\Delta K,\nabla K$ 表示完整攻击的主密钥差分。原 18 轮路径记录中的密钥状态差分则对应核心入口，另记为
-
+这里 $\Delta K,\nabla K$ 表示 22 轮攻击的主密钥差分。第 3 章 18 轮区分器的入口密钥状态差分对应于 22 轮攻击中的第 2 轮入口，另记为
 \begin{equation}
 \begin{aligned}
-\Delta\kappa&=\mathtt{00200000020000002000000000000002},\\
-\nabla\kappa&=\mathtt{002000A0000008002000000000020002}.
+\Delta\kappa&=\mathtt{00000020000002000000200000020000},\\
+\nabla\kappa&=\mathtt{00C0004000000C004000800000020006}.
 \end{aligned}
 \end{equation}
 
-原数据轮 $i$ 对应完整攻击轮 $i+2$，密钥状态索引同步平移。令 $\Phi_2(K)$ 为两轮密钥更新后的状态，则所用四个密钥须满足
-
+原数据轮 $i$ 对应 22 轮攻击轮 $i+2$，密钥状态索引同步平移。令 $\Phi_2(K)$ 为两轮密钥更新后的状态，则所用四个密钥须满足
 \begin{equation}
 \begin{aligned}
 \Phi_2(K^{(a)})\oplus\Phi_2(K^{(b)})
@@ -251,293 +200,235 @@ K^{(d)}&=K\oplus\Delta K\oplus\nabla K.
 \end{aligned}
 \end{equation}
 
-Splight 的非线性密钥编排使该条件不能简化为 $\Delta K=\Delta\kappa$、$\nabla K=\nabla\kappa$。下文保留 $\Delta K,\nabla K$ 为待实例化的固定参数，所有轮密钥均由四个真实主密钥按完整攻击轮号生成。
+Splight 的非线性密钥编排使该条件不能简化为 $\Delta K=\Delta\kappa$、$\nabla K=\nabla\kappa$，全部轮密钥均须由四个真实主密钥按 22 轮攻击的轮号生成。
 
-\textbf{两端扩展与联合子密钥候选。} 两端的外部差分掩码为
-
+\textbf{两端扩展与联合子密钥候选。} 两端的明/密文端截断差分为
 \begin{equation}
 \begin{aligned}
 \Delta Xl_0&=\mathtt{00*000*0},&\Delta Xr_0&=\mathtt{*0***0**},\\
-\nabla Xl_{22}&=\mathtt{***0****},&\nabla Xr_{22}&=\mathtt{**000**0}.
+\nabla Xl_{22}&=\mathtt{***0****},&\nabla Xr_{22}&=\mathtt{**0002*0}.
 \end{aligned}
 \end{equation}
 
-记对应的零位置固定、星号任意的空间为 $\mathcal V_b,\mathcal V_f$，则 $r_b=32,r_f=44$。扩展传播使用的轮密钥差分条件为
-
+记对应的固定位置约束满足、星号任意的空间为 $\mathcal V_b,\mathcal V_f$，则 $r_b=32,r_f=40$。其中密文侧右分支位置 5 的固定非零差分 $\mathtt{2}$ 直接来源于第 20 轮输入差分 $\delta_R=\mathtt{00000002}$ 经循环左移两个半字节后的无活跃传播。扩展传播使用的轮密钥差分条件为
 \begin{equation}
 \begin{aligned}
-\Delta RK_0&=\mathtt{00000002},\\
-\Delta RK_1&=\mathtt{00200000},\\
-\nabla RK_{20}&=\mathtt{00080002},\\
-\nabla RK_{21}&=(0,0,\eta_2,0,0,0,\eta_6,0),
+\Delta RK_0&=\mathtt{00020000},&\Delta RK_1&=\mathtt{00000020},\\
+\nabla RK_{20}&=\mathtt{00020000},\\
+\nabla RK_{21}&=(0,0,\eta_2,0,0,0,0,0),
 \end{aligned}
 \end{equation}
+其中上方向条件分别施加于 $(a,b),(c,d)$，下方向条件分别施加于 $(a,c),(b,d)$，且 $\eta_2\in\{\mathtt{0,6,A,E}\}$ 由第 21 轮密钥编排中位置 3 的活跃 S 盒输出差分与 $\nabla k_1^{(21)}[2]=\mathtt{8}$ 异或产生，两条下边的具体 $\eta_2$ 不要求相同。对给定的 $\Delta K,\nabla K$，令 $\Omega_K$ 为同时满足四密钥矩形关系、核心两方向密钥编排路径及上述扩展轮密钥条件的基准主密钥集合，以下构造条件于 $K\in\Omega_K$。
 
-其中上方向条件分别施加于 $(a,b),(c,d)$，下方向条件分别施加于 $(a,c),(b,d)$，且 $\eta_2\in\{8,9,A,B,D,F\}$、$\eta_6\in\{2,4,8,C\}$，集合元素按十六进制解释。两条下边的具体 $\eta_2,\eta_6$ 不要求相同。对给定的 $\Delta K,\nabla K$，令 $\Omega_K$ 为同时满足核心入口密钥状态差分及上述扩展轮密钥条件的基准主密钥集合；以下构造条件于 $K\in\Omega_K$。固定主密钥差分下该集合的非空性、覆盖范围及其与核心概率的衔接仍需确定。
-
-每条轨迹用于检查的轮密钥位置为
-
+每个密钥实例用于检查的轮密钥位置为
 \begin{equation}
 \begin{aligned}
 I_0&=\{0,2,3,4,6,7\},&I_1&=\{2,6\},\\
-I_{20}&=\{0,2,3,7\},&I_{21}&=\{0,1,2,3,4,6,7\}.
+I_{20}&=\{0,2,3\},&I_{21}&=\{0,1,2,3,4,6,7\}.
 \end{aligned}
 \end{equation}
 
-每轨迹共 19 个半字节，即 76 比特。四轨迹显式表示共有 304 比特位置，其中前侧 128 比特、后侧 176 比特。令 $\operatorname{Proj}(K)$ 提取四条轨迹这些位置上的实际轮密钥值，定义
-
+单密钥实例共 18 个半字节，即 72 比特。四元组显式表示共有 288 比特位置，其中前侧 128 比特、后侧 160 比特。令 $\operatorname{Proj}(K)$ 提取四个密钥实例这些位置上的实际轮密钥值，定义有效子密钥候选空间
 \begin{equation}
 \begin{aligned}
 \mathcal G&=\{\operatorname{Proj}(K):K\in\Omega_K\},\\
-N_G&=|\mathcal G|\le|\Omega_K|\le2^{128}.
+N_G&=\lvert\mathcal G\rvert\le\lvert\Omega_K\rvert\le2^{128}.
 \end{aligned}
 \end{equation}
 
-密钥猜测在不同的可实现联合投影及其前缀上进行。单轨迹的 76 比特位置数不能确定 $N_G$；一个基准轨迹赋值可能对应多个四轨迹补全，所有可实现补全均需覆盖，同一投影的不同主密钥见证则共用一个计数器。
+密钥猜测在不同的有效子密钥候选及其部分候选上进行，对应同一子密钥候选的不同主密钥共用一个计数器。
 
-\textbf{完整结构与无密钥四元组连接。} 固定输入掩码的 32 个零差分位置，遍历另外八个半字节，形成含 $2^{32}$ 个明文的完整结构。选四个预言机共用的 $y$ 个不同结构，每轨迹查询 $D=y2^{32}$ 条记录，总数据量为 $4D$。在相同结构内分别构造 $(a,b)$、$(c,d)$ 的跨密钥消息对，两组各有
-
+由 Splight 密钥编排的模 4 轨道不变量 $(i+b+j)\bmod 4$ 可知，主密钥状态与全部轮密钥位置可分解为四个互不交叉的独立轨道 $\mathcal F_0,\mathcal F_1,\mathcal F_2,\mathcal F_3$。本实例的 $\Delta\kappa,\nabla\kappa$ 全部集中于单一受约束核心轨道 $\mathcal F_0$，其余三个轨道在全 22 轮中密钥差分恒为零（合计贡献 $2^{96}$ 个自由状态）。对核心轨道 $\mathcal F_0$ 的 32 比特状态空间执行全 22 轮全空间枚举，共得 32 组有效主密钥差分对，每组均满足 $\lvert\Omega_K\vert_{\mathcal F_0}\rvert=N_G(\mathcal F_0)=2^{14}$，即有效密钥域规模为 $\lvert\Omega_{K,22}\rvert=2^{110}$（弱密钥类密度 $\rho_{K,22}=2^{-18}$，32 组差分对的并集覆盖 $2^{115}$ 个基准主密钥），核心轨道上的子密钥候选映射单射。对三个自由零差分轨道 $\mathcal F_1,\mathcal F_2,\mathcal F_3$ 的子密钥候选数与主密钥集合规模由全空间枚举确定：三者的子密钥候选乘子达到满射 $2^{20}\cdot2^8\cdot2^{16}=2^{44}$，密文侧子密钥候选乘子达到 $2^{12}\cdot2^8\cdot2^8=2^{28}$。其中以
 \begin{equation}
-|\mathcal S_{ab}|=|\mathcal S_{cd}|=y2^{64}=D2^{32}.
+\begin{aligned}
+\Delta K&=\mathtt{00002000000000000080002000000200},\\
+\nabla K&=\mathtt{40008000000A00020040001000000C00}
+\end{aligned}
+\end{equation}
+为代表的 8 组最优差分对给出最小的核心轨道密文侧子密钥候选数 $N_{\Gamma_f}(\mathcal F_0)=768=3\cdot2^8$，由此得到有效子密钥候选数与密文侧子密钥候选数：
+\begin{equation}
+\lvert\Omega_{K,22}\rvert=2^{110},\quad
+N_G=2^{58},\quad
+N_{\Gamma_f}=3\cdot2^{36}\approx2^{37.58}.
 \end{equation}
 
-数据按密钥标签区分，同一明文值在不同密钥下的记录仍是不同记录。两组各取一个消息对构成带标签四元组，允许两个消息对来自不同结构，每个组合仅生成一次。
+同时，自由轨道 $\mathcal F_3$ 的非均匀性使每个有效子密钥候选对应的主密钥集合规模 $\lvert\mathcal K(g)\rvert$ 在 $\mathcal G$ 上并非相等，但紧密收敛于 $[2^{51.95},2^{52.05}]$（均值 $2^{52}$）。此外，对全部 32 组有效主密钥差分对的全空间枚举亦证实，核心中间有效半字节 $\theta=RK_{10}^{(a)}[5]$ 在每一组 $\Omega_{K,22}$ 上均均匀分布于同一组 8 个高概率取值，因而第 3 章的域内连接概率 $r_{\mathrm{RK}}^{\Omega_K}=3347/16384\approx2^{-2.29}$ 与域内条件数据概率 $P_{B,\mathrm{RK}}^{\Omega_K\text{-data}}=3347/2^{56}\approx2^{-44.29}$ 在 22 轮坐标下保持一致。该扩展结构如图 5 所示。
 
-令 $\pi_f(C)$ 提取内部密文 $Xl_{22}[3],\allowbreak Xr_{22}[2],\allowbreak Xr_{22}[3],\allowbreak Xr_{22}[4],\allowbreak Xr_{22}[7]$，共 20 比特。按 $(\pi_f(C^{(a)}),\allowbreak\pi_f(C^{(b)}))$ 与 $(\pi_f(C^{(c)}),\allowbreak\pi_f(C^{(d)}))$ 建立 40 比特索引，连接相等索引得到 $\mathcal Q_0$。记 $Q_0=|\mathcal Q_0|$；在两项交叉掩码条件联合通过率近似 $2^{-40}$ 的均匀碰撞模型下，
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth,keepaspectratio]{figures/ch04_rk_22r_2_18_2.pdf}\par
+  \vspace{3bp}
+  \iieCaptionZh{图5\quad Splight 相关密钥 22 轮（$2+18+2$）矩形密钥恢复扩展图。明/密文端未知差分比特数 $r_b=32,r_f=40$，单密钥实例所需轮密钥位置为 $I_0=\{0,2,3,4,6,7\}$、$I_1=\{2,6\}$、$I_{20}=\{0,2,3\}$ 与 $I_{21}=\{0,1,2,3,4,6,7\}$，前两轮轮密钥列表示上差分 $\Delta RK_i$，后两轮表示下差分 $\nabla RK_i$（第 21 轮位置 2 处 $\eta_2\in\{\mathtt{0,6,A,E}\}$），星号 \texttt{*} 表示允许为零的未知差分，图中 $\lll 2$ 等价于 $\operatorname{SHI}^2$}
+  \iieCaptionEn{Figure 5\quad Key-recovery extension for the related-key 22-round ($2+18+2$) rectangle attack on Splight ($r_b=32$, $r_f=40$, where the round-key column shows $\Delta RK_i$ for rounds 0--1 and $\nabla RK_i$ for rounds 20--21, \texttt{*} denotes an unknown difference that may be zero, and $\lll 2$ is equivalent to $\operatorname{SHI}^2$)}
+\end{figure*}
 
+\textbf{明文结构与无预先猜测直接构造四元组（基线方案）。} 固定明文端截断差分的 32 个零差分位置，遍历另外八个半字节的全部 $2^{32}$ 个取值，构成一个明文结构。选四个预言机共用的 $y$ 个不同结构（记记录 $u$ 所属明文结构编号为 $S(u)\in\{0,\ldots,y-1\}$），每个预言机查询 $D=y2^{32}$ 条记录，总数据量为 $4D$。在相同结构内分别构造 $(a,b)$、$(c,d)$ 的跨密钥明文对，两组各有
 \begin{equation}
-\mathbb E Q_0\approx(D2^{32})^22^{-40}=D^22^{24}.
+\lvert\mathcal S_{ab}\rvert=\lvert\mathcal S_{cd}\rvert=y2^{64}=D2^{32}.
 \end{equation}
 
-对满足密钥条件的任意 $P^{(a)}$，精确入口伙伴唯一为
+数据按密钥标签区分，同一明文值在不同密钥下的记录仍是不同记录。两组各取一个明文对构成有序四元组，允许两个明文对来自不同结构，每个组合仅生成一次。
 
+令 $\pi_f(C)$ 提取内部密文 $Xl_{22}[3]$、$Xr_{22}[2]$、$Xr_{22}[3]$、$Xr_{22}[4]$、$Xr_{22}[5]$ 与 $Xr_{22}[7]$，共 24 比特，其交叉目标差分为 $t_f=\mathtt{000020}$。对 $(a,b)$ 建立 48 比特哈希表索引 $(\pi_f(C^{(a)}),\pi_f(C^{(b)}))$，对 $(c,d)$ 以 $(\pi_f(C^{(c)})\oplus t_f,\pi_f(C^{(d)})\oplus t_f)$ 查表匹配得到 $\mathcal Q_0$。记 $Q_0=\lvert\mathcal Q_0\rvert$。在两项交叉掩码条件联合通过率近似 $2^{-48}$ 的均匀碰撞模型下，
+\begin{equation}
+\mathbb E Q_0\approx(D2^{32})^22^{-48}=D^22^{16}.
+\end{equation}
+
+对满足密钥条件的任意 $P^{(a)}$，配对明文唯一为
 \begin{equation}
 P^{(b)}=(E_b^{(b)})^{-1}(E_b^{(a)}(P^{(a)})\oplus\alpha).
 \end{equation}
 
-根据第 1、0 轮的上方向轮密钥差分，逆向传播所得明文差分属于 $\mathcal V_b$，因而伙伴位于同一完整结构中。$(c,d)$ 同理，所以每组候选中恰有 $D$ 个消息对满足精确 $\alpha$，两组共有 $D^2$ 个精确入口组合。
+根据第 1、0 轮的上方向轮密钥差分，逆向传播所得明文差分属于 $\mathcal V_b$，因而该配对明文位于同一明文结构中。$(c,d)$ 同理，所以每组候选中恰有 $D$ 个明文对满足 $\alpha$，两组共有 $D^2$ 个满足入口差分的配对组合。
 
-\textbf{逐轮精确检查。} 无预先猜测基线先输出 $\mathcal Q_0$，再按第 21、20、0、1 轮顺序枚举和检查可实现联合前缀。局部记 $H(x)=\mathcal L(S(x))$，各坐标依赖遵循 4.1 节的线性层。以下索引均按模 8 处理；同一方程分别用于相应边的两条轨迹，并使用该轨迹自己的轮密钥值。
+\textbf{逐轮检查。} 无预先猜测基线方案先输出 $\mathcal Q_0$，再按第 21、20、0、1 轮顺序逐步扩展并检查有效部分子密钥候选。局部记 $H(x)=\mathcal L(S(x))$，各坐标依赖遵循 4.1 节的线性层。以下索引均按模 8 处理，同一方程分别用于相应边的两个密钥实例，并使用该实例对应的轮密钥值。
 
 第 21 轮由已知的 $Xl_{21}=Xr_{22}$ 出发，对 $i\in I_{21}$ 计算
-
 \begin{equation}
-Xr_{21}[i]=Xl_{22}[i-2]\oplus S(H(Xr_{22})[i]\oplus RK_{21}[i]),
+\begin{aligned}
+Xr_{21}[i]&=Xl_{22}[i-2]\\
+&\quad\oplus S(H(Xr_{22})[i]\oplus RK_{21}[i]),
+\end{aligned}
 \end{equation}
+检查两条下边的 $\nabla Xr_{21}[2]=\mathtt{2}$，其他已计算位置差分为零。省略位置 5 满足 $H(Xr_{22})[5]=S(Xr_{22}[4])$，密文端截断差分和轮密钥差分均在相应位置为零，且 $\nabla Xl_{22}[3]=0$，故该位置差分自动为零，从而确定 $\nabla Xr_{21}=\mathtt{00200000}$。
 
-检查两条下边的 $\nabla Xr_{21}[2]=\mathtt A$，其他已计算位置差分为零。省略位置 5 满足 $H(Xr_{22})[5]=S(Xr_{22}[4])$；外部掩码和轮密钥差分均在相应位置为零，且 $\nabla Xl_{22}[3]=0$，故该位置差分自动为零，得到完整的 $\nabla Xr_{21}=\mathtt{00A00000}$。
-
-第 20 轮对 $i\in I_{20}$ 计算
-
+第 20 轮对 $i\in I_{20}=\{0,2,3\}$ 计算
 \begin{equation}
-Xr_{20}[i]=Xl_{21}[i-2]\oplus S(H(Xr_{21})[i]\oplus RK_{20}[i]),
+\begin{aligned}
+Xr_{20}[i]&=Xl_{21}[i-2]\\
+&\quad\oplus S(H(Xr_{21})[i]\oplus RK_{20}[i]),
+\end{aligned}
 \end{equation}
+并检查其差分为零。所需 $Xr_{21}$ 实际位置仅为 $\{0,1,2,3\}$，均已由第 21 轮计算。上一轮差分 $\nabla Xr_{21}=\mathtt{00200000}$ 与 $\nabla RK_{20}=\mathtt{00020000}$ 使外层 S 盒的非零差分仅可能位于 $I_{20}$，因此其余位置的外层输出差分自动为零。结合密文端截断差分中的 $\nabla Xl_{21}[2,3,4,5,7]=\mathtt{00020}$，自动保证 $\nabla Xr_{20}[7]=\mathtt{2}$ 且位置 $\{1,4,5,6\}$ 差分为零，从而满足核心出口差分 $\delta$（无需猜测 $RK_{20}[7]$）。
 
-并检查其差分为零。所需 $Xr_{21}$ 实际位置为 $\{0,1,2,3,4,6\}$，均已计算。上一轮差分、$\nabla RK_{20}$ 和 $\operatorname{SHI}^{-2}(\nabla Xl_{21})$ 使外层 S 盒及异或项的非零差分仅可能位于 $I_{20}$，因此其他位置自动为零。结合 $Xl_{20}=Xr_{21}$，两条下边满足完整 $\delta$。
-
-明文侧对 $i\in I_0$ 计算 $Xl_1[i-2]=S(H(Xl_0)[i]\oplus RK_0[i])\oplus Xr_0[i]$，检查两条上边的 $\Delta Xl_1=\mathtt{00000200}$。输入掩码与 $\Delta RK_0$ 保证未计算的外层 S 盒位置 1、5 的输出差分为零，其对应的 $Xl_1[7],Xl_1[3]$ 差分也为零。再对 $i\in I_1$ 计算
-
+明文侧对 $i\in I_0$ 计算 $Xl_1[i-2]=S(H(Xl_0)[i]\oplus RK_0[i])\oplus Xr_0[i]$，检查两条上边的 $\Delta Xl_1=\mathtt{02000000}$。输入掩码与 $\Delta RK_0$ 保证未计算的外层 S 盒位置 1、5 的输出差分为零，其对应的 $Xl_1[7],Xl_1[3]$ 差分也为零。再对 $i\in I_1=\{2,6\}$ 计算
 \begin{equation}
-Xl_2[i-2]=S(H(Xl_1)[i]\oplus RK_1[i])\oplus Xl_0[i],
+\begin{aligned}
+Xl_2[i-2]&=S(H(Xl_1)[i]\oplus RK_1[i])\\
+&\quad\oplus Xl_0[i],
+\end{aligned}
 \end{equation}
-
 检查所得两个位置差分为零。$H(Xl_1)[2]$ 只需 $Xl_1[1],Xl_1[2]$，$H(Xl_1)[6]$ 只需 $Xl_1[5],Xl_1[6]$，均由前轮获得。由 $\Delta Xl_1$ 和 $\Delta RK_1$，其余位置的外层输出差分自动为零，再结合 $Xr_2=Xl_1$，两条上边均达到 $\alpha$。
 
-每层按位置升序检查两条对应边，任一条件失败即停止当前四元组与候选前缀的后续计算；该前缀仍参与其他四元组的检查。上述位置充分性依赖 $\Omega_K$ 中的轮密钥差分条件，过滤率则由实际联合检查结果确定。
+每层按位置升序检查两条对应边，任一条件失败即提前终止当前四元组在该有效部分子密钥候选下的后续检验（该候选仍继续参与其余四元组的检验）。上述位置充分性依赖 $\Omega_K$ 中的轮密钥差分条件，过滤率则由实际联合检查结果确定。
 
 \textbf{联合计数与主密钥恢复。} 令 $A(q,g)$ 表示四轮全部边界检查通过，对 $g\in\mathcal G$ 定义
-
 \begin{equation}
 \operatorname{Count}(g)=\sum_{q\in\mathcal Q_0}\mathbf1[A(q,g)].
 \end{equation}
 
-同一 $(q,g)$ 仅计一次。给定 $h\ge0$ 且 $N_G>0$，保留 $N_{\mathrm{keep}}=\max\{1,\lceil N_G2^{-h}\rceil\}$ 个候选，记保留集合为 $\mathcal G_{\mathrm{keep}}$。排名包含所有零计数候选，并按预先固定的投影字典序处理同分。默认 $h=20$ 表示保留约前 $2^{-20}$ 比例；当候选总体较小时，采用实际比例 $\rho=N_{\mathrm{keep}}/N_G$。
+同一 $(q,g)$ 仅计一次。给定 $h\ge0$ 且 $N_G>0$，保留 $N_{\mathrm{keep}}=\max\{1,\lceil N_G2^{-h}\rceil\}$ 个候选，记保留集合为 $\mathcal G_{\mathrm{keep}}$。排名包含所有零计数候选，并按预先固定的候选字典序（同计数排序规则）处理计分相同的情形。默认 $h=20$ 表示保留约前 $2^{-20}$ 比例，当候选总体较小时，采用实际比例 $\rho=N_{\mathrm{keep}}/N_G$。
 
-对每个保留投影求全部主密钥原像
-
+对每个保留候选反推其主密钥集合
 \begin{equation}
 \mathcal K(g)=\{K\in\Omega_K:\operatorname{Proj}(K)=g\},
 \end{equation}
+并以未参与计数的记录检验完整 22 轮加密。不同候选的主密钥集合互不相交，但其大小不必相等。若真实密钥属于 $\Omega_K$、候选与主密钥枚举无遗漏且验证排除了其他密钥，恢复成功等价于真实子密钥候选进入 $\mathcal G_{\mathrm{keep}}$。
 
-并以未参与计数的记录检验完整 22 轮加密。不同投影的原像互不相交，但其大小不必相等。若真实密钥属于 $\Omega_K$、投影与原像枚举完备且验证排除了其他密钥，恢复成功等价于真实投影进入 $\mathcal G_{\mathrm{keep}}$。
-
-\textbf{基础复杂度与成功概率。} 按指定核心概率 $P_B=2^{-56}$，在该概率适用于相同相关密钥条件和配对分布的 Rectangle 模型下，
-
+\textbf{基础复杂度与成功概率。} 在条件 $K\in\Omega_{K,22}$（$\lvert\Omega_{K,22}\rvert=2^{110},\,\rho_{K,22}=2^{-18}$）下，采用第 3 章确定的域内条件数据主概率 $P_{B,\mathrm{RK}}^{\Omega_K\text{-data}}=3347/2^{56}\approx2^{-44.29}$，按矩形攻击的统计分析，有
 \begin{equation}
 \begin{aligned}
-P_R&=2^{-64}P_B=2^{-120},\\
-P_{\mathrm{rand}}&=2^{-128},\\
-S_N&=P_R/P_{\mathrm{rand}}=256.
+P_R&=2^{-64}P_{B,\mathrm{RK}}^{\Omega_K\text{-data}}\approx2^{-108.29},\quad P_{\mathrm{rand}}=2^{-128},\\
+S_N&=P_R/P_{\mathrm{rand}}\approx2^{19.71}\ (\approx856\,832).
 \end{aligned}
 \end{equation}
 
-$P_R$ 的样本空间是两组精确满足 $\alpha$ 的消息对组合。因此 $\mu\approx D^2P_R=D^22^{-120}$。令 $s=\sqrt\mu$，得到
-
+$P_R$ 的样本空间是两组满足 $\alpha$ 的明文对组合，因此 $\mu_{\mathrm{RK}}\approx D^2P_R\approx D^22^{-108.29}$。令 $s=\sqrt{\mu_{\mathrm{RK}}}$，得到
 \begin{equation}
-D=s2^{60},\qquad y=s2^{28},\qquad D_{\mathrm{total}}=4D=s2^{62}.
+\begin{aligned}
+D&\approx s\,2^{54.15},\qquad y\approx s\,2^{22.15},\\
+D_{\mathrm{total}}&=4D\approx s\,2^{56.15}.
+\end{aligned}
 \end{equation}
 
-主案例 $s=1$ 时，每轨迹数据量为 $2^{60}$，总查询为 $2^{62}$，正确信号四元组期望为 1。两组候选消息对各有 $2^{92}$ 个，无密钥连接的输出期望为 $2^{144}$ 个。
+取统一主算例信号期望 $\mu_{\mathrm{RK}}=4$（$s=2$），单个预言机数据量为 $D\approx2^{55.15}$（约 $2^{23.15}$ 个明文结构），总查询量为 \textbf{$4D\approx2^{57.15}$}（若取 $\mu_{\mathrm{RK}}=1$ 则为 $D\approx2^{54.15}$、$4D\approx2^{56.15}$。若对照搜索联合保守口径 $2^{-52.29}$，$\mu_{\mathrm{RK}}=4$ 对应 $D\approx2^{59.15}$、$4D\approx2^{61.15}$）。在主算例下，两组候选明文对各有 $D2^{32}\approx2^{87.15}$ 个，48 比特无预先猜测哈希表碰撞的输出期望为 $\mathbb E Q_0=D^22^{16}\approx2^{126.29}$ 个。
 
 采用 Selçuk 候选排名的正态近似，在候选计数同质且错误候选分布满足相应统计假设时，
-
 \begin{equation}
 P_{S,\mathrm{RK}}\approx
-\Phi\!\left(\frac{\sqrt{\mu S_N}-\Phi^{-1}(1-\rho)}{\sqrt{S_N+1}}\right),
+\Phi\!\left(\frac{\sqrt{\mu_{\mathrm{RK}} S_N}-\Phi^{-1}(1-\rho)}{\sqrt{S_N+1}}\right),
 \end{equation}
+其中 $\Phi$ 为标准正态分布函数。代入 $\mu_{\mathrm{RK}}=4,h=20$ 并取 $\rho=2^{-20}$（$\Phi^{-1}(1-2^{-20})\approx4.7630$），得 \textbf{$P_{S,\mathrm{RK}}\approx97.70\%$}（对应的泊松计数模型在阈值 $\tau=2$ 下保留率约为 $90.84\%$，保留候选数 $N_{\mathrm{keep}}=2^{38}$，按均值 $2^{52}$ 计入主密钥验证期望约为 $2^{90}\ll\lvert\Omega_{K,22}\rvert=2^{110}$）。该值是条件于 $K\in\Omega_{K,22}$ 的弱密钥类内成功概率。在完整 128 比特密钥空间下，随机基准主密钥落入选定 $\Omega_{K,22}$ 的概率为 $\rho_{K,22}=2^{-18}$。
 
-其中 $\Phi$ 为标准正态分布函数。代入 $s=1,h=20$ 并取 $\rho\approx2^{-20}$，有 $\Phi^{-1}(1-2^{-20})\approx4.7630$，得到 $P_{S,\mathrm{RK}}\approx75.83\%$。该值是条件性排名模型估计；在 $\mu=1$ 的低计数条件下，近似误差、候选相关性和并列行为仍需核定。若研究任意基准主密钥下的无条件恢复，还需确定密钥落入 $\Omega_K$ 的概率。
+在主算例 $\mu_{\mathrm{RK}}=4$（$4D\approx2^{57.15}$）下，无预先猜测基线方案存在明显的时空瓶颈：首先，需显式构造两组共 $2D2^{32}\approx2^{88.15}$ 个明文对并建立 48 比特哈希表，仅保存两组明文对索引即需 $2^{92.15}$ 字节（另需保存原始数据 $16\cdot4D\approx2^{61.15}$ 字节并维护全部 $N_G=2^{58}$ 个候选的全局计数表）；其次，经 48 比特哈希碰撞输出的粗筛四元组期望高达 $\mathbb E Q_0=D^22^{16}\approx2^{126.29}$ 个，即便候选四元组可在生成后即时筛选且四密钥实例在第 21、20、0、1 轮的局部检验（单轮分别至多涉及 60、28、56、24 次状态侧 S 盒）中借助公共项复用与提前终止机制降低均摊成本，仅四元组生成与初步处理即已逼近 $2^{128}$ 穷举基准。因此，有必要借助密文侧预先猜测与部分解密重构四元组构造阶段。
 
-以一次 22 轮加密为统一时间单位，记五阶段成本为 $T_i^{\mathrm{base}}$。数据查询和预先猜测分别为 $T_0^{\mathrm{base}}=4D$、$T_1^{\mathrm{base}}=0$。消息对生成及连接为
+\textbf{密文侧预先猜测、部分解密与单记录两步哈希匹配。} 为同时消除基线方案中 $D2^{32}$ 级显式明文对构建与 $2^{126.29}$ 级粗筛四元组输出，将第 21、20 轮的密文侧子密钥猜测移至四元组构造之前，并对单条密文执行两轮局部部分解密，基于 64 比特部分解密边界状态执行单记录哈希表碰撞与明文结构编号匹配。该方案保留同一数据集、$\Omega_K$ 和有效子密钥候选空间 $\mathcal G$。
 
-\begin{equation}
-T_2^{\mathrm{base}}=C_{\mathrm{build}}(2D2^{32})+C_{\mathrm{join}}+c_{\mathrm{emit}}Q_0.
-\end{equation}
-
-$C_{\mathrm{build}}$ 包括两组消息对及 40 比特索引的建立，$C_{\mathrm{join}}$ 为匹配桶查找成本，$c_{\mathrm{emit}}$ 为单个四元组的输出成本。令 $N_t(q)$ 为第 $t$ 层实际检查的不同可实现前缀数，$c_t(q)$ 为相应平均检查成本，则
-
+令 $\pi_{\mathrm{key},f}$ 提取四个密钥实例的密文侧子密钥分量，定义
 \begin{equation}
 \begin{aligned}
-T_3^{\mathrm{base}}={}&C_{\mathrm{gen}}+C_{\mathrm{init}}
-+\sum_{q\in\mathcal Q_0}\sum_{t\in\{21,20,0,1\}}N_t(q)c_t(q)\\
-&+C_{\mathrm{count}}+C_{\mathrm{rank}},\\
-T_4^{\mathrm{base}}={}&\sum_{g\in\mathcal G_{\mathrm{keep}}}
-\left(C_{\mathrm{preimage}}(g)+|\mathcal K(g)|c_{\mathrm{verify}}\right),\\
-T_{\mathrm{total}}^{\mathrm{base}}={}&\sum_{i=0}^{4}T_i^{\mathrm{base}}.
-\end{aligned}
-\end{equation}
-
-其中 $C_{\mathrm{gen}},C_{\mathrm{init}},C_{\mathrm{count}},C_{\mathrm{rank}}$ 分别计入候选生成、计数初始化、更新和排名；$C_{\mathrm{preimage}}$ 为全部原像生成成本，$c_{\mathrm{verify}}$ 为完整验证的平均成本。完整执行四条轨迹在第 21、20、0、1 轮的局部检查分别需要 60、40、56、24 次数据通路 S 盒，此外还需异或、比较、访存和密钥生成。共享计算及提前失败决定实际平均成本。最终恢复费用由保留投影对应的原像大小及其生成开销共同确定。
-
-存储按运行期间的峰值计算：
-
-\begin{equation}
-M_{\mathrm{base}}=\max_\tau\{M_0(\tau)+M_1(\tau)+M_2(\tau)+M_{\mathrm{work}}(\tau)\}.
-\end{equation}
-
-其中 $M_0$ 为原始数据，主案例保存全部记录需 $16\cdot4D=2^{66}$ 字节；$M_2$ 为消息对与索引，仅两组记录的两个 64 比特索引就需 $2^{97}$ 字节，另加连接键及管理开销。若显式保存全部联合投影，计数表的位级打包负载为
-
-\begin{equation}
-M_1=\left\lceil\frac{N_G(304+\lceil\log_2(Q_0+1)\rceil)}8\right\rceil\ \text{字节}.
-\end{equation}
-
-$M_{\mathrm{work}}$ 包含前缀、候选生成、排序和原像求解空间。四元组可流式处理而不同时驻留，但时间仍包含 $c_{\mathrm{emit}}Q_0$。主案例约 $2^{144}$ 个初步四元组的输出，以及尚未定量的联合候选与原像生成开销，使当前基线不能据此宣称优于 $2^{128}$ 主密钥穷举。
-
-\textbf{密文侧预先猜测与精确签名连接。} 为减少无密钥连接产生的大量候选，可将第 21、20 轮的联合子密钥猜测移至连接之前，并将精确出口检查写成可索引的签名。该方案保留同一数据集、$\Omega_K$ 和联合候选总体 $\mathcal G$，独立于上述无预先猜测基线。
-
-令 $\pi_{\mathrm{key},f}$ 提取四轨迹的密文侧轮密钥投影，定义
-
-\begin{equation}
-\begin{aligned}
-\Gamma_f&=\{\pi_{\mathrm{key},f}(g):g\in\mathcal G\},\\
-N_{\Gamma_f}&=|\Gamma_f|,\\
+\Gamma_f&=\{\pi_{\mathrm{key},f}(g):g\in\mathcal G\},\qquad
+N_{\Gamma_f}=\lvert\Gamma_f\rvert,\\
 \mathcal G(\gamma)&=\{g\in\mathcal G:\pi_{\mathrm{key},f}(g)=\gamma\}.
 \end{aligned}
 \end{equation}
 
-各 $\mathcal G(\gamma)$ 构成 $\mathcal G$ 的不相交划分，且 $N_{\Gamma_f}\le N_G$。单轨迹密文侧有 44 比特位置，四轨迹有 176 比特位置，联合可实现赋值数仍由真实密钥编排决定。
+各 $\mathcal G(\gamma)$ 构成 $\mathcal G$ 的不相交划分，且 $N_{\Gamma_f}\le N_G$。单密钥实例密文侧有 40 比特位置，四元组显式表示为 160 比特位置。
 
-固定 $\gamma$ 后，对轨迹 $u$ 的一条密文，依次计算 $R_{21}^{(u)}=Xr_{21}^{(u)}$ 在 $I_{21}$ 的分量和 $R_{20}^{(u)}=Xr_{20}^{(u)}$ 在 $I_{20}$ 的分量，采用前述两轮逆推方程。定义
-
+固定 $\gamma\in\Gamma_f$ 后，对密钥实例 $u$ 的一条密文，依次利用前述第 21、20 轮逆推方程计算 $R_{21}^{(u)}=Xr_{21}^{(u)}$ 在 $I_{21}$ 的分量和 $R_{20}^{(u)}=Xr_{20}^{(u)}$ 在 $I_{20}$ 的分量，定义 64 比特部分解密边界状态：
 \begin{equation}
 \begin{aligned}
-\sigma_u(C;\gamma)&=\pi_f(C)\parallel R_{21}^{(u)}[I_{21}]\\
-&\quad\parallel R_{20}^{(u)}[I_{20}],\\
-|\sigma_u|&=20+28+16=64.
+\sigma_u(C;\gamma)&=\pi_f(C)\parallel R_{21}^{(u)}[I_{21}]\parallel R_{20}^{(u)}[I_{20}],\\
+\lvert\sigma_u\rvert&=24+28+12=64.
 \end{aligned}
 \end{equation}
 
-令 $\beta=0^{20}\parallel\delta_L[I_{21}]\parallel0^{16}$，其中 $\delta_L=\mathtt{00A00000}$，$\beta$ 仅表示签名的目标差分。由遗漏位置的零差分推导，对每条下方向边 $(u,v)$，有
-
+令 $\beta=t_f\parallel\delta_L[I_{21}]\parallel0^{12}$，其中 $t_f=\mathtt{000020}$、$\delta_L=\mathtt{00200000}$，$\beta$ 为边界状态编码的目标差分。由遗漏位置的零差分与固定差分推导，对每条下方向边 $(u,v)$，有
 \begin{equation}
-\sigma_u(C^{(u)};\gamma)\oplus\sigma_v(C^{(v)};\gamma)=\beta
-\quad\Longleftrightarrow\quad
+\begin{aligned}
+&\sigma_u(C^{(u)};\gamma)\oplus\sigma_v(C^{(v)};\gamma)=\beta\\
+&\qquad\Longleftrightarrow\quad
 X_{20}^{(u)}\oplus X_{20}^{(v)}=\delta.
-\end{equation}
-
-必要性来自 $\delta$ 的两轮正向传播；充分性来自签名中外部掩码及第 21、20 轮已计算分量共同确定全部出口差分。
-
-该 64 比特签名对固定密文侧赋值还是密文空间上的双射。首先从 $\pi_f(C)$ 读出 $Xr_{22}[2,3,4,7]$ 及 $Xl_{22}[3]$，再由 $R_{20}[I_{20}]$ 和已知 $R_{21}$ 分量反解 $Xr_{22}[6,0,1,5]$，补齐右分支。最后由 $R_{21}[I_{21}]$ 反解除位置 3 外的所有左分支分量。因此任意签名唯一确定一条密文。
-
-对每个 $\gamma\in\Gamma_f$，为四组记录各计算一次签名，并为两组上方向消息对分别建立 128 比特连接键
-
-\begin{equation}
-\begin{aligned}
-&(\sigma_a(C^{(a)};\gamma),\ \sigma_b(C^{(b)};\gamma)),\\
-&(\sigma_c(C^{(c)};\gamma)\oplus\beta,\\
-&\quad\sigma_d(C^{(d)};\gamma)\oplus\beta).
 \end{aligned}
 \end{equation}
 
-相等连接键的输出集合记为 $\mathcal Q_f(\gamma)$。对其中每个四元组，只枚举 $\mathcal G(\gamma)$ 中的明文侧补全并检查第 0、1 轮，全部通过后更新完整投影计数。固定 $g$ 所属的 $\gamma$ 唯一，签名等价关系保证两种流程接受的 $(q,g)$ 完全相同，故
+必要性来自 $\delta$ 的两轮正向传播，充分性来自边界状态编码中的密文端截断差分及第 21、20 轮已计算分量共同确定全部核心出口差分。
 
+该 64 比特边界状态 $\sigma_u(\cdot;\gamma)$ 在固定 $\gamma$ 下仍是密文空间上的双射。首先从 $\pi_f(C)$ 读出 $Xl_{22}[3]$ 及 $Xr_{22}[2,3,4,5,7]$。再由 $R_{21}[0,1,2,3]$ 计算第 20 轮外层 S 盒输出 $Z_{20}[0,2,3]$，结合 $R_{20}[I_{20}]$ 反解 $Xl_{21}[6,0,1]=Xr_{22}[6,0,1]$，确定全部右分支 $Xr_{22}$。最后由 $Xr_{22}$ 计算 $Z_{21}[I_{21}]$，结合 $R_{21}[I_{21}]$ 反解除位置 3 外的所有左分支分量。因此任意编码值唯一确定一条密文。
+
+注意到四元组 $(a,b,c,d)$ 通过密文侧全部检查且满足明文侧结构约束的充要条件为：$(a,b)$ 属于同一明文结构（$S(a)=S(b)$）、$(c,d)$ 属于同一明文结构（$S(c)=S(d)$），且两条下边分别满足 $\sigma_a(C^{(a)};\gamma)=\sigma_c(C^{(c)};\gamma)\oplus\beta$ 与 $\sigma_b(C^{(b)};\gamma)=\sigma_d(C^{(d)};\gamma)\oplus\beta$。由此可跳过明文结构内的 $D2^{32}$ 显式明文对枚举，对每个固定 $\gamma\in\Gamma_f$ 采用\textbf{密文侧单记录两步哈希匹配}直接构造候选四元组集合 $\mathcal Q_f(\gamma)$：
+
+\begin{enumerate}
+  \item \textbf{下边 $(a,c)$ 单记录 64 比特哈希碰撞。} 为 $\mathcal D_a$ 的 $D$ 条记录计算 $\sigma_a(C^{(a)};\gamma)$ 并按 64 比特状态值建立哈希表 $H_a$。随后为 $\mathcal D_c$ 的每条记录计算 $\sigma_c(C^{(c)};\gamma)\oplus\beta$ 并查表 $H_a$，输出全部满足下边核心出口差分 $\delta$ 的密文对列表 $L_{ac}=\{(a,c):\sigma_a=\sigma_c\oplus\beta\}$，并按其所属明文结构编号对 $(S(a),S(c))$ 建表。
+  \item \textbf{下边 $(b,d)$ 单记录哈希碰撞与结构编号匹配。} 随后复用 $H_a$ 的存储空间为 $\mathcal D_b$ 的 $D$ 条记录按 $\sigma_b(C^{(b)};\gamma)$ 建立哈希表 $H_b$，利用 $\mathcal D_d$ 的 $D$ 条记录查表匹配 $\sigma_d(C^{(d)};\gamma)\oplus\beta$ 得到满足出口差分的下边密文对 $(b,d)$，再以结构编号对 $(S(b),S(d))$ 检索 $L_{ac}$，构造同时满足结构约束的候选四元组 $(a,b,c,d)\in\mathcal Q_f(\gamma)$。
+  \item \textbf{明文侧局部筛选与分批局部计数。} 对每个候选四元组，在 $\mathcal G(\gamma)$ 中补全明文侧子密钥并检验第 0、1 轮差分条件，通过后累加对应局部计数器。完成当前 $\gamma$ 的处理后仅保留高计分候选，随后复用临时哈希表与计数空间处理下一个 $\gamma$。
+\end{enumerate}
+
+上述密文侧单记录两步哈希匹配在集合论上与基线方案（及显式明文对 128 比特匹配）等价。固定 $g\in\mathcal G$ 所属的 $\gamma$ 唯一，边界状态双射等价性与结构编号相等条件保证接受的 $(q,g)$ 集合一致，故
 \begin{equation}
 \operatorname{Count}_{\mathrm{opt}}(g)=\operatorname{Count}_{\mathrm{base}}(g).
 \end{equation}
 
-在数据、完整候选总体及同分规则相同时，排名保留集合和最终主密钥恢复结果也相同。这一等价性不依赖均匀碰撞近似。
+在数据、有效候选空间及同计数排序规则相同时，排名保留集合和最终主密钥恢复结果一致。上述等价性由集合论推导保证，不依赖均匀碰撞近似。
 
-在两组 128 比特连接键的联合均匀模型下，每个密文侧候选的输出期望为
-
+由于单条边界状态编码是 64 比特双射，在均匀密文假设下，下边匹配列表的期望规模分别为 $\mathbb E\lvert L_{ac}\rvert=\mathbb E\lvert L_{bd}\rvert=D^22^{-64}\approx s^22^{44.29}$。由于不同明文结构编号对 $(S_1,S_2)$ 共有 $y^2=(D2^{-32})^2=D^22^{-64}$ 个，哈希表 $L_{ac}$ 的平均每桶负载恰为 $\mathbb E\lvert L_{ac}\rvert/y^2\approx1$，与 $L_{bd}$ 按结构编号匹配后，单个 $\gamma$ 输出的四元组期望为
 \begin{equation}
-\mathbb E Q_f(\gamma)\approx(D2^{32})^22^{-128}=D^22^{-64}=s^22^{56}.
+\mathbb E Q_f(\gamma)\approx\frac{(D^22^{-64})^2}{y^2}=D^22^{-64}\approx s^22^{44.29}.
 \end{equation}
 
-单条签名的双射性保证均匀密文映射为均匀签名；两条消息对的联合分布仍是该计数的额外假设。主案例中，每个 $\gamma$ 输出约 $2^{56}$ 个四元组，全部密文侧候选的总输出期望为 $N_{\Gamma_f}2^{56}$。同一个数据四元组可属于不同 $\gamma$，分别服务于不同投影的计数。
+主算例 $\mu_{\mathrm{RK}}=4$（$s=2$）中，每个 $\gamma$ 产生 $\mathbb E\lvert L_{ac}\rvert=\mathbb E\lvert L_{bd}\rvert\approx2^{46.29}$ 个下边匹配及约 $2^{46.29}$ 个候选四元组，全部密文侧候选的总四元组输出期望为 $N_{\Gamma_f}2^{46.29}\approx2^{83.88}$。同一个数据四元组可属于不同 $\gamma$，分别服务于不相交子集 $\mathcal G(\gamma)$ 的计数。
 
-令 $c_\sigma$ 为一条记录的签名成本，$C_{\mathrm{gen},f},C_{\mathrm{gen},b}$ 分别为不同密文侧候选及其明文侧补全生成成本，优化的时间表达为
-
+优化方案的期望总时间主导项可表示为
 \begin{equation}
 \begin{aligned}
-T_0^{\mathrm{opt}}={}&4D,\\
-T_1^{\mathrm{opt}}={}&C_{\mathrm{gen},f}+4DN_{\Gamma_f}c_\sigma,\\
-T_2^{\mathrm{opt}}={}&\sum_{\gamma\in\Gamma_f}
-\left[C_{\mathrm{build}}^{128}(2D2^{32})\right.\\
-&\left.\quad+C_{\mathrm{join}}^{128}(\gamma)+c_{\mathrm{emit}}Q_f(\gamma)\right],\\
-T_3^{\mathrm{opt}}={}&C_{\mathrm{gen},b}+C_{\mathrm{init}}\\
-&+\sum_{\gamma\in\Gamma_f}\sum_{q\in\mathcal Q_f(\gamma)}\\
-&\quad\sum_{t\in\{0,1\}}N_t(q\mid\gamma)c_t(q\mid\gamma)\\
-&+C_{\mathrm{count}}+C_{\mathrm{rank}},\\
-T_4^{\mathrm{opt}}={}&T_4^{\mathrm{base}},\qquad
-T_{\mathrm{total}}^{\mathrm{opt}}=\sum_{i=0}^{4}T_i^{\mathrm{opt}}.
+\mathbb E T_{\mathrm{RK}}\approx{}&4D+4DN_{\Gamma_f}\,\varepsilon_\sigma+N_{\Gamma_f}\mathbb E Q_f(\gamma)\,\varepsilon_{\mathrm{match}}\\
+&+N_G\mathbb E Q_f(\gamma)\,\varepsilon_b+N_{\mathrm{keep}}\cdot2^{52},
 \end{aligned}
 \end{equation}
+其中 $\varepsilon_\sigma$ 为单条密文两轮部分解密（仅需 22 次状态侧 S 盒）与 64 比特哈希操作成本，$\varepsilon_{\mathrm{match}}$ 为结构编号匹配成本，$\varepsilon_b$ 为明文侧第 0、1 轮局部检验平均成本（至多涉及 80 次状态侧 S 盒，绝大多数在第 0 轮即提前终止），$N_{\mathrm{keep}}\cdot2^{52}$ 为主密钥反推与 22 轮试加密验证成本；候选生成、计数初始化与排名均为低阶项。密文侧检查已包含在部分解密边界状态碰撞中，不再重复计入复杂度。代入前述最优主密钥差分对的轨道子密钥候选计数（$N_G=2^{58},N_{\Gamma_f}=3\cdot2^{36}\approx2^{37.58}$）与主算例 $\mu_{\mathrm{RK}}=4$（$D\approx2^{55.15},\,4D\approx2^{57.15}$）：
+\begin{itemize}
+  \item 密文侧部分解密边界状态计算与单记录 64 比特哈希匹配总量均为 $4DN_{\Gamma_f}\approx\mathbf{2^{94.73}}$（相较显式明文对建表 $N_{\Gamma_f}\cdot2D2^{32}\approx2^{125.73}$ 削减 31 比特）。
+  \item 全部密文侧候选的结构编号匹配与四元组总输出量均为 $N_{\Gamma_f}\mathbb E Q_f(\gamma)\approx\mathbf{2^{83.88}}$。
+  \item 明文侧局部检查总量为 $N_G\mathbb E Q_f(\gamma)\approx\mathbf{2^{104.29}}$（最多涉及 80 次状态侧 S 盒，绝大多数在第 0 轮首若干位置即提前终止）。
+  \item 在 $h=20$（Selçuk 估计成功率 $\approx97.70\%$）下，主密钥反推后进入验证的密钥期望约为 $\mathbf{2^{90}}$。
+  \item 作为保守对照，即便按第 3 章搜索联合权重口径 $2^{-52.29}$ 与 $\mu_{\mathrm{RK}}=4$ 计算，单记录匹配项亦仅 $2^{98.73}$、明文侧局部检查项仅 $2^{112.29}$，同样低于 $2^{128}$。
+\end{itemize}
 
-上标 128 表示连接键长。每条签名直接计算需 25 次数据通路 S 盒及其他操作；每个不同 $\gamma$ 均须生成相应签名和连接键，原始预言机查询只执行一次。$N_t(q\mid\gamma)$ 为相应明文侧可实现前缀数，密文侧检查已包含在签名中，不重复计费。
-
-主案例的签名计算量为 $N_{\Gamma_f}2^{62}$ 次，两组消息对处理量为 $N_{\Gamma_f}2^{93}$ 条。若每个输出直接遍历其全部明文侧补全，以 $c_b$ 表示一次完整明文侧检查成本、$c_{\mathrm{pair}}$ 表示一条消息对的建表与均摊连接成本，则在上述模型下可比较的主导项上界为
-
+按 $\gamma\in\Gamma_f$ 顺序处理时，各 $\gamma$ 可复用临时哈希表与局部计数空间，不再需要保存基线方案中 $2^{92.15}$ 字节的明文对表和 $N_G=2^{58}$ 规模的全局计数表。存储开销主要由原始 $4D$ 条明密文及结构编号（每条 20 字节，约 $20\cdot4D\approx2^{61.47}$ 字节）、单侧哈希表 $H_a$ 或 $H_b$（$D$ 项、每项 16 字节，约 $16D\approx2^{59.15}$ 字节）以及下边匹配表 $L_{ac}$（$2^{46.29}$ 项、每项 24 字节，约 $2^{50.88}$ 字节）构成：
 \begin{equation}
-\begin{aligned}
-\mathbb E T_{\mathrm{total}}^{\mathrm{opt}}
-\lesssim{}&2^{62}+C_{\mathrm{aux}}\\
-&+N_{\Gamma_f}\bigl(2^{62}c_\sigma+2^{93}c_{\mathrm{pair}}\\
-&\quad+2^{56}c_{\mathrm{emit}}\bigr)\\
-&+2^{56}N_Gc_b+T_4^{\mathrm{opt}},
-\end{aligned}
+M_{\mathrm{RK}}\approx20\cdot4D+16D+24\,\mathbb E\lvert L_{ac}\rvert\approx\mathbf{2^{62.0}}\ \text{字节}.
 \end{equation}
 
-其中 $C_{\mathrm{aux}}$ 汇总候选生成、初始化、计数及排名，$\lesssim$ 表示略去索引常数的期望主导项比较。因而 $2^{56}$ 仅是单个密文侧候选的输出量，总收益还取决于 $N_{\Gamma_f},N_G$、重复建表及原像恢复成本。
+由于各子集 $\mathcal G(\gamma)$ 互不相交，局部计数器平均仅含 $\lvert\mathcal G(\gamma)\rvert\approx N_G/N_{\Gamma_f}\approx2^{20.42}$ 项，远小于原始数据存储。
 
-逐个处理 $\gamma$ 时，签名缓存需 $8\cdot4D$ 字节，主案例为 $2^{65}$ 字节。若每条消息对显式保存两个 64 比特记录索引及 128 比特连接键，两组表的负载为 $2^{98}$ 字节。令 $M_\Gamma$ 表示密文侧候选工作空间，则峰值存储为
-
-\begin{equation}
-\begin{aligned}
-M_{\mathrm{opt}}=\max_\tau\{&M_0(\tau)+M_\sigma(\tau)\\
-&+M_{\mathrm{pair}}^{128}(\tau)+M_1(\tau)\\
-&+M_\Gamma(\tau)+M_{\mathrm{work}}(\tau)\}.
-\end{aligned}
-\end{equation}
-
-顺序处理密文侧候选避免将连接表存储乘以 $N_{\Gamma_f}$，相应时间仍按全部候选累计。该优化保持数据量、计数和成功概率模型不变，改变的是精确出口检查与四元组连接的执行顺序。固定主密钥差分下的联合可实现性、候选及原像数量和单位操作成本确定后，才能据此给出最终数值攻击复杂度。
-
-% === 图位（待嵌入）：相关密钥 22 轮 Rectangle 攻击扩展图 ===
-% 插图文件：figures/ch04_rk_22r_2_18_2.pdf（$2+18+2=22$ 轮，两端扩展为第 0、1、20、21 轮）。
-% 图注草稿：Splight 相关密钥 22 轮 Rectangle 攻击的扩展轮结构与活动分布。
-% 图中灰色星号应解释为未知差分、允许为零；旧符号与图例待按现行正文统一，暂以注释保留。
-% \begin{figure}[H]
-%   \centering
-%   % \includegraphics[width=\columnwidth]{figures/ch04_rk_22r_2_18_2.pdf}
-%   \iieCaptionZh{图5\quad Splight 相关密钥 22 轮 Rectangle 攻击扩展结构}
-%   \iieCaptionEn{Figure 5\quad Extended structure of the 22-round related-key Rectangle attack on Splight}
-% \end{figure}
+对照双重穷举基准可见：在密度 $\rho_{K,22}=2^{-18}$ 的相关密钥弱密钥类 $\lvert\Omega_{K,22}\rvert=2^{110}$（32 组有效主密钥差分对的并集覆盖 $2^{115}$ 个基准主密钥）内，采用密文侧预先猜测部分解密与密文侧单记录两步哈希匹配后，22 轮矩形攻击的全部阶段——数据查询（$4D\approx2^{57.15}$）、部分解密与单记录哈希碰撞（$2^{94.73}$）、四元组输出（$2^{83.88}$）、明文侧局部筛选（$\le2^{104.29}$ 次局部检查）、主密钥验证（$2^{90}$）以及峰值存储（$\approx2^{62.0}$ 字节）——\textbf{均低于同弱密钥域穷举基准 $2^{110}$ 与 128 比特全空间穷举基准 $2^{128}$}，在纯选择明文模型下以约 $97.70\%$ 的估计成功率实现了对 22 轮 Splight 的有效密钥恢复。

@@ -14,6 +14,16 @@
 
 核验结果：从 `.doc` 的 `Plcfsed` 与四个 `SEPX` 读出的纸张、页边距、页眉页脚距、栏数和栏间距，与 `.docx` 中四个 `w:sectPr` 完全一致（见 `tmp/iie-word-to-latex/extraction/page-settings.json` 与 `source/ole-streams/WordDocument`）。因此以 `.docx` 为主依据进行细粒度格式提取。
 
+**2026-12-26 新版官网模板对照核验**：
+
+| 项目 | 新版官网模板 | 原 `.doc` 对照版 |
+|---|---|---|
+| 路径 | `submission_workbench/official_docs/《信息安全学报》模板-新.doc` | `iie-word/《信息安全学报》模板.doc` |
+| 大小 | 183808 bytes | 183808 bytes |
+| SHA-256 | `57FB6EF7E1734DCCFAFF5E3BDCB81BFCC95562BBBCA61E840F43202A1F5B1160` | `A0EDEEFCDBFBDE0F9992F345BF490FC7D93FA356E72C0822A6F303A5B116E058` |
+
+比对结论：新版官网模板 4 个分节的纸张尺寸、页边距、页眉/页脚距、栏数、栏间距、全部正文文字、21 条作者注意事项、表格样式与核心字体字号设定均与原参考模板**完全一致**；**唯一实质性文字修正**是将偶数页页眉中遗留的错刊名“无 机 材 料 学 报”修正为“信 息 安 全 学 报”（其余 CONFLICT-01、02、04–07 仍保持原样）。建议制作最终提交 Word 稿时直接以新版模板为底板。
+
 ## PAGE-001 页面与分节
 
 | 参数编号 | 属性 | 原值（twip） | 换算值（bp） | 说明 |
@@ -159,7 +169,7 @@
 |---|---|---|---|
 | HEAD-001 | 首页页眉（`header3.xml`） | 两行内容 + 每条行下 0.25 pt 黑色细线；行 1 为“第X卷 第X期 / 信 息 安 全 学 报 / Vol. X No.X”；行 2 为“202X年X月 / Journal of Cyber Security / X, 202X”；首行 9/8.5/8.5 pt，第二行 9/9.5/9 pt | `\iieMasthead`；页眉顶距 34 bp，文字/规则宽 `\textwidth`，两条 0.25 bp 细线 |
 | HEAD-002 | 正文奇数页页眉（`header2.xml`） | 制表位 `pos=9799 twip`，页码居中于该制表位（靠近右侧版心边缘）；9 pt TNR；末页/空白页无内容 | `\fancyhead[RO]`，9 bp 页码，右对齐 |
-| HEAD-003 | 正文偶数页页眉（`header4.xml`） | 页码在左，9 pt TNR；`tabs center 7181/9869 twip`；无下划线 | `\fancyhead[LE]`，9 bp 页码，左对齐 |
+| HEAD-003 | 正文偶数页页眉（旧 `header1.xml`/`header4.xml`，新 `header2.xml`） | 旧参考模板偶数页页眉在第 2、4 页实际继承显示 `页码 + 无 机 材 料 学 报 + 第27卷`（对应 `header1.xml`，仅无刊名页码在 `header4.xml`）；**2026-12-26 新版官网模板已修正为 `页码 + 信 息 安 全 学 报 + 第27卷`**（左页码 9 pt TNR + 居中刊名 + 右侧占位卷号） | `\fancyhead[LE]`，9 bp 页码，左对齐 |
 | HEAD-004 | 首页页脚（`footer3.xml`） | 7.5 pt 下划线空白装饰行（后 6 pt）+ 通讯作者 / 基金 / 日期三行 8.5 pt，行距 1.15；位于页面底部 | `\iieFirstFooter`，`191 bp` 上划线 + 三行（8.5 bp / 10.591 bp） |
 | HEAD-005 | 后续页页脚（`footer1/2.xml`） | 无页脚内容（空段落） | 无页脚 |
 | HEAD-006 | 页眉/页脚横线 | 页眉页脚样式默认 `pBdr` 在模板中被清除/替代；首页仅两条 0.25 pt 细线 | `\headrulewidth=0pt`、`\footrulewidth=0pt`；首页单独绘制细线 |
@@ -176,7 +186,7 @@
 |---|---|---|
 | CONFLICT-01 | 中文题目说明写“黑体22点”，而 `.docx` 中题目 run 的 `w:sz=42`（21 pt）；原 `.doc` 段落说明同样写“22点” | Word 规格记录保留两者；LaTeX 采用实际文档值 **21 pt** 并通过 `\iie@size{21}{23.953}` 集中可改；若按说明文字改为 22 pt，只需改该处 |
 | CONFLICT-02 | 表 1 示例中文题注实际为宋体 10.5 pt，而“文中所有图、表标题，字号10点，黑体”的说明及表 X 示例为黑体 10 pt | LaTeX 统一采用说明和表 X 示例的 **10 pt 黑体**；实际异常记录于本表 |
-| CONFLICT-03 | `header1.xml` 含“无 机 材 料 学 报 第27卷”字样，属于从其他期刊模板遗留的文本，且只绑定在第 1 节 even 页眉（模板第 1 节实际只有 1 页） | LaTeX 未复制此错误页眉；奇偶页使用可见的页码页眉，详见 `docs/validation-report.md` |
+| CONFLICT-03 | 旧参考模板（`iie-word/《信息安全学报》模板.doc` / `.docx`）的 `header1.xml` 含“无 机 材 料 学 报 第27卷”字样，属于从其他期刊模板遗留的文本，实际分页后的第 2、4 偶数页均继承显示该错误页眉；**2026-12-26 新版官网模板（`submission_workbench/official_docs/《信息安全学报》模板-新.doc`）已将此处修正为“信 息 安 全 学 报 第27卷”**，其余冲突项（CONFLICT-01、02、04–07）在新版模板中未改变 | LaTeX 未复制此错误页眉；奇偶页使用可见的页码页眉，详见 `docs/validation-report.md`；正式 Word 稿建议直接以新版模板为底板 |
 | CONFLICT-04 | 首页页脚 `footer3.xml` 第一段为 51 个带下划线的空格；结尾几节含空表格和提示文字 | LaTeX 以 `191 bp` 细线近似该装饰线；不编译空表格与提醒文字，完整原文保存在 `docs/source-instructions.md` |
 | CONFLICT-05 | 说明写“算法描述字体为10点宋体”，样例算法段落实际为 10.5 pt（`w:sz=21`），且列表段落行距直接覆盖为 271 auto（约 1.13 倍） | LaTeX 的算法/过程环境按说明采用 **10 pt 宋体**；普通正文遵循 10.5 pt、1.15 倍 |
 | CONFLICT-06 | 模板 `fontTable` 含 `仿宋_GB2312`、`楷体_GB2312` 等未在本机安装的字体；正文核心仿宋/楷体段落实际直接指定了 `仿宋`、`楷体` | 主字体链使用已安装的 `仿宋`/`楷体`；未安装名称仅作为原模板记录保留 |
