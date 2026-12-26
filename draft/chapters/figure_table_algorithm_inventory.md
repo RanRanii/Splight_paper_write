@@ -36,8 +36,8 @@
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | **表 1** | 第 1 章（[01_introduction.md](01_introduction.md)） | **表 1** Splight 分组密码已有公开分析与本文研究结果对比（本文攻击均采用纯 CP 模型与 $\mu=4$）<br>**Table 1** Comparison of existing public cryptanalysis and our results on Splight (all attacks in this paper use the pure CP model with $\mu=4$) | 6 × 8 | 跨双栏（`table*`） | 🟢 已定稿（双语表题已齐） |
 | **表 2** | 2.1 节（[02_preliminaries.md](02_preliminaries.md)） | **表 2** Splight 的 4 比特 S 盒定义（十六进制）<br>**Table 2** 4-bit S-box of Splight (in hexadecimal) | 17 × 1 | 单栏 | 🟢 已定稿（2026-12-25 补齐双语表题） |
-| **表 3** | 3.2 节（[03_boomerang_search.md](03_boomerang_search.md)） | **表 3** 独立性假设下的单密钥 10 轮飞去来器区分器概率估计<br>**Table 3** Probability estimates of single-key 10-round boomerang distinguishers under the independence assumption | 6 × 4 | 单栏或跨双栏 | 🟢 已定稿（2026-12-25 补齐编号与双语表题） |
-| **表 4** | 3.2 节（[03_boomerang_search.md](03_boomerang_search.md)） | **表 4** 独立性假设下的相关密钥 18 轮飞去来器区分器概率估计<br>**Table 4** Probability estimates of related-key 18-round boomerang distinguishers under the independence assumption | 6 × 2 | 单栏或跨双栏 | 🟢 已定稿（2026-12-25 补齐编号与双语表题） |
+| **表 3** | 3.2 节（[03_boomerang_search.md](03_boomerang_search.md)） | **表 3** 独立性假设下的单密钥 10 轮飞去来器区分器概率估计<br>**Table 3** Probability estimates of single-key 10-round boomerang distinguishers under the independence assumption | 5 × 4 | 单栏或跨双栏 | 🟢 已定稿（2026-12-26 精简验证状态列） |
+| **表 4** | 3.2 节（[03_boomerang_search.md](03_boomerang_search.md)） | **表 4** 独立性假设下的相关密钥 18 轮飞去来器区分器概率估计<br>**Table 4** Probability estimates of related-key 18-round boomerang distinguishers under the independence assumption | 5 × 2 | 单栏或跨双栏 | 🟢 已定稿（2026-12-26 精简验证状态列） |
 | **表 5** | 3.2 节（[03_boomerang_search.md](03_boomerang_search.md)） | **表 5** Splight 两个代表飞去来器区分器的概率构件与最终主值汇总<br>**Table 5** Summary of probability components and main probabilities for the two representative Splight boomerang distinguishers | 7 × 2 | 跨双栏（`table*`） | 🟢 已定稿（2026-12-26 同步术语口径） |
 
 ---
