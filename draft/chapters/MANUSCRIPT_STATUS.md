@@ -2,7 +2,7 @@
 
 > **文档职责**：实时记录 `draft/chapters/` 下所有章节文件的当前完成状态、已冻结的关键数值与口径决策、插图与待补项清单，以及按时间倒序排列的修改日志。**每次修改任一章节正文后均须同步更新本文件；正文任何引用的增删或顺序改动，均须同步更新 `06_references.md` 与 `reference_inventory.md`。**
 
-- **最近更新时间**：2026-12-23（Asia/Shanghai）
+- **最近更新时间**：2026-12-26（Asia/Shanghai）
 - **当前阶段**：正文全部六份章节文件（`00_abstract.md` 至 `05_conclusion.md`）均已完成本轮主线统稿（其中第 3 章、第 4 章已定稿，第 0、1、2、5 章已完成首版全面修订并与最新冻结口径及文献引用库严格对齐）；两份备选章节与未纳入正文之 RK 20/21 轮 CP 攻击对照已全部移入 `draft_artifact/supplementary_materials/` 归档。下一阶段进入全文精细化润色、第 4.1 节插图核查、参考文献清点以及同步 `iie-word/draft_latex/`。
 
 ---
@@ -33,6 +33,8 @@
 | ~~`optional_boomerang_key_recovery.md`~~ | ⚪ 已迁出归档 | 2026-12-23 | 已确认纯 CP 主线不纳入 ACPC 章节，优化版迁至 [`draft_artifact/supplementary_materials/acpc_boomerang_kr_archive_20261223/`](../../draft_artifact/supplementary_materials/acpc_boomerang_kr_archive_20261223/README.md) 留档 |
 | [06_references.md](06_references.md) | 🟢 **已定稿（锁定 23 条，GB/T 7714）** | **2026-12-23** | 正式正文参考文献章节（区别于工作清单 `reference_inventory.md`），仅保留正文实际引用的 23 条文献，按 `01→05` 首次出现顺序严格编号 `[1]`–`[23]`，符合《信息安全学报》格式规范 |
 | [reference_inventory.md](reference_inventory.md) | 🟢 **已同步（2026-12-23，锁定 23 篇引用）** | **2026-12-23** | 已同步 6 章结构与 32 条库内文献的真实引用状态（23 条已引用 `[01]–[23]` 汇总于 `06_references.md`，9 条备选归档不纳入正文） |
+| [figure_table_algorithm_inventory.md](figure_table_algorithm_inventory.md) | 🟢 **已建立（2026-12-25）** | **2026-12-25** | 统一登记图 1–图 5、表 1–表 5、算法 1 双语题注与源文件映射，并专设第 五 节“后续可选补充清单” |
+| [paper_figures_migration_plan.md](../figures/paper_figures_migration_plan.md) | 🟢 **已完成迁入（2026-12-25）** | **2026-12-25** | 双语自包含插图包 `paper_figures/`（分 `pdf/ch/`、`pdf/en/` 子目录，图 1 无后缀通用）已建成验收 |
 
 ---
 
@@ -40,15 +42,40 @@
 
 | 图文件 | 对应章节 | 状态 | 备注 |
 | :--- | :---: | :---: | :--- |
-| [ch03_sk_10r_3_4_3.pdf](../figures/ch03_sk_10r_3_4_3.pdf) | 3.2 节 SK 10 轮 | 🟢 已就位 | 对应版本 A `1020`，定稿前微调图内符号 |
-| [ch03_rk_18r_8_2_8.pdf](../figures/ch03_rk_18r_8_2_8.pdf) | 3.2 节 RK 18 轮 | 🟢 已替换（COPT `local`） | 2026-12-22 替换，已通过绘图脚本校验 |
-| [ch04_sk_13r_1_10_2.pdf](../figures/ch04_sk_13r_1_10_2.pdf) | 4.1 节 SK 13 轮 | 🟡 已复制入库，待核查 | 2026-12-23 从 `sk13r_1-10-2_20261222/output/13r_sk_keyrecovery_1_10_2.pdf` 复制；正确性待后续统一核查 |
-| [ch04_rk_22r_2_18_2.pdf](../figures/ch04_rk_22r_2_18_2.pdf) | 4.2 节 RK 22 轮 | 🟢 已替换（COPT `local`） | 2026-12-22 替换，已通过绘图脚本校验 |
+| [ch02_splight_round.pdf](../figures/ch02_splight_round.pdf) / [ch02_splight_ks.pdf](../figures/ch02_splight_ks.pdf) | 2.1 节 Splight 结构（图 1） | 🟢 **已生成并入库（2026-12-24）** | 纯黑白竖向独立双子图（严格等高 `174.064 pt`），适配单栏 `8.32 cm` 内左右并排；无彩色格与状态矩阵格，简写 $c_i$、标 $S_{\{3,7\}}$ 与 $RK_i$ 提取，已通过目视质检 |
+| [ch03_sk_10r_3_4_3.pdf](../figures/ch03_sk_10r_3_4_3.pdf) | 3.2 节 SK 10 轮 | 🟢 **已定稿（中文统一版）** | 2026-12-25 重编（`paper_zh_figures_20261225/`），统一轮号下标版、花体 $\mathcal{L}$、中文图例，`wire_audit` PASS |
+| [ch03_rk_18r_8_2_8.pdf](../figures/ch03_rk_18r_8_2_8.pdf) | 3.2 节 RK 18 轮 | 🟢 **已定稿（中文统一版）** | 2026-12-25 基于 COPT `local` 重编，统一轮号下标版、花体 $\mathcal{L}$、中文图例，`wire_audit` PASS |
+| [ch04_sk_13r_1_10_2.pdf](../figures/ch04_sk_13r_1_10_2.pdf) | 4.1 节 SK 13 轮 | 🟢 **已定稿（中文统一版）** | 2026-12-25 重编，统一轮号下标版、花体 $\mathcal{L}$、纯中文黑盒“10 轮飞去来器区分器”，逐格读数已核对，`wire_audit` PASS |
+| [ch04_rk_22r_2_18_2.pdf](../figures/ch04_rk_22r_2_18_2.pdf) | 4.2 节 RK 22 轮 | 🟢 **已定稿（中文统一版）** | 2026-12-25 基于 COPT `local` 重编，统一轮号下标版、花体 $\mathcal{L}$、$\Delta/\nabla RK_i$ 列头、纯中文黑盒“18 轮飞去来器区分器”，`wire_audit` PASS |
 | [ch04_sk_14r_2_10_2.pdf](../figures/ch04_sk_14r_2_10_2.pdf) | （历史停用） | ⚪ 已淘汰存档 | 旧 14 轮基线图，不再引用 |
 
 ---
 
 ## 四、修改日志（按时间倒序）
+
+### 2026-12-26（更新 13）：阶段 A 完成——82 项术语 100% 定案、全稿同步与冗余修饰语精简
+- **全量定案 [`decisions/terminology_decisions.md`](../../decisions/terminology_decisions.md)**：全部 82 项专业术语锁定为 `🟢 已定案`（`⏳ 待裁定` 清零），完成 `优势度 h`、`有效部分子密钥候选`、3A（8 项自定义概念）与 3B（19 项工程/口语词）裁定；增补语言风格总则与第五节释义 12–13（含 4 轮模型“逐轮满足四状态异或为零”假设说明）。
+- **同步全稿 `00_abstract.md`–`05_conclusion.md` 及台账**：落地全部阶段 A 定案术语（如“独立轨道”“全空间枚举”“密文侧单记录两步哈希匹配”“64 比特部分解密边界状态”“20 比特部分加密入口状态”“状态权重/状态侧 S 盒”“主密钥候选/反推/集合”“有序配对组合”“允许中间边界取多组不同差分带来的聚合效应”“明/密文端未知差分比特数”“全密钥空间平均概率下界”“分批局部计数”“同计数排序规则”等），同步中英文摘要、表 1/3/4/5、图 4/5 图注，并系统精简 `完备/完整/精确/无损/严格` 等冗余修饰语；不改动冻结数值及 23 条 `[@Key]` 引用顺序。
+
+### 2026-12-26（更新 12）：建立唯一权威术语维护文件并同步第一、二类定案术语
+- **新建 [`decisions/terminology_decisions.md`](../../decisions/terminology_decisions.md)**（并在 `terminology_and_scope.md` 第 4 节追加权威入口指引）：按第一类（36 项）、第二类（19 项）、第三类（27 项）完整建档，标明来源文献/DOI 与 11 条核心疑问详解。
+- **同步正文 `01`–`05` 章与关联台账**：落地已定案的第一、二类术语（统一“活跃”“差分路径”“明文对”“明文结构”“排除约束”“马尔可夫/泊松”“中间连接部分无异或抵消”“共同活跃 S 盒的线性化建模”“具体差分候选”“存在可行解”“截断活跃位置”“预先猜测”“明/密文端截断差分”“确定性代数依赖关系”“逆向密钥编排推算次数”“随机置换概率”“有效主密钥差分对”）；`可实现（联合）前缀`、`排名过滤参数 h` 与全部第三类 27 项按边界暂不改动，`标准检验统计量 z=+1.31` 正文保持不加括号补充。
+
+### 2026-12-25（更新 11）：建成自包含双语插图包 `Splight_paper_write/paper_figures/`
+- **新建完全脱离外部路径的双语插图包 [`paper_figures/`](../../paper_figures/README.md)**：本地化全部 TikZ 依赖、冻结数据与 `tools/wire_audit.py`，通过 `config_lang.tex` 与 `common/paper_unified_styles.tex` 实现单一 `.tex` 源码切换 `ch`/`en`（`en` 模式不加载 `CJKutf8`，黑盒采用标题体 `10-round Boomerang Distinguisher` / `18-round Boomerang Distinguisher`）；图 1 保留无后缀通用 PDF 于 `pdf/`，图 2–图 5 输出至 `pdf/ch/` 与 `pdf/en/` 子目录。
+- **全量独立编译与验收**：执行 `build.ps1 -Lang all` 一次生成全部 10 份 PDF，`wire_audit.py` 8/8 `PASS`（`intrusions=0`），目视检查英文版与中文抽检版全部通过；同步 `draft/figures/` 中 6 份无后缀 PDF（SHA-256 逐字节一致），更新迁移计划、插图清单与图表总台账；顺带将历史旧日志 3 处裸 `|` 统一为 `\lvert/\rvert`。
+
+### 2026-12-25（更新 10）：在独立目录完成图 2–图 5 中文统一版重编、质检与入库
+- **新建独立绘图任务目录 [`paper_zh_figures_20261225/`](../../../Splight算法绘图/Splight_FIG_tex/test_splight/splight_bd/paper_zh_figures_20261225/README.md)**：在不修改任何原有英文绘图目录（`xrright_trial/`、`rk18r_copt_20261221/`、`rk22r_copt_20261221/`、`sk13r_1-10-2_20261222/` 等）的前提下，统一重编图 2–图 5 中文版：列头/边界统一为轮号下标版（$Xl_i, Y_i, L_i, RK_i, A_i, Z_i, Xr_i$，图 5 密钥列头 $\Delta/\nabla RK_i$），行标改为 `i=0,...`，线性层算子改为花体 $\mathcal{L}$，图 2/3 图例汉化，图 4/5 中央黑盒改为纯中文“10 轮飞去来器区分器”与“18 轮飞去来器区分器”。
+- **验证与入库**：4 份 PDF 全部通过 `wire_audit.py`（`PASS`, `intrusions=0`）与高分辨率渲染目视质检，已覆盖复制至 `draft/figures/`（SHA-256 逐字节一致）；同步清理 `03_boomerang_search.md` 与 `04_rectangle_attack.md` 4 处“后续步骤将同步重编为...”提示，更新 `draft/figures/README.md`（补入 SK 13 轮核对读数）、`paper_figures_migration_plan.md`（锁定目标自包含目录 `Splight_paper_write/paper_figures_zh/`）与 `figure_table_algorithm_inventory.md`。
+
+### 2026-12-25（更新 9）：完成全稿符号与中文期刊规范精校、建立图表算法总台账与中文插图迁移计划
+- **精校 `00_abstract.md`–`05_conclusion.md` 全部 6 份章节**：按冻结口径 A 精简版将中文正文、标题、表题与中文图注统一为“飞去来器”“矩形”（首次出现不附英文括号）；大幅拆分长分号句为句号短句；规范 **表 1–表 5**、**图 1–图 5** 中英文双语题注与正文呼应，规范 **算法 1** 编号与关键词大写；清理 `03/04` 章图注中旧版 `X_{r,\mathrm L}` / `图位` 残留，严守全稿 23 条 `[@Key]` 与 `06_references.md` 顺序不变。
+- **新建台账**：[figure_table_algorithm_inventory.md](figure_table_algorithm_inventory.md)（含第 五 节“后续可选补充清单”）与 [paper_figures_migration_plan.md](../figures/paper_figures_migration_plan.md)；顺带修复 `draft_artifact/README.md` L35 末处裸竖线 `|`。
+
+### 2026-12-24（更新 8）：完成第 2.1 节图 1（Splight 竖向纯黑白双子图）绘制、验收与入库
+- **新建独立绘图工程 [`splight_structure_20261224/`](../../../Splight算法绘图/Splight_FIG_tex/test_splight/splight_bd/splight_structure_20261224/README.md)**：在不改动历史绘图文件的前提下，新建纯黑白无彩色格、无状态矩阵格的竖向轮函数与密钥编排 TikZ 源码、编译脚本 `build.ps1` 与单栏 `8.32 cm` 左右并排 QA 预览图；符号严格对齐第 2.1 节（$Xl_i, Xr_i, \mathcal{L}, RK_i, \operatorname{SHI}^2$；$k_0^{(i)}\ldots k_3^{(i)}, S_{\{3,7\}}, \operatorname{SHI}^1, c_i$ 与 $RK_i=k_0^{(i+1)}$ 提取）。
+- **入库并同步台账**：将 `ch02_splight_round.pdf` 与 `ch02_splight_ks.pdf` 复制至 `draft/figures/`，更新 [02_preliminaries.md](02_preliminaries.md) 图位链接与双语图注草稿，同步更新 [figures/README.md](../figures/README.md) 与本文件。
 
 ### 2026-12-23（更新 7）：第 3 章搜索框架集中引用、建立正式参考文献章节 `06_references.md`
 - **修订 [03_boomerang_search.md](03_boomerang_search.md)**：在 3.1 节开篇新增集中溯源与定制差异说明段（符合中文期刊规范，不含 `+` 与分号 `；`），仅标注 `[@HadipourNagelerEichlseder2022Feistel]` 与 `[@ShiRenChen2026HALFLOOP]` 2 篇直接参考源头，正文其余部分保持零散引用为 0；顺带将 L266/268/292（顺延后 L268/270/294）共 3 处遗留裸 `|` 统一为 `\lvert ... \rvert`。
@@ -87,11 +114,11 @@
 - **更新 [03_boomerang_search.md](03_boomerang_search.md)**：
   - 3.1 节补充相关密钥权重分解 $Wu=Wu^{\mathrm{data}}+Wu^{\mathrm{key}}$、$Wl=Wl^{\mathrm{data}}+Wl^{\mathrm{key}}$；
   - 3.2 节 SK 10 轮补入 Z3 零截断外部段聚类（各 9 条，$\hat p=\hat q=5/2^{13}\approx 2^{-10.68}$）与最终主概率 $P_{B,\mathrm{SK}}\approx 2^{-53.27}$；
-  - 3.2 节 RK 18 轮彻底移除旧版 Gurobi 的 $r_{\mathrm{RK}}$ 占位段，写入 COPT-new 的两轮条件精确概率（$\bar r=1361/8192$、20 万次 MC 校验）、模 4 轨道无损枚举（$|\Omega_{K,18}|=2^{115},\,\rho_{K,18}=2^{-13}$、$r_{\mathrm{RK}}^{\Omega_K}=3347/16384\approx 2^{-2.29}$）、Z3 零截断外部段聚类（1 / 3 条，三模式收敛一致）以及三层 $P_{B,\mathrm{RK}}$ 口径（域内主值 $2^{-44.29}$、全空间下界 $2^{-57.29}$、搜索联合对照 $2^{-52.29}$）；
+  - 3.2 节 RK 18 轮彻底移除旧版 Gurobi 的 $r_{\mathrm{RK}}$ 占位段，写入 COPT-new 的两轮条件精确概率（$\bar r=1361/8192$、20 万次 MC 校验）、模 4 轨道无损枚举（$\lvert\Omega_{K,18}\rvert=2^{115},\,\rho_{K,18}=2^{-13}$、$r_{\mathrm{RK}}^{\Omega_K}=3347/16384\approx 2^{-2.29}$）、Z3 零截断外部段聚类（1 / 3 条，三模式收敛一致）以及三层 $P_{B,\mathrm{RK}}$ 口径（域内主值 $2^{-44.29}$、全空间下界 $2^{-57.29}$、搜索联合对照 $2^{-52.29}$）；
   - 更新 `ch03_rk_18r_8_2_8.pdf` 图位，并在 3.2 节末新增 SK/RK 最终概率汇总表。
 - **更新 [04_rectangle_attack.md](04_rectangle_attack.md)**：
   - 4.1 节（SK 13 轮）切换至主概率 $P_{B,\mathrm{SK}}\approx 2^{-53.27}$ 与统一信号期望 $\mu_{\mathrm{SK}}=4$（$D\approx 2^{60.64}$、累计四元组 $2^{107.27}$、峰值存储 $2^{65.72}\text{ B}$、$h=24$ 时直接闭式原像恢复 $2^{104}$、Selçuk 成功率 $\approx 96.93\%$），并嵌入 [ch04_sk_13r_1_10_2.pdf](../figures/ch04_sk_13r_1_10_2.pdf) 图位；
-  - 4.2 节（RK 22 轮）将轨道投影与原像计数升级为精确等式（$|\Omega_{K,22}|=2^{110}$、$N_G=2^{58}$、$N_{\Gamma_f}=3\cdot 2^{36}\approx 2^{37.58}$、$|\mathcal K(g)|\in[2^{51.95},2^{52.05}]$），切换至域内条件数据主概率 $P_{B,\mathrm{RK}}^{\Omega_K\text{-data}}\approx 2^{-44.29}$ 与统一信号期望 $\mu_{\mathrm{RK}}=4$（$D\approx 2^{55.15}$、$4D\approx 2^{57.15}$、$P_{S,\mathrm{RK}}\approx 97.70\%$、签名 $2^{94.73}$、四元组输出 $2^{83.88}$、明文筛选 $2^{104.29}$、原像验证 $2^{90}$、显式建表 $2^{125.73}<2^{128}$），加入双基准（$2^{128}$ 与同域穷举 $2^{110}$）收口，并嵌入 [ch04_rk_22r_2_18_2.pdf](../figures/ch04_rk_22r_2_18_2.pdf) 图位。
+  - 4.2 节（RK 22 轮）将轨道投影与原像计数升级为精确等式（$\lvert\Omega_{K,22}\rvert=2^{110}$、$N_G=2^{58}$、$N_{\Gamma_f}=3\cdot 2^{36}\approx 2^{37.58}$、$\lvert\mathcal K(g)\rvert\in[2^{51.95},2^{52.05}]$），切换至域内条件数据主概率 $P_{B,\mathrm{RK}}^{\Omega_K\text{-data}}\approx 2^{-44.29}$ 与统一信号期望 $\mu_{\mathrm{RK}}=4$（$D\approx 2^{55.15}$、$4D\approx 2^{57.15}$、$P_{S,\mathrm{RK}}\approx 97.70\%$、签名 $2^{94.73}$、四元组输出 $2^{83.88}$、明文筛选 $2^{104.29}$、原像验证 $2^{90}$、显式建表 $2^{125.73}<2^{128}$），加入双基准（$2^{128}$ 与同域穷举 $2^{110}$）收口，并嵌入 [ch04_rk_22r_2_18_2.pdf](../figures/ch04_rk_22r_2_18_2.pdf) 图位。
 - **插图与辅助归档**：复制 `13r_sk_keyrecovery_1_10_2.pdf` 为 [ch04_sk_13r_1_10_2.pdf](../figures/ch04_sk_13r_1_10_2.pdf) 并登记至 [figures/README.md](../figures/README.md)；完成 3 份核心理论补充文档（`splight_key_schedule_orbit_properties.md`、`splight_em_connectivity_derivation_framework.md`、`boomerang_pb_composition_and_key_domain_theory.md`）及 SK 版本 B 未采纳对照归档。
 
 ### 2026-12-22：RK 路径切换至 COPT-new、清理旧 SK 14 轮残段与替换两张 RK 插图
